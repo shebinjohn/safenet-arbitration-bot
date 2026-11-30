@@ -1,8 +1,8 @@
 {
   "lastChecked": {
-    "time": "2026-11-27T21:03:16Z",
-    "gnosisBlock": 49458567,
-    "corpusBlock": 49501509,
+    "time": "2026-11-30T12:00:00Z",
+    "gnosisBlock": 49543903,
+    "corpusBlock": 49538678,
     "corpusRulings": 77
   },
   "docket": "https://claude.ai/artifact/2rFWUeyvtE3v1f5ZWvc5SV",
@@ -191,8 +191,8 @@
       "disputedRules": [
         "R-4.4"
       ],
-      "draft": "not accepted",
-      "decidedBy": "3 judgments, all thrown out",
+      "draft": "secure",
+      "decidedBy": "Accepted case, fourth judgment (reopened 2026-11-30 at the user's request for Circle documentation)",
       "onchainState": "FROZEN",
       "deadline": 49952029,
       "docketStatus": "on docket",
@@ -246,6 +246,23 @@
       "decidedBy": "Accepted case, second judgment",
       "onchainState": "FROZEN",
       "deadline": 49982418,
+      "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null
+    },
+    {
+      "id": "0xca755c0345b5141657774799a27e03030689f9e2783c34e11a064bc9f88d8ac2",
+      "short": "ca755c0345b5",
+      "chainId": 1,
+      "safe": "0x2b33c1ab1fcd2b5f29bb7306ca5f1919ae06fa39",
+      "nonce": 53,
+      "disputedRules": [
+        "R-4.3"
+      ],
+      "draft": "not accepted",
+      "decidedBy": "2 judgments, both thrown out (undecoded tuple receivers)",
+      "onchainState": "FROZEN",
+      "deadline": 50027743,
       "docketStatus": "on docket",
       "councilOutcome": null,
       "councilContext": null

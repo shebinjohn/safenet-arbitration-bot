@@ -2,7 +2,7 @@
 
 **Priority:** decoding calls through proxies/facets and tuples, and the arguments
 or logs of a simulation trace, decided three "not accepted" outcomes in a row
-(2d01, c3f9, ffa3).
+(2d01, c3f9, ffa3), and a fourth on 2026-11-30 (ca755, LI.FI diamond facet tuple receivers).
 
 Each gap lists where it mattered and a proposed command for the `add-evidence` skill.
 
@@ -12,6 +12,7 @@ Each gap lists where it mattered and a proposed command for the `add-evidence` s
   swap's `beneficiary` and `partnerAndFee` are tuple fields of
   `swapExactAmountInOnCurveV1`; `calls -abi` and `simulate` don't decode tuples, and
   the simulation trace shows no transfer recipients.
+- **Also mattered in:** `0xca755c0345b5…` (decided the outcome: no case accepted). `swapAndStartBridgeTokensViaLayerSwap`'s `LayerSwapData.depositoryReceiver`, fee recipients and `bridgeData.receiver` are tuple fields. `calls -abi` uses the diamond's ABI, which has no facet functions, so it would also need to resolve a diamond's facet (from the trace's delegatecall) before decoding.
 - **Proposed:** decode tuple/struct arguments from a verified ABI in `arbot calls
   -abi` and `arbot simulate`, and have `arbot simulate -json` list the logs the
   simulated call emits, with ERC-20 `Transfer` events decoded (token, from, to,
@@ -20,7 +21,7 @@ Each gap lists where it mattered and a proposed command for the `add-evidence` s
 ## View calls and storage reads on any contract
 
 - **Mattered in:** d39d, f8a4, b2aa (vault `pendingSilo`, roles, claimable
-  amounts, `whitelistManager`); 2d01 (router owner, facets).
+  amounts, `whitelistManager`); 2d01 (router owner, facets); c3f9 (`localTokenMessenger()`, `isMinter`, `masterMinter()`; the reopened case had to derive them from a simulation); ca755 (`LAYERSWAP_DEPOSITORY()`, `isWhitelisted(address)`).
 - **Proposed:** `arbot view -request-file <path> [-block N] <address> <signature>
   [args...]` (eth_call of a view function at `safeBlock`, decoded by the signature),
   and `arbot storage -request-file <path> [-block N] <address> <slot>`.

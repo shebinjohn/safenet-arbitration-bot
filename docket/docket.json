@@ -1,5 +1,5 @@
 {
-  "date": "27 November 2026",
+  "date": "30 November 2026",
   "sentinelsObserved": "24 November 2026",
   "sentinels": {
     "0x101d59dbb8c5e70f45d52634f23800fca4fbe031": "OpenCover",
@@ -11,8 +11,8 @@
     {
       "id": "0xc3f9a39d441fff84a1e296ebc6d3bbe26188af4d760829996e489d078b295b73",
       "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
-      "draft": "not accepted",
-      "decidedBy": "3 judgments, all thrown out",
+      "draft": "secure",
+      "decidedBy": "Accepted case, fourth judgment (reopened)",
       "executed": "after the freeze"
     },
     {
@@ -33,6 +33,12 @@
       "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
       "draft": "secure",
       "decidedBy": "Accepted case, second judgment"
+    },
+    {
+      "id": "0xca755c0345b5141657774799a27e03030689f9e2783c34e11a064bc9f88d8ac2",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "not accepted",
+      "decidedBy": "2 judgments, both thrown out"
     }
   ]
 }

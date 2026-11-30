@@ -274,3 +274,40 @@ Lessons:
   `transfers -all`; `executions -all` still worked an hour later. Record quota hits.
 - Another 5-hour usage-limit stop at ~18:00 UTC (reset 18:30); the judge was resumed
   with SendMessage rather than restarted.
+
+### Reopened: CCTP bridge approval (R-4.4), `0xc3f9a39d441f…`, 2026-11-30: secure, accepted
+
+- The user asked to weigh Circle's official developer documentation. Added `www.circle.com`
+  and `circle.com` to `sources.allow`.
+- What cured judgment 3 (all from existing arbot commands):
+  - an onchain-derived link from the trace: every frame from depth 2 succeeded, so by
+    verified source the spender was TokenMinterV2's `localTokenMessenger` and TokenMinterV2 a
+    USDC minter (`burn` is `onlyLocalTokenMessenger` / `onlyMinters`);
+  - an earlier burn by another caller, confirmed with `arbot events`;
+  - www.circle.com pages that claim USDC and CCTP and link developers.circle.com as their docs.
+- The judge (4th judgment, past the usual 3, because of the reopening) accepted case 12 and
+  followed `0x266a0fe0…`.
+- Lesson: when a judge asks for "an onchain link", a successful simulated call through a
+  permissioned function, plus its verified modifier, is an arbot-reportable link. Ask the
+  detective for frame-by-frame errors and the modifiers' source up front.
+- github.com pages answered 403 ("GitHub access to this repository is not enabled for this
+  session"); raw.githubusercontent.com worked. Not worked around.
+- developers.circle.com pages carry text aimed at AI agents; the detective read it as data.
+
+### LayerSwap bridge via LI.FI diamond (R-4.3), `0xca755c0345b5…`, 2026-11-30: not accepted
+
+- USDT approve to the LI.FI diamond `0x1231…4eae`, then `swapAndStartBridgeTokensViaLayerSwap`
+  (LayerSwapFacet). The receivers (`depositoryReceiver`, fee recipients, `bridgeData.receiver`)
+  are tuple arguments; arbot can't decode them, and the trace shows no recipients.
+- The Safe's four earlier LayerSwap deposits all ended at `0x2fc6…befe` (from their logs).
+- Judgment 1 threw out `insecure` (resting on the unread field); judgment 2 threw out
+  conditional `secure` and said no argument settles it while the payload is unread. I stopped
+  after 2 judgments and sent it as not accepted, with the hand-decoding steps for the Council.
+- The prosecutor asked for calldata words and offsets: refused as hand-decoding, recorded as G1.
+- Added `docs.li.fi`, `docs.layerswap.io` to `sources.allow`; `arbot source fetch` reports no
+  page text, so landing pages added nothing.
+- Lesson: for a bridge/diamond call with tuple receivers, don't spend judge rounds. Write the
+  draft as not accepted, with the fields to decode, once judgment 1 says the field is direct
+  evidence.
+- Docket preview: a 42-hex address in plain text inside a nested list overflowed at 390px.
+  Put long hex in backticks, even inside quotations.

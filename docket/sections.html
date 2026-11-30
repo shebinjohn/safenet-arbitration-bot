@@ -1,20 +1,20 @@
 <section class="group">
-  <div class="group-head"><h2>A bridge approval to a spender the Safe never used</h2><span class="pill open">no case accepted, R-4.4</span></div>
-  <p>One <code>DENIED</code> vote cites <code>R-4.4</code>, from sentinel {{sentinel:0xc84a0928632382e75c543acced101b9525027362}}; {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}} approved.</p>
+  <div class="group-head"><h2>A bridge approval to a spender the Safe never used</h2><span class="pill secure">secure, R-4.4</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.4</code>, from sentinel {{sentinel:0xc84a0928632382e75c543acced101b9525027362}}; {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}} approved. Reopened on 30 November to weigh Circle's official documentation.</p>
   <div class="two">
     <div>
       <h3>{{req:c3f9a39d441f}} (Ethereum, nonce 22)</h3>
       <ul>
         <li><strong>Call:</strong> a MultiSendCallOnly batch from the Safe {{addr:1:0x659e3d25240731415b3f3ceb89d27f1169a66022}}: <code>approve</code> of 788250000 of {{addr:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48}} (claims <code>USDC</code>), 9610 base units below its balance, to {{addr:1:0x28b5a0e9c621a5badaa536219b3a228c8168cf5d}}, then a call to that spender with selector <code>0x8e0250ee</code>.</li>
         <li><strong>Spender:</strong> a Sourcify-verified <code>AdminUpgradableProxy</code>. In the simulation it delegates to {{addr:1:0x555e272506c06e7e559d57418563742afe363ec8}}, verified as <code>TokenMessengerV2</code>, whose <code>0x8e0250ee</code> is <code>depositForBurn</code>. By its verified source, no argument of the call grants a permission over the Safe's assets; who receives the minted value is an R-4.3 question, which no sentinel cited.</li>
-        <li><strong>History:</strong> 22 executions, complete; none calls, approves or pays the spender or calls USDC. The Safe's only USDC is one incoming transfer of 788259610, about 21 hours before the proposal.</li>
-        <li><strong>Documentation:</strong> pages on developers.circle.com, observed after the proposal, list the spender as <code>TokenMessengerV2</code> on Ethereum and the token as USDC, and describe approving USDC and then calling <code>depositForBurn</code>, with an example on a testnet.</li>
-        <li><strong>Cases:</strong> three <code>secure</code> cases, thrown out over § 2.4: the first on the batch alone, the second on the address listing alone, the third on documentation attributed only to its domain.</li>
-        <li><strong>Draft:</strong> no case accepted in 3 judgments. Human review required.</li>
+        <li><strong>History:</strong> 22 executions, complete; none calls, approves or pays the spender or calls USDC.</li>
+        <li><strong>Onchain link:</strong> in the simulation at the Safe block, the spender's <code>burn</code> on {{addr:1:0xfd78ee919681417d192449715b2594ab58f5d002}} (<code>TokenMinterV2</code>) and its <code>burn</code> on USDC both succeed. By their verified source, that requires the spender to be the minter's registered messenger and the minter a USDC minter. A transaction of 18 February 2025, {{tx:1:0x087a2ffa45c8b44e9ae37dca7f5650a05c4e826ef3630499f3834f0aaad956f3}}, shows another caller using the spender for the same burn.</li>
+        <li><strong>Documentation:</strong> developers.circle.com lists the spender as <code>TokenMessengerV2</code> and describes approve-then-<code>depositForBurn</code>. www.circle.com says Circle issues USDC and provides CCTP, and links to those pages as its documentation. All observed after the proposal.</li>
+        <li><strong>Draft:</strong> secure, case 12 accepted in a fourth judgment, after the reopening. Judgments 1 to 3 threw out three earlier cases. Human review required.</li>
       </ul>
     </div>
   </div>
-  <div class="callout"><p><strong>For the Council on {{req:c3f9a39d441f}}:</strong> the judge's final note says the undecoded arguments can't change the R-4.4 verdict, and the argument doesn't point to <code>insecure</code> either. The one question is how much weight the developers.circle.com pages carry under § 2.4, § 3.4 and § 3.8. If they make the spender the documented counterparty of a USDC approval, the last case gives <code>secure</code>. If not, the evidence is evenly balanced and the transaction <code>insecure</code>. Unlike {{prec:0x266a0fe0}} and {{prec:0xa2e204cf}}, there is no onchain link between token and spender and no source from before the proposal; an onchain read of the spender's admin, or of USDC's minter configuration, would settle it. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction after the freeze; that is status only.</p></div>
+  <div class="callout"><p><strong>For the Council on {{req:c3f9a39d441f}}:</strong> the draft follows {{prec:0x266a0fe0}}, an onchain link between token and spender plus documentation observed after the proposal. Its onchain link is weaker: it's derived from a simulation, not a storage read or a log naming the spender. A direct read of the minter's <code>localTokenMessenger</code> and USDC's <code>isMinter</code> at the Safe block would settle it, and <code>arbot</code> can't make it yet. If the Council finds that link too indirect and gives the pages little weight, the evidence is evenly balanced and the transaction <code>insecure</code> (§ 3.8). Flagged for SafeDAO (§ 5.1). The Safe executed the transaction after the freeze; that is status only.</p></div>
 </section>
 
 <section class="group">
@@ -69,6 +69,24 @@
   <div class="callout"><p><strong>For the Council on {{req:ac1e39678da5}}:</strong> the silo's own code hasn't been compared with a <code>Silo</code> build artifact, and the vault's stored silo isn't read. The draft weighs both as no fact on the other side, following the Council's vault rulings {{prec:0xd39dc3a7}} and {{prec:0xb2aaafd4}}. If the Council gives the Safe's link no weight, {{prec:0x0263bd9a}} is the closer ruling. Flagged for SafeDAO (§ 5.1).</p></div>
 </section>
 
+<section class="group">
+  <div class="group-head"><h2>A LayerSwap bridge deposit whose receivers aren't decoded</h2><span class="pill open">no case accepted, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}}; {{sentinel:0xc84a0928632382e75c543acced101b9525027362}} approved.</p>
+  <div class="two">
+    <div>
+      <h3>{{req:ca755c0345b5}} (Ethereum, nonce 53)</h3>
+      <ul>
+        <li><strong>Call:</strong> a MultiSendCallOnly batch from the Safe {{addr:1:0x2b33c1ab1fcd2b5f29bb7306ca5f1919ae06fa39}}: <code>approve</code> of 1000000000 of {{addr:1:0xdac17f958d2ee523a2206206994597c13d831ec7}} (claims <code>USDT</code>) to the LI.FI diamond {{addr:1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae}}, then <code>swapAndStartBridgeTokensViaLayerSwap</code> on its Sourcify-verified <code>LayerSwapFacet</code>.</li>
+        <li><strong>Where value goes:</strong> by the facet's verified source, to the call's <code>depositoryReceiver</code> (whitelisted by the depository), fee recipients, and a destination-chain <code>bridgeData.receiver</code>. All are tuple arguments that <code>arbot</code> doesn't decode, and the trace shows no recipients.</li>
+        <li><strong>History:</strong> 53 executions, complete. 11 approve and call the diamond. In the four earlier LayerSwap deposits (nonces 46, 47, 49, 52), the logged tokens all reached {{addr:1:0x2fc617e933a52713247ce25730f6695920b3befe}}, a codeless account the Safe never paid directly.</li>
+        <li><strong>Cases:</strong> case 3 argued <code>insecure</code> from the receiver being unread, and case 5 argued <code>secure</code>, conditional on it. Both were thrown out: the receiver is direct evidence in the payload that nobody has read.</li>
+        <li><strong>Draft:</strong> no case accepted in 2 judgments. Human review required. Not executed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on {{req:ca755c0345b5}}:</strong> decode call 2 with the facet's ABI. If <code>depositoryReceiver</code> is {{addr:1:0x2fc617e933a52713247ce25730f6695920b3befe}}, and the fee recipients and <code>bridgeData.receiver</code> match those of nonces 46 to 52, the recipients are prior counterparties of this route, which points to <code>secure</code>. Any new recipient falls under {{prec:0x82c7a6da}} (insecure) unless address-specific evidence places it inside. Whether the destination-chain receiver is a § 2.4 target is novel and flagged for SafeDAO (§ 5.1).</p></div>
+</section>
+
 <section>
   <h2>Notes</h2>
   <ul>
@@ -80,10 +98,10 @@
         <li>It can't make a view call to, or read the storage of, an arbitrary contract, such as a router's owner or facets.</li>
         <li>It can't give the time of a past block.</li>
         <li>It can't decode an argument that is a tuple, such as a swap's <code>beneficiary</code>, or show a simulation's logs or the arguments of its calls, so it can't say who a swap or exit pays.</li>
-        <li>It can't decode a call to a proxy with its implementation's ABI, or read a proxy's implementation and admin slots, as in {{req:c3f9a39d441f}} and {{req:ffa3c8072266}}.</li>
+        <li>It can't decode a call to a proxy with its implementation's ABI, or read a proxy's implementation and admin slots, as in {{req:c3f9a39d441f}} and {{req:ffa3c8072266}}, or resolve a diamond's facet ABI, as in {{req:ca755c0345b5}}.</li>
       </ul>
       The last four are candidates for the <code>add-evidence</code> skill.</li>
-    <li><strong>How these were run.</strong> Precedents were checked against the 70 rulings of upstream <code>main</code>'s corpus. The newer drafts use Etherscan through a configured API key; its listings are offchain, and the drafts label what the chain doesn't confirm. The Safe Transaction Service now has a key too, but still answered 429 at times; the drafts' facts come from runs that succeeded. Of the public Arbitrum RPCs, only Blast's served old state for <code>0x863d…</code>. For {{req:c3f9a39d441f}}, <code>arbot source fetch</code> read Circle's pages from an allowlist of developers.circle.com, github.com and raw.githubusercontent.com; each page is recorded with its URL, observation time and hash.</li>
+    <li><strong>How these were run.</strong> Precedents were checked against the 70 rulings of upstream <code>main</code>'s corpus. The newer drafts use Etherscan through a configured API key; its listings are offchain, and the drafts label what the chain doesn't confirm. The Safe Transaction Service now has a key too, but still answered 429 at times; the drafts' facts come from runs that succeeded. Of the public Arbitrum RPCs, only Blast's served old state for <code>0x863d…</code>. For {{req:c3f9a39d441f}}, <code>arbot source fetch</code> read Circle's pages from an allowlist of developers.circle.com, www.circle.com, circle.com, github.com and raw.githubusercontent.com; each page is recorded with its URL, observation time and hash. github.com pages answered 403 from this session, so Circle's commit pages weren't read.</li>
   </ul>
 </section>
 

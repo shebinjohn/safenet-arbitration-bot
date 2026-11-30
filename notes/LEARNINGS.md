@@ -311,3 +311,15 @@ Lessons:
   evidence.
 - Docket preview: a 42-hex address in plain text inside a nested list overflowed at 390px.
   Put long hex in backticks, even inside quotations.
+
+### Repeat USDT payment with lookalikes (R-4.3), `0x9498ad7a1d1b…`, 2026-11-30: secure, accepted
+
+- Recipient paid by the Safe at nonces 105 and 107. Judgment 1 threw out case 1: its lookalike test used
+  first-4/last-5 digits and missed `0xd30b53c2…a0c5` (first-4/last-4), which oversight had seen in the
+  Safe's transfer listing.
+- That address only appears in `Transfer` logs of a fake token (`US᠋DT`, hidden U+180B) emitted by a third
+  party 2 and 7 blocks after each real payment, the classic poisoning pattern. The ordering (real payee
+  first) decided it.
+- Lesson: for every R-4.3 transfer, ask the detective up front for a first-4/last-4 resemblance search over all
+  counterparties, including addresses that appear only in incoming logs, with first-appearance ordering
+  against the first payment.

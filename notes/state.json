@@ -1,8 +1,8 @@
 {
   "lastChecked": {
-    "time": "2026-11-30T12:00:00Z",
-    "gnosisBlock": 49543903,
-    "corpusBlock": 49538678,
+    "time": "2026-11-30T16:03:31Z",
+    "gnosisBlock": 49548632,
+    "corpusBlock": 49545713,
     "corpusRulings": 77
   },
   "docket": "https://claude.ai/artifact/2rFWUeyvtE3v1f5ZWvc5SV",
@@ -263,6 +263,23 @@
       "decidedBy": "2 judgments, both thrown out (undecoded tuple receivers)",
       "onchainState": "FROZEN",
       "deadline": 50027743,
+      "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null
+    },
+    {
+      "id": "0x9498ad7a1d1bf65b7c17cfcf118f5186104087c0513b6c77824430fb94ee8381",
+      "short": "9498ad7a1d1b",
+      "chainId": 1,
+      "safe": "0x105747c8af61d029f335f0b46e232175a9fd1029",
+      "nonce": 137,
+      "disputedRules": [
+        "R-4.3"
+      ],
+      "draft": "secure",
+      "decidedBy": "Accepted case, second judgment",
+      "onchainState": "FROZEN",
+      "deadline": 50032472,
       "docketStatus": "on docket",
       "councilOutcome": null,
       "councilContext": null

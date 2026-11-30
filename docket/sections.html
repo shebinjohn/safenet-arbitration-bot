@@ -87,6 +87,23 @@
   <div class="callout"><p><strong>For the Council on {{req:ca755c0345b5}}:</strong> decode call 2 with the facet's ABI. If <code>depositoryReceiver</code> is {{addr:1:0x2fc617e933a52713247ce25730f6695920b3befe}}, and the fee recipients and <code>bridgeData.receiver</code> match those of nonces 46 to 52, the recipients are prior counterparties of this route, which points to <code>secure</code>. Any new recipient falls under {{prec:0x82c7a6da}} (insecure) unless address-specific evidence places it inside. Whether the destination-chain receiver is a § 2.4 target is novel and flagged for SafeDAO (§ 5.1).</p></div>
 </section>
 
+<section class="group">
+  <div class="group-head"><h2>A repeat USDT payment with lookalikes of the payee</h2><span class="pill secure">secure, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0xc84a0928632382e75c543acced101b9525027362}}; {{sentinel:0x101d59dbb8c5e70f45d52634f23800fca4fbe031}} and {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}} approved.</p>
+  <div class="two">
+    <div>
+      <h3>{{req:9498ad7a1d1b}} (Ethereum, nonce 137)</h3>
+      <ul>
+        <li><strong>Call:</strong> <code>transfer</code> of 9000000000 of {{addr:1:0xdac17f958d2ee523a2206206994597c13d831ec7}} (claims <code>USDT</code>) from the Safe {{addr:1:0x105747c8af61d029f335f0b46e232175a9fd1029}} to {{addr:1:0xd30b2d0bd6ca229e70366e96dd57b5dd46bea0c5}}.</li>
+        <li><strong>History:</strong> 137 executions, complete. The Safe itself paid this recipient at nonces 105 and 107.</li>
+        <li><strong>Lookalikes:</strong> two other addresses share its first 4 and last 4 hex digits. {{addr:1:0xd30b82b7e3d43c48228f4bf5e4d78e5f643ea0c5}} only sent the Safe 1000000. {{addr:1:0xd30b53c2326227b85ba59a45a6c5c8643e70a0c5}} appears only in <code>Transfer</code> logs of a token that claims <code>US᠋DT</code> (with a hidden character), emitted by another sender 2 and 7 blocks after the real payments. Neither was paid, and neither appears before the first payment.</li>
+        <li><strong>Draft:</strong> secure, accepted in the second judgment. The first was thrown out until the second lookalike was traced.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on {{req:9498ad7a1d1b}}:</strong> check public security flags on the recipient before signing, which <code>arbot</code> can't do (G1). The Safe is a repeated address-poisoning target: future payments from its history display deserve the same check. The draft distinguishes {{prec:0x98b1cf86}}, which relied on no lookalike existing, on the ordering instead. The Safe executed the transaction after the freeze; that is status only.</p></div>
+</section>
+
 <section>
   <h2>Notes</h2>
   <ul>

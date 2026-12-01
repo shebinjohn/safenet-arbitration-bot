@@ -1,9 +1,9 @@
 {
   "lastChecked": {
-    "time": "2026-12-01T12:02:44Z",
+    "time": "2026-12-01T16:02:46Z",
     "gnosisBlock": 49562789,
-    "corpusBlock": 49554928,
-    "corpusRulings": 77
+    "corpusBlock": 49566135,
+    "corpusRulings": 81
   },
   "docket": "https://claude.ai/artifact/2rFWUeyvtE3v1f5ZWvc5SV",
   "requests": [
@@ -225,7 +225,7 @@
           "0x28ed8e742b7b0131f067a1b15a7308949e8fec7e51505069e2b610d4382f7580",
           "0x82c7a6da326c2d42f853064fa863861fa21e3a7b32fed66de4eb48e231b56aa7"
         ],
-        "corpusFile": null
+        "corpusFile": "corpus/0xffa3c8072266bdf3981cb0de27f5684d9b9459c3e4d02231713e32a9af911ddc.md"
       }
     },
     {
@@ -254,7 +254,7 @@
           "0xc5f628b1f456be6de95ed3f729547dca96ba88a1acfa08478532d435252cb396",
           "0x844fe527e82fbf88b70e05db4c487de8143ca5d3b97e2eca24f6348c4d894434"
         ],
-        "corpusFile": null
+        "corpusFile": "corpus/0xa7682c0359629555e3e5166cd603cc18b00e7d4804b845f60ece8627f92023ea.md"
       }
     },
     {
@@ -286,7 +286,7 @@
           "0x0263bd9a76793c3bdd19e1ac7718ba4646e190fc97661519bf20f41194f3e3c3",
           "0x844fe527e82fbf88b70e05db4c487de8143ca5d3b97e2eca24f6348c4d894434"
         ],
-        "corpusFile": null
+        "corpusFile": "corpus/0xac1e39678da522567017855de0fab2f49ac0b34b871ed0b49aabdde50e13c1d7.md"
       }
     },
     {
@@ -333,7 +333,7 @@
           "0x26eccf3e8d13579055012521da30f303af31d8c3ac2336dd24c92f54f808548f",
           "0x586a2ed7fc5cbbe9043a34fb9d9d81a7f46b66740a84767c8515b782b97cf6eb"
         ],
-        "corpusFile": null
+        "corpusFile": "corpus/0x9498ad7a1d1bf65b7c17cfcf118f5186104087c0513b6c77824430fb94ee8381.md"
       }
     }
   ]

@@ -1,8 +1,8 @@
 {
   "lastChecked": {
-    "time": "2026-11-30T16:03:31Z",
-    "gnosisBlock": 49548632,
-    "corpusBlock": 49545713,
+    "time": "2026-12-01T11:02:50Z",
+    "gnosisBlock": 49562757,
+    "corpusBlock": 49554928,
     "corpusRulings": 77
   },
   "docket": "https://claude.ai/artifact/2rFWUeyvtE3v1f5ZWvc5SV",
@@ -210,11 +210,23 @@
       ],
       "draft": "not accepted",
       "decidedBy": "Oversight limit; no judgment",
-      "onchainState": "FROZEN",
+      "onchainState": "RESOLVED_APPROVED",
       "deadline": 49961457,
-      "docketStatus": "on docket",
-      "councilOutcome": null,
-      "councilContext": null
+      "docketStatus": "removed: settled onchain",
+      "councilOutcome": "secure",
+      "councilContext": {
+        "record": {
+          "block": 49562757,
+          "txHash": "0x73af512787dbf47fd6e1d3a3c40b27d1a6e65a130b828cc97e065d62ea163afb"
+        },
+        "summary": "Pendle exitPostExpToToken redeems the Safe's expired PT into USDC paid to the Safe itself; a trace shows no other recipient; secure under R-4.3.",
+        "precedents": [
+          "0xeb623117ee4cadbf13383747774b5e44532dba26f807a302bd51399c6e3f6289",
+          "0x28ed8e742b7b0131f067a1b15a7308949e8fec7e51505069e2b610d4382f7580",
+          "0x82c7a6da326c2d42f853064fa863861fa21e3a7b32fed66de4eb48e231b56aa7"
+        ],
+        "corpusFile": null
+      }
     },
     {
       "id": "0xa7682c0359629555e3e5166cd603cc18b00e7d4804b845f60ece8627f92023ea",

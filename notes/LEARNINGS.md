@@ -323,3 +323,11 @@ Lessons:
 - Lesson: for every R-4.3 transfer, ask the detective up front for a first-4/last-4 resemblance search over all
   counterparties, including addresses that appear only in incoming logs, with first-appearance ordering
   against the first payment.
+
+### 2026-12-01: `0xffa3c8072266…` ruled `secure` (Council)
+
+- Record: Gnosis Chain tx `0x73af…3afb`, block 49562757. No case had been accepted (oversight limit).
+- The Council decoded the router call's `receiver` (the Safe) and used a trace that pays 119,771.66 USDC
+  to the Safe only, plus Pendle's deployment list (`deployments/1-core.json`) and developer docs.
+  This is the third undecoded-receiver draft that the Council settled by decoding (2d01, ffa3), and the
+  same check the docket's callout asked for. The tuple/argument decoding gap stays top priority.

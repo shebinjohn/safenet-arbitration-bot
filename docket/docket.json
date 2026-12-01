@@ -1,5 +1,5 @@
 {
-  "date": "30 November 2026",
+  "date": "1 December 2026",
   "sentinelsObserved": "24 November 2026",
   "sentinels": {
     "0x101d59dbb8c5e70f45d52634f23800fca4fbe031": "OpenCover",
@@ -14,13 +14,6 @@
       "draft": "secure",
       "decidedBy": "Accepted case, fourth judgment (reopened)",
       "executed": "after the freeze"
-    },
-    {
-      "id": "0xffa3c8072266bdf3981cb0de27f5684d9b9459c3e4d02231713e32a9af911ddc",
-      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
-      "draft": "not accepted",
-      "decidedBy": "Oversight limit; no judgment",
-      "executed": "during voting"
     },
     {
       "id": "0xa7682c0359629555e3e5166cd603cc18b00e7d4804b845f60ece8627f92023ea",

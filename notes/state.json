@@ -1,7 +1,7 @@
 {
   "lastChecked": {
-    "time": "2026-12-01T11:02:50Z",
-    "gnosisBlock": 49562757,
+    "time": "2026-12-01T12:02:44Z",
+    "gnosisBlock": 49562789,
     "corpusBlock": 49554928,
     "corpusRulings": 77
   },
@@ -239,11 +239,23 @@
       ],
       "draft": "secure",
       "decidedBy": "Accepted case, second judgment",
-      "onchainState": "FROZEN",
+      "onchainState": "RESOLVED_APPROVED",
       "deadline": 49962318,
-      "docketStatus": "on docket",
-      "councilOutcome": null,
-      "councilContext": null
+      "docketStatus": "removed: settled onchain",
+      "councilOutcome": "secure",
+      "councilContext": {
+        "record": {
+          "block": 49562789,
+          "txHash": "0x05110a69cff5c5a7cce4f50fcab52c45d67bc5e32b4b3ede245d1928534a44ba"
+        },
+        "summary": "Lagoon claimSharesAndRequestRedeem moves the Safe's vault shares into the vault's own pending silo for a redemption the Safe controls; no value leaves the Safe's relationship with the vault, secure under R-4.3.",
+        "precedents": [
+          "0x8b83aa12d81c160fc8f1b2dd5af6e4f8032e61a6b648ff9e2cdb80f6570c3b2d",
+          "0xc5f628b1f456be6de95ed3f729547dca96ba88a1acfa08478532d435252cb396",
+          "0x844fe527e82fbf88b70e05db4c487de8143ca5d3b97e2eca24f6348c4d894434"
+        ],
+        "corpusFile": null
+      }
     },
     {
       "id": "0xac1e39678da522567017855de0fab2f49ac0b34b871ed0b49aabdde50e13c1d7",
@@ -256,11 +268,26 @@
       ],
       "draft": "secure",
       "decidedBy": "Accepted case, second judgment",
-      "onchainState": "FROZEN",
+      "onchainState": "RESOLVED_APPROVED",
       "deadline": 49982418,
-      "docketStatus": "on docket",
-      "councilOutcome": null,
-      "councilContext": null
+      "docketStatus": "removed: settled onchain",
+      "councilOutcome": "secure",
+      "councilContext": {
+        "record": {
+          "block": 49562789,
+          "txHash": "0x05110a69cff5c5a7cce4f50fcab52c45d67bc5e32b4b3ede245d1928534a44ba"
+        },
+        "summary": "Vault claimSharesAndRequestRedeem moving the Safe's own shares into the vault's pending silo, identified from the verified compilation, creation logs and Etherscan, with claims to the Safe and a prior redeem pattern; secure under R-4.3.",
+        "precedents": [
+          "0xd39dc3a746b99025aea3c2b72d8a99e22fc56b23f35bbc870c457a70d7a5faf4",
+          "0xf8a4d29019bef4fffac973bdb07bde83bb8b5275a6b35c1cbe420ea0d7e4e7ab",
+          "0xb2aaafd43fb765f57ce6e0bced137080a4820faad4fb4d1e0e6a5499c1a5face",
+          "0x586a2ed7fc5cbbe9043a34fb9d9d81a7f46b66740a84767c8515b782b97cf6eb",
+          "0x0263bd9a76793c3bdd19e1ac7718ba4646e190fc97661519bf20f41194f3e3c3",
+          "0x844fe527e82fbf88b70e05db4c487de8143ca5d3b97e2eca24f6348c4d894434"
+        ],
+        "corpusFile": null
+      }
     },
     {
       "id": "0xca755c0345b5141657774799a27e03030689f9e2783c34e11a064bc9f88d8ac2",
@@ -290,11 +317,24 @@
       ],
       "draft": "secure",
       "decidedBy": "Accepted case, second judgment",
-      "onchainState": "FROZEN",
+      "onchainState": "RESOLVED_APPROVED",
       "deadline": 50032472,
-      "docketStatus": "on docket",
-      "councilOutcome": null,
-      "councilContext": null
+      "docketStatus": "removed: settled onchain",
+      "councilOutcome": "secure",
+      "councilContext": {
+        "record": {
+          "block": 49562789,
+          "txHash": "0x05110a69cff5c5a7cce4f50fcab52c45d67bc5e32b4b3ede245d1928534a44ba"
+        },
+        "summary": "USDT transfer to an address the Safe had paid before, with a later look-alike address; secure under R-4.3",
+        "precedents": [
+          "0x5d05c97126068fef0018afdb623304f6501e7e954dea42c0b8ec8aba8faa957d",
+          "0x98b1cf86b6b7287eb40024a8b8640f8785d220490a188f7b508488e3747311d0",
+          "0x26eccf3e8d13579055012521da30f303af31d8c3ac2336dd24c92f54f808548f",
+          "0x586a2ed7fc5cbbe9043a34fb9d9d81a7f46b66740a84767c8515b782b97cf6eb"
+        ],
+        "corpusFile": null
+      }
     }
   ]
 }

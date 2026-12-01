@@ -331,3 +331,10 @@ Lessons:
   to the Safe only, plus Pendle's deployment list (`deployments/1-core.json`) and developer docs.
   This is the third undecoded-receiver draft that the Council settled by decoding (2d01, ffa3), and the
   same check the docket's callout asked for. The tuple/argument decoding gap stays top priority.
+
+### 2026-12-01: a768, ac1e, 9498 ruled `secure` (Council, one transaction)
+
+- Record: Gnosis Chain tx `0x0511…44ba`, block 49562789. All three match their accepted drafts.
+- 9498's ruling cites `0x98b1cf86…` among its precedents, so the Council didn't see the
+  lookalike-ordering distinction as a departure.
+- `eth.drpc.org` answered 429 on back-to-back `arbot info` calls; spacing reads ~20 s apart worked.

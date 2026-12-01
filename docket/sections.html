@@ -18,40 +18,6 @@
 </section>
 
 <section class="group">
-  <div class="group-head"><h2>A vault redeem request</h2><span class="pill secure">secure, R-4.3</span></div>
-  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0xc84a0928632382e75c543acced101b9525027362}}; {{sentinel:0x101d59dbb8c5e70f45d52634f23800fca4fbe031}} and {{sentinel:0xb28eb357bfa420c17bae3e6bfdb50094fb5babf2}} approved.</p>
-  <div class="two">
-    <div>
-      <h3>{{req:a7682c035962}} (Ethereum, nonce 19)</h3>
-      <ul>
-        <li><strong>Call:</strong> <code>claimSharesAndRequestRedeem(uint256)</code> from the Safe {{addr:1:0x77bfbb13ea59877802e4c3487d0a91bce14e9e14}} on the Lagoon vault {{addr:1:0xfd104766499a3ff60ea85b5c6015ba9e32b8c891}}, whose implementation {{addr:1:0xe50554ec802375c9c3f9c087a8a7bb8c26d3dedf}} is Sourcify-verified as <code>Vault</code>. It names no recipient: claims go to the Safe, and the requested shares move to the vault's pending silo.</li>
-        <li><strong>Silo:</strong> {{addr:1:0x0efdab6588c62b9ed584172a419325007abd88d5}}, a verified <code>Silo</code>. The verified source assigns the silo once, in an initializer that can't run again, and the vault's creation and later logs, all before the Safe block, identify it.</li>
-        <li><strong>Link:</strong> the vault was created by {{addr:1:0x423ba0286c1f8ed6985180b61b3d81c013a48381}}, an owner of the Safe who also created the Safe. The Safe holds the vault's token, and two other users' identical calls moved their shares to the same silo.</li>
-        <li><strong>Draft:</strong> secure, accepted in the second judgment after the first case was thrown out over how the silo was identified. Human review required.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout"><p><strong>For the Council on {{req:a7682c035962}}:</strong> this is the vault pattern that the Council ruled <code>secure</code> today in three requests, here on a vault that an owner of the Safe created. <code>arbot</code> can't read the vault's stored silo, or the proxy's history between creation and the Safe block; the draft weighs that as minor ambiguity, since no fact points to another recipient. The amount of shares and the Safe's whitelist state aren't shown either. Flagged for SafeDAO (§ 5.1).</p></div>
-</section>
-
-<section class="group">
-  <div class="group-head"><h2>A second vault redeem by the same Safe</h2><span class="pill secure">secure, R-4.3</span></div>
-  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0xc84a0928632382e75c543acced101b9525027362}}; {{sentinel:0x101d59dbb8c5e70f45d52634f23800fca4fbe031}} approved.</p>
-  <div class="two">
-    <div>
-      <h3>{{req:ac1e39678da5}} (Ethereum, nonce 24)</h3>
-      <ul>
-        <li><strong>Call:</strong> <code>claimSharesAndRequestRedeem(uint256)</code> from the same Safe {{addr:1:0x77bfbb13ea59877802e4c3487d0a91bce14e9e14}} on another Lagoon vault, {{addr:1:0xdeab363b122f9f4ff85ab32f6031b01800b01bc1}}, whose implementation {{addr:1:0x6c77c47fb8168e22976c3b0338cb1769c952249f}} is Sourcify-verified as <code>LagoonVault</code> v0.6.0. Claims go to the Safe; the requested shares move to the vault's pending silo.</li>
-        <li><strong>Silo:</strong> {{addr:1:0xae0fb9ba194058fc739f23d930791f463ab01a69}}. Unlike earlier vaults, it isn't verified at Sourcify, and its code differs from theirs. It is identified by the vault's verified compilation, which deploys a <code>Silo</code> with no payout function, by its constructor <code>Approval</code> in the vault's creation, and by Etherscan's verification record.</li>
-        <li><strong>Link:</strong> the vault was created by an owner of the Safe, the Safe holds its token, and at nonces 19 and 20 the Safe made the same kind of redeem on the other vault, each with a logged <code>Transfer</code> of its shares to a Sourcify-verified <code>Silo</code>.</li>
-        <li><strong>Draft:</strong> secure, accepted in the second judgment after the first was thrown out over the unverified silo. Human review required.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout"><p><strong>For the Council on {{req:ac1e39678da5}}:</strong> the silo's own code hasn't been compared with a <code>Silo</code> build artifact, and the vault's stored silo isn't read. The draft weighs both as no fact on the other side, following the Council's vault rulings {{prec:0xd39dc3a7}} and {{prec:0xb2aaafd4}}. If the Council gives the Safe's link no weight, {{prec:0x0263bd9a}} is the closer ruling. Flagged for SafeDAO (§ 5.1).</p></div>
-</section>
-
-<section class="group">
   <div class="group-head"><h2>A LayerSwap bridge deposit whose receivers aren't decoded</h2><span class="pill open">no case accepted, R-4.3</span></div>
   <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}}; {{sentinel:0xc84a0928632382e75c543acced101b9525027362}} approved.</p>
   <div class="two">
@@ -69,29 +35,18 @@
   <div class="callout"><p><strong>For the Council on {{req:ca755c0345b5}}:</strong> decode call 2 with the facet's ABI. If <code>depositoryReceiver</code> is {{addr:1:0x2fc617e933a52713247ce25730f6695920b3befe}}, and the fee recipients and <code>bridgeData.receiver</code> match those of nonces 46 to 52, the recipients are prior counterparties of this route, which points to <code>secure</code>. Any new recipient falls under {{prec:0x82c7a6da}} (insecure) unless address-specific evidence places it inside. Whether the destination-chain receiver is a § 2.4 target is novel and flagged for SafeDAO (§ 5.1).</p></div>
 </section>
 
-<section class="group">
-  <div class="group-head"><h2>A repeat USDT payment with lookalikes of the payee</h2><span class="pill secure">secure, R-4.3</span></div>
-  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0xc84a0928632382e75c543acced101b9525027362}}; {{sentinel:0x101d59dbb8c5e70f45d52634f23800fca4fbe031}} and {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}} approved.</p>
-  <div class="two">
-    <div>
-      <h3>{{req:9498ad7a1d1b}} (Ethereum, nonce 137)</h3>
-      <ul>
-        <li><strong>Call:</strong> <code>transfer</code> of 9000000000 of {{addr:1:0xdac17f958d2ee523a2206206994597c13d831ec7}} (claims <code>USDT</code>) from the Safe {{addr:1:0x105747c8af61d029f335f0b46e232175a9fd1029}} to {{addr:1:0xd30b2d0bd6ca229e70366e96dd57b5dd46bea0c5}}.</li>
-        <li><strong>History:</strong> 137 executions, complete. The Safe itself paid this recipient at nonces 105 and 107.</li>
-        <li><strong>Lookalikes:</strong> two other addresses share its first 4 and last 4 hex digits. {{addr:1:0xd30b82b7e3d43c48228f4bf5e4d78e5f643ea0c5}} only sent the Safe 1000000. {{addr:1:0xd30b53c2326227b85ba59a45a6c5c8643e70a0c5}} appears only in <code>Transfer</code> logs of a token that claims <code>US᠋DT</code> (with a hidden character), emitted by another sender 2 and 7 blocks after the real payments. Neither was paid, and neither appears before the first payment.</li>
-        <li><strong>Draft:</strong> secure, accepted in the second judgment. The first was thrown out until the second lookalike was traced.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout"><p><strong>For the Council on {{req:9498ad7a1d1b}}:</strong> check public security flags on the recipient before signing, which <code>arbot</code> can't do (G1). The Safe is a repeated address-poisoning target: future payments from its history display deserve the same check. The draft distinguishes {{prec:0x98b1cf86}}, which relied on no lookalike existing, on the ordering instead. The Safe executed the transaction after the freeze; that is status only.</p></div>
-</section>
-
 <section>
   <h2>Notes</h2>
   <ul>
     <li><strong>Settled since the last version.</strong> In Gnosis Chain transaction {{tx:100:0x74257d214ed898952641a08535edf1d303bd4dc6c1a79bb0b5e63d802feb706a}} (block 49477793), the Council ruled six requests of this docket <code>secure</code> under R-4.3 and removed them from arbitration: <code>0x863d07a43e2c…</code>, <code>0xd39dc3a746b9…</code>, <code>0xf8a4d29019be…</code>, <code>0xb2aaafd43fb7…</code>, <code>0x3296fc227b79…</code> and <code>0x5d7d0c00a4a5…</code>. Five match their drafts. For <code>0x863d07a43e2c…</code>, where no case was accepted, the Council held that a Safe transaction executed onchain before its proposal is prior onchain history under § 2.8, which places its recipient in the expected target set. That answers the precedent conflict the draft raised. The rulings join the corpus once indexed.</li>
     <li><strong>Settled on 27 November.</strong> In Gnosis Chain transaction {{tx:100:0xed6c1608ea4dc9332f57a0596bea61cb79bb54efb95a3d5b3e53d55d4283f9dd}} (block 49498130), the Council ruled <code>0x2d0174daa69d…</code> <code>secure</code> under R-4.3, where no case had been accepted. It found the swap's <code>beneficiary</code> zero, so the verified router pays the output to the Safe, and relied on Velora's documentation of the router and the Safe's earlier use of it. That is the check the draft's callout asked for.</li>
     <li><strong>Settled on 1 December.</strong> In Gnosis Chain transaction {{tx:100:0x73af512787dbf47fd6e1d3a3c40b27d1a6e65a130b828cc97e065d62ea163afb}} (block 49562757), the Council ruled <code>0xffa3c8072266…</code> <code>secure</code> under R-4.3, where no case had been accepted. It found that <code>exitPostExpToToken</code> on Pendle's documented RouterV4 facet names the Safe as receiver, and that a trace pays 119,771.66 USDC to the Safe and to no one else. It relied on Pendle's deployment list and developer documentation. That is the check the draft's callout asked for. The sentinel on the losing side was slashed.</li>
+    <li><strong>Also settled on 1 December.</strong> In Gnosis Chain transaction {{tx:100:0x05110a69cff5c5a7cce4f50fcab52c45d67bc5e32b4b3ede245d1928534a44ba}} (block 49562789), the Council ruled three requests of this docket <code>secure</code> under R-4.3, each matching its draft:
+      <ul>
+        <li><code>0xa7682c035962…</code>, the Lagoon vault redeem into the vault's own pending silo;</li>
+        <li><code>0xac1e39678da5…</code>, the second vault redeem by the same Safe;</li>
+        <li><code>0x9498ad7a1d1b…</code>, the repeat USDT payment to a prior payee with a later lookalike.</li>
+      </ul></li>
     <li><strong>Gaps in <code>arbot</code> that decided outcomes.</strong>
       <ul>
         <li>There is no source of public security flags or labels (§ 2.7). No trusted, free provider is known.</li>

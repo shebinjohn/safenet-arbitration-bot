@@ -16,29 +16,10 @@
       "executed": "after the freeze"
     },
     {
-      "id": "0xa7682c0359629555e3e5166cd603cc18b00e7d4804b845f60ece8627f92023ea",
-      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
-      "draft": "secure",
-      "decidedBy": "Accepted case, second judgment"
-    },
-    {
-      "id": "0xac1e39678da522567017855de0fab2f49ac0b34b871ed0b49aabdde50e13c1d7",
-      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
-      "draft": "secure",
-      "decidedBy": "Accepted case, second judgment"
-    },
-    {
       "id": "0xca755c0345b5141657774799a27e03030689f9e2783c34e11a064bc9f88d8ac2",
       "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
       "draft": "not accepted",
       "decidedBy": "2 judgments, both thrown out"
-    },
-    {
-      "id": "0x9498ad7a1d1bf65b7c17cfcf118f5186104087c0513b6c77824430fb94ee8381",
-      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
-      "draft": "secure",
-      "decidedBy": "Accepted case, second judgment",
-      "executed": "after the freeze"
     }
   ]
 }

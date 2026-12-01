@@ -338,3 +338,11 @@ Lessons:
 - 9498's ruling cites `0x98b1cf86…` among its precedents, so the Council didn't see the
   lookalike-ordering distinction as a departure.
 - `eth.drpc.org` answered 429 on back-to-back `arbot info` calls; spacing reads ~20 s apart worked.
+
+### Withdraw request on a UniswapHook proxy (R-4.3), `0x5b550c9844df…`, 2026-12-01: secure, accepted
+
+- `requestWithdraw` has no receiver; 15 prior calls to the proxy. Etherscan shows earlier `claimWithdraw`
+  payouts to a codeless third address; the case held R-4.3 reaches only this transaction's value.
+- The detective made a key-bearing config copy (`cfg2.json`, mode 644) in the scratchpad to switch RPCs;
+  moved it to `.msgboard/config-chainlist.json` (600) and deleted the copy. Tell sub-agents never to copy
+  config files; offer `config-chainlist.json` when eth.drpc.org returns 429 (no debug_traceCall there).

@@ -35,6 +35,24 @@
   <div class="callout"><p><strong>For the Council on {{req:ca755c0345b5}}:</strong> decode call 2 with the facet's ABI. If <code>depositoryReceiver</code> is {{addr:1:0x2fc617e933a52713247ce25730f6695920b3befe}}, and the fee recipients and <code>bridgeData.receiver</code> match those of nonces 46 to 52, the recipients are prior counterparties of this route, which points to <code>secure</code>. Any new recipient falls under {{prec:0x82c7a6da}} (insecure) unless address-specific evidence places it inside. Whether the destination-chain receiver is a § 2.4 target is novel and flagged for SafeDAO (§ 5.1).</p></div>
 </section>
 
+<section class="group">
+  <div class="group-head"><h2>A withdrawal request whose later claims paid another address</h2><span class="pill secure">secure, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0xb28eb357bfa420c17bae3e6bfdb50094fb5babf2}}; {{sentinel:0xc84a0928632382e75c543acced101b9525027362}} and {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}} approved.</p>
+  <div class="two">
+    <div>
+      <h3>{{req:5b550c9844df}} (Ethereum, nonce 37)</h3>
+      <ul>
+        <li><strong>Call:</strong> <code>requestWithdraw(address,uint256)</code> from the Safe {{addr:1:0x56db38470cbe98ade518c3fdf0ad4de647d81b8d}} on the ERC1967 proxy {{addr:1:0x0a71509dff50940945538b6c9137d26b1d4468a8}}, whose implementation is Sourcify-verified as <code>UniswapHook</code>.</li>
+        <li><strong>Where value goes:</strong> by the verified source, the Safe's own SLP shares go into the contract as a request the Safe controls. There's no receiver parameter, and no native value moves in the simulation.</li>
+        <li><strong>History:</strong> 37 executions, complete. 15 earlier calls to this proxy, 7 of them the same request.</li>
+        <li><strong>Later claims:</strong> Etherscan, not confirmed onchain, shows the Safe's 7 earlier <code>claimWithdraw</code> calls paying USDC to {{addr:1:0x893bf65063485aaa950e58abdd40d095e8aa560d}}, a codeless account that appears nowhere else in its history. The claim's receiver is chosen in that later transaction.</li>
+        <li><strong>Draft:</strong> secure, accepted in the first judgment.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on {{req:5b550c9844df}}:</strong> the draft holds that R-4.3 reaches only what this request moves, and follows the vault request rulings such as {{prec:0xa7682c03}} on that step. If the Council holds that it also reaches the payout of a later claim, the answer turns on whether {{addr:1:0x893bf65063485aaa950e58abdd40d095e8aa560d}} is in the Safe's expected target set. The evidence doesn't settle that, and the claims' onchain logs weren't collected. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction during voting; that is status only.</p></div>
+</section>
+
 <section>
   <h2>Notes</h2>
   <ul>

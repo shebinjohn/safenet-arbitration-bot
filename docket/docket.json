@@ -20,6 +20,13 @@
       "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
       "draft": "not accepted",
       "decidedBy": "2 judgments, both thrown out"
+    },
+    {
+      "id": "0x5b550c9844dfccfcd6ad6059f706304c1f95fa54e8c2bc942e36c6c7d4e11f8f",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "secure",
+      "decidedBy": "Accepted case, first judgment",
+      "executed": "during voting"
     }
   ]
 }

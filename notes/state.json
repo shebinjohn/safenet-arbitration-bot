@@ -1,7 +1,7 @@
 {
   "lastChecked": {
-    "time": "2026-12-01T16:02:46Z",
-    "gnosisBlock": 49562789,
+    "time": "2026-12-01T19:02:32Z",
+    "gnosisBlock": 49567884,
     "corpusBlock": 49566135,
     "corpusRulings": 81
   },
@@ -335,6 +335,23 @@
         ],
         "corpusFile": "corpus/0x9498ad7a1d1bf65b7c17cfcf118f5186104087c0513b6c77824430fb94ee8381.md"
       }
+    },
+    {
+      "id": "0x5b550c9844dfccfcd6ad6059f706304c1f95fa54e8c2bc942e36c6c7d4e11f8f",
+      "short": "5b550c9844df",
+      "chainId": 1,
+      "safe": "0x56db38470cbe98ade518c3fdf0ad4de647d81b8d",
+      "nonce": 37,
+      "disputedRules": [
+        "R-4.3"
+      ],
+      "draft": "secure",
+      "decidedBy": "Accepted case, first judgment",
+      "onchainState": "FROZEN",
+      "deadline": 50051724,
+      "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null
     }
   ]
 }

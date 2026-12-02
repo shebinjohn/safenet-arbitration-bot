@@ -1,7 +1,7 @@
 {
   "lastChecked": {
-    "time": "2026-12-01T19:02:32Z",
-    "gnosisBlock": 49567884,
+    "time": "2026-12-02T02:03:03Z",
+    "gnosisBlock": 49572913,
     "corpusBlock": 49566135,
     "corpusRulings": 81
   },
@@ -350,6 +350,40 @@
       "onchainState": "FROZEN",
       "deadline": 50051724,
       "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null
+    },
+    {
+      "id": "0x9de12d44b816ded0a0d3be9d7893d3aff8a81d96ed45b9b3547ac46fcdd9a283",
+      "short": "9de12d44b816",
+      "chainId": 1,
+      "safe": "0x93a42bdc51bece00a2f31c744fceb4956c4b6f76",
+      "nonce": 8,
+      "disputedRules": [
+        "R-4.3"
+      ],
+      "draft": "secure",
+      "decidedBy": "Accepted case, first judgment",
+      "onchainState": "FROZEN",
+      "deadline": 50056753,
+      "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null
+    },
+    {
+      "id": "0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2",
+      "short": "b6a14accebc0",
+      "chainId": 1,
+      "safe": "0x25854e2a49a6cdaec7f0505b4179834509038549",
+      "nonce": 309,
+      "disputedRules": [
+        "R-4.6"
+      ],
+      "draft": "held",
+      "decidedBy": "2 judgments thrown out; waiting for a trace (eth.drpc.org HTTP 429)",
+      "onchainState": "FROZEN",
+      "deadline": 50054911,
+      "docketStatus": "held: not on docket",
       "councilOutcome": null,
       "councilContext": null
     }

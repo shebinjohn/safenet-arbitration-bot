@@ -53,6 +53,23 @@
   <div class="callout"><p><strong>For the Council on {{req:5b550c9844df}}:</strong> the draft holds that R-4.3 reaches only what this request moves, and follows the vault request rulings such as {{prec:0xa7682c03}} on that step. If the Council holds that it also reaches the payout of a later claim, the answer turns on whether {{addr:1:0x893bf65063485aaa950e58abdd40d095e8aa560d}} is in the Safe's expected target set. The evidence doesn't settle that, and the claims' onchain logs weren't collected. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction during voting; that is status only.</p></div>
 </section>
 
+<section class="group">
+  <div class="group-head"><h2>A small ETH return to an account that funded the Safe</h2><span class="pill secure">secure, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0xc84a0928632382e75c543acced101b9525027362}}; {{sentinel:0x101d59dbb8c5e70f45d52634f23800fca4fbe031}} and {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}} approved.</p>
+  <div class="two">
+    <div>
+      <h3>{{req:9de12d44b816}} (Ethereum, nonce 8)</h3>
+      <ul>
+        <li><strong>Call:</strong> 634348021318319 wei of native ETH from the Safe {{addr:1:0x93a42bdc51bece00a2f31c744fceb4956c4b6f76}} to {{addr:1:0x4a666f96fc8764181194447a7dfdb7d471b301c8}}, a codeless account.</li>
+        <li><strong>History:</strong> 6 executions, complete; the Safe never paid this account.</li>
+        <li><strong>Link:</strong> that account sent the Safe 10000000000000000 wei in block 25289833, logged by the Safe itself. This transaction returns less of the same asset. It also sent the Safe 21 LP-token transfers, which the draft gives no weight either way. Nothing in the Safe's history resembles it.</li>
+        <li><strong>Draft:</strong> secure, accepted in the first judgment, following {{prec:0x97e39ea3}}'s same-asset test. Not executed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on {{req:9de12d44b816}}:</strong> the only link is the account's own unsolicited inflow, and Etherscan shows it as a high-volume sender. If the Council holds that such an inflow can't place a recipient inside the set, the evidence is evenly balanced and the transaction <code>insecure</code> (§ 3.8). Flagged for SafeDAO (§ 5.1).</p></div>
+</section>
+
 <section>
   <h2>Notes</h2>
   <ul>

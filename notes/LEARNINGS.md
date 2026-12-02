@@ -346,3 +346,14 @@ Lessons:
 - The detective made a key-bearing config copy (`cfg2.json`, mode 644) in the scratchpad to switch RPCs;
   moved it to `.msgboard/config-chainlist.json` (600) and deleted the copy. Tell sub-agents never to copy
   config files; offer `config-chainlist.json` when eth.drpc.org returns 429 (no debug_traceCall there).
+
+### Native return to an account that funded the Safe (R-4.3), `0x9de12d44b816…`, 2026-12-02: secure, accepted
+
+- Same-asset, no-more-than-came-in test of `0x97e39ea3…` met by a native SafeReceived inflow; 21 LP-token
+  "dust" inflows given no weight either way.
+
+### Held: R-4.6 batch with an unverified target, `0xb6a14accebc0…`, since 2026-12-01
+
+- Two judgments thrown out; judgment 2 holds the call-1/whole-batch trace decisive. eth.drpc.org has
+  answered HTTP 429 on every request since ~23:00 UTC 2026-12-01; chainlist's default RPC has no
+  debug_traceCall. Not on the docket until the trace is in (see .msgboard/b6a14accebc0/PENDING.md).

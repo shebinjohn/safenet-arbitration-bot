@@ -1,5 +1,5 @@
 {
-  "date": "1 December 2026",
+  "date": "2 December 2026",
   "sentinelsObserved": "24 November 2026",
   "sentinels": {
     "0x101d59dbb8c5e70f45d52634f23800fca4fbe031": "OpenCover",
@@ -27,6 +27,12 @@
       "draft": "secure",
       "decidedBy": "Accepted case, first judgment",
       "executed": "during voting"
+    },
+    {
+      "id": "0x9de12d44b816ded0a0d3be9d7893d3aff8a81d96ed45b9b3547ac46fcdd9a283",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "secure",
+      "decidedBy": "Accepted case, first judgment"
     }
   ]
 }

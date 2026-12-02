@@ -352,8 +352,16 @@ Lessons:
 - Same-asset, no-more-than-came-in test of `0x97e39ea3…` met by a native SafeReceived inflow; 21 LP-token
   "dust" inflows given no weight either way.
 
-### Held: R-4.6 batch with an unverified target, `0xb6a14accebc0…`, since 2026-12-01
+### R-4.6 batch with an unverified third-party target, `0xb6a14accebc0…`, accepted secure 2026-12-02
 
-- Two judgments thrown out; judgment 2 holds the call-1/whole-batch trace decisive. eth.drpc.org has
-  answered HTTP 429 on every request since ~23:00 UTC 2026-12-01; chainlist's default RPC has no
-  debug_traceCall. Not on the docket until the trace is in (see .msgboard/b6a14accebc0/PENDING.md).
+- Judgments 1 and 2 threw out cases until the call-1 and whole-batch traces were in evidence (F20, F21).
+  Once eth.drpc.org stopped returning 429, the traces showed only two STATICCALLs, so the target moved
+  no value and created nothing. Combined with zero allowances (F16) and no execution touching the target
+  since it was created (F22), judgment 3 accepted case 5.
+- For a bare R-4.6 vote on an unverified contract, the trace is the decisive direct evidence (§ 3.8).
+  Get it before the first prosecutor run rather than after two judgments.
+- Oversight flags paraphrases that overstate an Etherscan list ("never transacted"). State the list
+  as Etherscan's, cut at safeBlock.
+- Docket preview: auto mode refused starting a local http.server. `docket/preview-routed.js` serves the
+  build through Playwright request routing instead, with no port (pass an absolute site dir).
+- A plain-text 40-hex address in a bullet overflows 390px again. Always put addresses in backticks.

@@ -27,7 +27,7 @@
           "block": 49477793,
           "txHash": "0x74257d214ed898952641a08535edf1d303bd4dc6c1a79bb0b5e63d802feb706a"
         },
-        "summary": "A Safe transaction already executed onchain before its proposal is prior onchain history under \u00a7 2.8; its payment places the recipient in the expected target set, so the transaction is secure under R-4.3.",
+        "summary": "A Safe transaction already executed onchain before its proposal is prior onchain history under § 2.8; its payment places the recipient in the expected target set, so the transaction is secure under R-4.3.",
         "saved": ".msgboard/863d07a43e2c/council-context.md (not committed)",
         "corpusFile": "corpus/0x863d07a43e2ceaf3f2ffe84f37eaf9b3f5da36b0806bce181f3dd8b1f9073951.md"
       }
@@ -379,11 +379,11 @@
       "disputedRules": [
         "R-4.6"
       ],
-      "draft": "held",
-      "decidedBy": "2 judgments thrown out; waiting for a trace (eth.drpc.org HTTP 429)",
+      "draft": "secure",
+      "decidedBy": "Accepted case, third judgment",
       "onchainState": "FROZEN",
       "deadline": 50054911,
-      "docketStatus": "held: not on docket",
+      "docketStatus": "on docket",
       "councilOutcome": null,
       "councilContext": null
     }

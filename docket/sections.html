@@ -54,6 +54,23 @@
 </section>
 
 <section class="group">
+  <div class="group-head"><h2>A batch that calls an unverified third-party contract</h2><span class="pill secure">secure, R-4.6</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.6</code>, with no other reason, from sentinel {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}}; {{sentinel:0xc84a0928632382e75c543acced101b9525027362}} approved.</p>
+  <div class="two">
+    <div>
+      <h3>{{req:b6a14accebc0}} (Ethereum, nonce 309)</h3>
+      <ul>
+        <li><strong>Call:</strong> a MultiSendCallOnly 1.4.1 batch from the Safe {{addr:1:0x25854e2a49a6cdaec7f0505b4179834509038549}}. Call 1 goes to {{addr:1:0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0}}, an unverified contract created on 29 November, passing it the vault, WETH and a silo. Call 2 is <code>updateNewTotalAssets(0)</code> on the vault {{addr:1:0xccae58287955fb468f8a7c8b345a976cf6e12e6e}} (<code>CCM Hedged ETH</code>), which the Safe called before at nonce 307.</li>
+        <li><strong>Trace:</strong> the contract makes two read-only calls, to the vault and WETH. Nothing moves value or creates a contract.</li>
+        <li><strong>Permissions:</strong> the Safe's allowances to it are 0, and no execution since its creation approves or calls it. Its creator also created the vault and the silo.</li>
+        <li><strong>Draft:</strong> secure, accepted in the third and last judgment, after two cases were thrown out until the traces were in evidence.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on {{req:b6a14accebc0}}:</strong> public security flags weren't checked (§ 2.7); check them by hand before ruling. The contract's code is unknown, and the trace shows its behavior only on the state at the Safe block. If the Council reads the unverified, recent, unexplained target as evenly balanced, the transaction is <code>insecure</code> (§ 3.8). Flagged for SafeDAO (§ 5.1). The Safe executed the transaction during voting; that is status only.</p></div>
+</section>
+
+<section class="group">
   <div class="group-head"><h2>A small ETH return to an account that funded the Safe</h2><span class="pill secure">secure, R-4.3</span></div>
   <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0xc84a0928632382e75c543acced101b9525027362}}; {{sentinel:0x101d59dbb8c5e70f45d52634f23800fca4fbe031}} and {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}} approved.</p>
   <div class="two">

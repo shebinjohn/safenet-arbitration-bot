@@ -191,13 +191,14 @@
       "disputedRules": [
         "R-4.4"
       ],
-      "draft": "secure",
-      "decidedBy": "Accepted case, fourth judgment (reopened 2026-11-30 at the user's request for Circle documentation)",
+      "draft": "insecure",
+      "decidedBy": "Reviewer decision under R-4.3 on 2026-12-03 (agents: secure under R-4.4, case 12, judgment 4)",
       "onchainState": "FROZEN",
       "deadline": 49952029,
       "docketStatus": "on docket",
       "councilOutcome": null,
-      "councilContext": null
+      "councilContext": null,
+      "agentDraft": "secure (R-4.4)"
     },
     {
       "id": "0xffa3c8072266bdf3981cb0de27f5684d9b9459c3e4d02231713e32a9af911ddc",

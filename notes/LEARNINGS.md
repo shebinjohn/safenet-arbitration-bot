@@ -365,3 +365,15 @@ Lessons:
 - Docket preview: auto mode refused starting a local http.server. `docket/preview-routed.js` serves the
   build through Playwright request routing instead, with no port (pass an absolute site dir).
 - A plain-text 40-hex address in a bullet overflows 390px again. Always put addresses in backticks.
+
+### Reviewer override: `0xc3f9a39d441f…` changed to insecure under R-4.3, 2026-12-03
+
+- The user decoded call 2's destination domain as `5` (Solana in CCTP), which `arbot` couldn't decode (G1).
+  They held that a first-time, near-total USDC bridge to a Solana recipient, with no test transfer and no
+  recorded purpose, is insecure under R-4.3, although only R-4.4 was cited.
+- The docket shows the reviewer's verdict, with the agents' R-4.4 `secure` analysis kept in the report as
+  superseded and a Scope note that R-4.3 wasn't cited. The agents' original report is in
+  `.msgboard/c3f9a39d441f/report-agent-r44.md`.
+- Lesson: for approve-then-bridge batches, the value recipient (domain and mint recipient) is what
+  reviewers care about, even when only R-4.4 is disputed. Surface it, or the gap that hides it, in the
+  verdict itself. Adding proxy-implementation ABI decoding to `arbot calls -abi` would close G1.

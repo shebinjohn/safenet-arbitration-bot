@@ -147,6 +147,8 @@ def main():
             + (f'all under Charter {clink(charters[0])}' if len(charters) == 1 else 'under Charters ' + ", ".join(map(clink, charters)))
             + '. These are drafts from <code>arbot</code> and its agents. Nothing has been submitted onchain, and the Council '
               'rules through the Arbitrator Safe. Select a request ID to read its full draft ruling, or download it as Markdown.')
+    if not reqs:
+        lede = "There are no draft rulings awaiting a Council decision."
     executed = "; ".join(f'{a_req(s)} {e["executed"]}' for e, s, _ in reqs if e.get("executed"))
     intro = ('Every request is <code>FROZEN</code>, and none has a ruling in the corpus yet. The proposal time links to the '
              'proposal transaction on Gnosis Chain. The deadline is the Gnosis Chain block after which the arbitration can time out.')

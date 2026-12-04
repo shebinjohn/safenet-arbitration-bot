@@ -30,9 +30,11 @@ const types = { '.html': 'text/html; charset=utf-8', '.md': 'text/markdown; char
       const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (!ok || ov > 0) bad.push(`${id} rendered=${ok} overflow=${ov}`);
     }
-    await page.evaluate(() => { location.hash = '#r-' + Object.keys({}).concat(document.querySelector('#docket tbody a').getAttribute('href').slice(3))[0]; });
-    await page.waitForTimeout(500);
-    await page.screenshot({ path: `${shots}/report-${width}.png`, fullPage: false });
+    if (ids.length) {
+      await page.evaluate(h => { location.hash = h; }, ids[0]);
+      await page.waitForTimeout(500);
+      await page.screenshot({ path: `${shots}/report-${width}.png`, fullPage: false });
+    }
     console.log(`${width}px: overflow=${overflow}px, console errors=${errors.length}, reports=${ids.length}, bad=${JSON.stringify(bad)}`);
     errors.forEach(e => console.log('  ' + e));
     if (overflow > 0 || errors.length || bad.length) fail = 1;

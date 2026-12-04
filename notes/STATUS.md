@@ -8,15 +8,13 @@ Kept current by every run of [`TASK.md`](TASK.md).
 
 All requests are under Charter `bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre`.
 
-Last updated: 2026-12-04, handover from Claude to the scheduled task. The docket page is `docket/site/index.html`. The last Claude-published copy, https://claude.ai/artifact/2rFWUeyvtE3v1f5ZWvc5SV (version 28), is a frozen snapshot that the task can't update.
+Last updated: 2026-12-04. The docket page is [docket/site/index.html](../docket/site/index.html).
 
 ## Docket
 
 | Request | Draft | Decided by |
 | --- | --- | --- |
 | `0xc3f9a39d441fff84a1e296ebc6d3bbe26188af4d760829996e489d078b295b73` | insecure (R-4.3) | The user's reviewer decision; the agents' draft was `secure` under R-4.4, the only disputed rule (`notes/cases/c3f9a39d441f/report-agent-r44.md`). Keep the "reviewer decision" note. |
-| `0xca755c0345b5141657774799a27e03030689f9e2783c34e11a064bc9f88d8ac2` | not accepted (R-4.3) | 2 judgments, both thrown out |
-| `0x5b550c9844dfccfcd6ad6059f706304c1f95fa54e8c2bc942e36c6c7d4e11f8f` | secure (R-4.3) | Accepted case, first judgment |
 | `0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2` | secure (R-4.6) | Accepted case, third judgment |
 | `0x9de12d44b816ded0a0d3be9d7893d3aff8a81d96ed45b9b3547ac46fcdd9a283` | secure (R-4.3) | Accepted case, first judgment |
 | `0xc79f18ff218f4a12a8144c7ef86e50a964798d27ff17ab114ccbf06c6d10ba2a` | insecure (R-4.3) | Accepted case, third judgment |

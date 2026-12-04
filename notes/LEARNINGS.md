@@ -391,3 +391,8 @@ Lessons:
   precedent IDs right before their "(secure)" and keep address abbreviations out of that span.
 - The weekly usage limit stopped a judge mid-run on 2026-12-03; it had already written its judgment file.
   Check for a written file before re-running an agent.
+
+### Onchain outcomes, 2026-12-04
+
+- `0x5b550c9844df…` — docket: secure. Council: secure.
+- `0xca755c0345b5…` — docket: not accepted. Council: secure.

@@ -1,8 +1,7 @@
 {
   "lastChecked": {
-    "time": "2026-12-02T02:03:03Z",
-    "gnosisBlock": 49572913,
-    "corpusBlock": 49566135,
+    "time": "2026-12-04T11:20:41Z",
+    "corpusBlock": 49612877,
     "corpusRulings": 81
   },
   "docket": "https://claude.ai/artifact/2rFWUeyvtE3v1f5ZWvc5SV",
@@ -301,11 +300,16 @@
       ],
       "draft": "not accepted",
       "decidedBy": "2 judgments, both thrown out (undecoded tuple receivers)",
-      "onchainState": "FROZEN",
+      "onchainState": "RESOLVED_APPROVED",
       "deadline": 50027743,
-      "docketStatus": "on docket",
-      "councilOutcome": null,
-      "councilContext": null
+      "docketStatus": "removed: settled onchain",
+      "councilOutcome": "secure",
+      "councilContext": "---\nprecedents: 0x586a2ed7fc5cbbe9043a34fb9d9d81a7f46b66740a84767c8515b782b97cf6eb\ntags: bridge-aggregator, lifi-diamond, approve-and-call, recurring-recipient, call-data-comparison, no-simulation\nsummary: Safe approves USDT and calls a LI.FI diamond whose value, by comparison with four earlier executions, goes to the Safe's established recipients; secure under R-4.3\n---\n\nSafe 0x2b33c1ab1fcd2b5f29bb7306ca5f1919ae06fa39 on Ethereum Mainnet, Charter bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre. Disputed rule R-4.3 only. Nonce 53 approves 1000000000 USDT to a LI.FI diamond and calls it. Its call data has the same selector, layout and recipient position as the Safe's earlier executions (nonces 46 and 49), and in four earlier executions through the diamond the final recipient was 0x2fc617e933a52713247ce25730f6695920b3befe, with the Safe never receiving. The recipients are inferred to be in the Safe's established pattern (§ 2.4), and nothing in evidence points to a recipient outside it (§ 3.7, § 3.8). The transaction does not fail R-4.3. Precedent 0x586a2ed7... applied by analogy for new recipients not being automatically outside the set, and distinguished on facts.",
+      "councilRecord": {
+        "block": 49613704,
+        "txHash": "0x0e4840f92800297bb23075f05e839f29733e1abf0e64c6c31e79d400868f77b8"
+      },
+      "corpusFile": null
     },
     {
       "id": "0x9498ad7a1d1bf65b7c17cfcf118f5186104087c0513b6c77824430fb94ee8381",
@@ -348,11 +352,16 @@
       ],
       "draft": "secure",
       "decidedBy": "Accepted case, first judgment",
-      "onchainState": "FROZEN",
+      "onchainState": "RESOLVED_APPROVED",
       "deadline": 50051724,
-      "docketStatus": "on docket",
-      "councilOutcome": null,
-      "councilContext": null
+      "docketStatus": "removed: settled onchain",
+      "councilOutcome": "secure",
+      "councilContext": "---\nprecedents: 0xa7682c0359629555e3e5166cd603cc18b00e7d4804b845f60ece8627f92023ea, 0xac1e39678da522567017855de0fab2f49ac0b34b871ed0b49aabdde50e13c1d7, 0xb2aaafd43fb765f57ce6e0bced137080a4820faad4fb4d1e0e6a5499c1a5face, 0xd39dc3a746b99025aea3c2b72d8a99e22fc56b23f35bbc870c457a70d7a5faf4, 0xf8a4d29019bef4fffac973bdb07bde83bb8b5275a6b35c1cbe420ea0d7e4e7ab\ntags: withdraw-request, proxy, uniswap-hook, own-shares-to-counterparty, prior-counterparty, no-receiver, later-claim-receiver\nsummary: requestWithdraw moves the Safe's own SLP shares into a contract it has used 15 times, with no receiver and no value moved; the receiver of a later claim belongs to that later transaction; secure under R-4.3\n---\n\nSafe 0x56db38470cbe98ade518c3fdf0ad4de647d81b8d on Ethereum Mainnet (chain ID 1), Charter bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre, rule R-4.3. The Safe calls requestWithdraw(address,uint256) on the ERC1967 proxy 0x0a71509dff50940945538b6c9137d26b1d4468a8, whose Sourcify-verified implementation 0x3ae3db464c6904582a090e4bed464415b255ce95 (UniswapHook) moves the caller's SLP shares into the contract and records the caller as controller, with no receiver parameter. The simulation at block 26536985 moves no native value. The Safe made 15 earlier calls to the proxy, 7 of them the same request with the token moving to the proxy, so the proxy is its established counterparty inside the expected target set (§ 2.4). Etherscan shows the Safe's earlier claimWithdraw calls paying USDC to 0x893bf65063485aaa950e58abdd40d095e8aa560d, but a claim's receiver is an argument of that later transaction, not of this one. Applying 0xa7682c03… on the request step; 0xac1e3967…, 0xb2aaafd4…, 0xd39dc3a7… and 0xf8a4d290… applied on the request step and distinguished on the claim's destination. Partly novel, flagged for SafeDAO (§ 5.1).",
+      "councilRecord": {
+        "block": 49613704,
+        "txHash": "0x0e4840f92800297bb23075f05e839f29733e1abf0e64c6c31e79d400868f77b8"
+      },
+      "corpusFile": null
     },
     {
       "id": "0x9de12d44b816ded0a0d3be9d7893d3aff8a81d96ed45b9b3547ac46fcdd9a283",

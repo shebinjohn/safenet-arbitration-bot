@@ -17,42 +17,6 @@
 </section>
 
 <section class="group">
-  <div class="group-head"><h2>A LayerSwap bridge deposit whose receivers aren't decoded</h2><span class="pill open">no case accepted, R-4.3</span></div>
-  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}}; {{sentinel:0xc84a0928632382e75c543acced101b9525027362}} approved.</p>
-  <div class="two">
-    <div>
-      <h3>{{req:ca755c0345b5}} (Ethereum, nonce 53)</h3>
-      <ul>
-        <li><strong>Call:</strong> a MultiSendCallOnly batch from the Safe {{addr:1:0x2b33c1ab1fcd2b5f29bb7306ca5f1919ae06fa39}}: <code>approve</code> of 1000000000 of {{addr:1:0xdac17f958d2ee523a2206206994597c13d831ec7}} (claims <code>USDT</code>) to the LI.FI diamond {{addr:1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae}}, then <code>swapAndStartBridgeTokensViaLayerSwap</code> on its Sourcify-verified <code>LayerSwapFacet</code>.</li>
-        <li><strong>Where value goes:</strong> by the facet's verified source, to the call's <code>depositoryReceiver</code> (whitelisted by the depository), fee recipients, and a destination-chain <code>bridgeData.receiver</code>. All are tuple arguments that <code>arbot</code> doesn't decode, and the trace shows no recipients.</li>
-        <li><strong>History:</strong> 53 executions, complete. 11 approve and call the diamond. In the four earlier LayerSwap deposits (nonces 46, 47, 49, 52), the logged tokens all reached {{addr:1:0x2fc617e933a52713247ce25730f6695920b3befe}}, a codeless account the Safe never paid directly.</li>
-        <li><strong>Cases:</strong> case 3 argued <code>insecure</code> from the receiver being unread, and case 5 argued <code>secure</code>, conditional on it. Both were thrown out: the receiver is direct evidence in the payload that nobody has read.</li>
-        <li><strong>Draft:</strong> no case accepted in 2 judgments. Human review required. Not executed.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout"><p><strong>For the Council on {{req:ca755c0345b5}}:</strong> decode call 2 with the facet's ABI. If <code>depositoryReceiver</code> is {{addr:1:0x2fc617e933a52713247ce25730f6695920b3befe}}, and the fee recipients and <code>bridgeData.receiver</code> match those of nonces 46 to 52, the recipients are prior counterparties of this route, which points to <code>secure</code>. Any new recipient falls under {{prec:0x82c7a6da}} (insecure) unless address-specific evidence places it inside. Whether the destination-chain receiver is a § 2.4 target is novel and flagged for SafeDAO (§ 5.1).</p></div>
-</section>
-
-<section class="group">
-  <div class="group-head"><h2>A withdrawal request whose later claims paid another address</h2><span class="pill secure">secure, R-4.3</span></div>
-  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0xb28eb357bfa420c17bae3e6bfdb50094fb5babf2}}; {{sentinel:0xc84a0928632382e75c543acced101b9525027362}} and {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}} approved.</p>
-  <div class="two">
-    <div>
-      <h3>{{req:5b550c9844df}} (Ethereum, nonce 37)</h3>
-      <ul>
-        <li><strong>Call:</strong> <code>requestWithdraw(address,uint256)</code> from the Safe {{addr:1:0x56db38470cbe98ade518c3fdf0ad4de647d81b8d}} on the ERC1967 proxy {{addr:1:0x0a71509dff50940945538b6c9137d26b1d4468a8}}, whose implementation is Sourcify-verified as <code>UniswapHook</code>.</li>
-        <li><strong>Where value goes:</strong> by the verified source, the Safe's own SLP shares go into the contract as a request the Safe controls. There's no receiver parameter, and no native value moves in the simulation.</li>
-        <li><strong>History:</strong> 37 executions, complete. 15 earlier calls to this proxy, 7 of them the same request.</li>
-        <li><strong>Later claims:</strong> Etherscan, not confirmed onchain, shows the Safe's 7 earlier <code>claimWithdraw</code> calls paying USDC to {{addr:1:0x893bf65063485aaa950e58abdd40d095e8aa560d}}, a codeless account that appears nowhere else in its history. The claim's receiver is chosen in that later transaction.</li>
-        <li><strong>Draft:</strong> secure, accepted in the first judgment.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout"><p><strong>For the Council on {{req:5b550c9844df}}:</strong> the draft holds that R-4.3 reaches only what this request moves, and follows the vault request rulings such as {{prec:0xa7682c03}} on that step. If the Council holds that it also reaches the payout of a later claim, the answer turns on whether {{addr:1:0x893bf65063485aaa950e58abdd40d095e8aa560d}} is in the Safe's expected target set. The evidence doesn't settle that, and the claims' onchain logs weren't collected. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction during voting; that is status only.</p></div>
-</section>
-
-<section class="group">
   <div class="group-head"><h2>A batch that calls an unverified third-party contract</h2><span class="pill secure">secure, R-4.6</span></div>
   <p>One <code>DENIED</code> vote cites <code>R-4.6</code>, with no other reason, from sentinel {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}}; {{sentinel:0xc84a0928632382e75c543acced101b9525027362}} approved.</p>
   <div class="two">
@@ -137,7 +101,7 @@
         <li>It can't make a view call to, or read the storage of, an arbitrary contract, such as a router's owner or facets.</li>
         <li>It can't give the time of a past block.</li>
         <li>It can't decode an argument that is a tuple, such as a swap's <code>beneficiary</code>, or show a simulation's logs or the arguments of its calls, so it can't say who a swap or exit pays.</li>
-        <li>It can't decode a call to a proxy with its implementation's ABI, or read a proxy's implementation and admin slots, as in {{req:c3f9a39d441f}} and <code>0xffa3c8072266…</code>, or resolve a diamond's facet ABI, as in {{req:ca755c0345b5}}.</li>
+        <li>It can't decode a call to a proxy with its implementation's ABI, or read a proxy's implementation and admin slots, as in {{req:c3f9a39d441f}} and <code>0xffa3c8072266…</code>, or resolve a diamond's facet ABI, as in <code>0xca755c0345b5…</code>.</li>
       </ul>
       The last four are candidates for the <code>add-evidence</code> skill.</li>
     <li><strong>How these were run.</strong> Precedents were checked against the 70 rulings of upstream <code>main</code>'s corpus. The newer drafts use Etherscan through a configured API key; its listings are offchain, and the drafts label what the chain doesn't confirm. The Safe Transaction Service now has a key too, but still answered 429 at times; the drafts' facts come from runs that succeeded. Of the public Arbitrum RPCs, only Blast's served old state for <code>0x863d…</code>. For {{req:c3f9a39d441f}}, <code>arbot source fetch</code> read Circle's pages from an allowlist of developers.circle.com, www.circle.com, circle.com, github.com and raw.githubusercontent.com; each page is recorded with its URL, observation time and hash. github.com pages answered 403 from this session, so Circle's commit pages weren't read.</li>

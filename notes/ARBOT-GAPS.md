@@ -71,3 +71,18 @@ Each gap lists where it mattered and a proposed command for the `add-evidence` s
 - **Proposed:** `arbot logs -request-file <path> -address <a> [-topic0 <sig>]
   [-from-block N] [-to-block N]`, with well-known proxy events (`Upgraded`,
   `AdminChanged`) added to `internal/events`.
+
+## Upstream main review, 2026-12-04 (`9772f28`)
+
+| Gap | Status on research `main` |
+| --- | --- |
+| ABI tuples, proxy/diamond implementations and facets | Open. The ABI library handles tuple types, but the `calls` CLI exposes built-in decoders and has no `-abi`. The trace can identify a delegatecall target, but it does not resolve the facet ABI or decode tuple fields. |
+| Simulation call arguments, emitted logs and transfer recipients | Partial. `simulate -trace` exposes nested frames with addresses, selectors and input sizes. It does not expose decoded frame arguments or emitted ERC-20 transfer logs. `events` parses receipts of mined transactions, not simulation output. |
+| Arbitrary view calls and storage, including EIP-1967 slots | Open. `safe -address/-block` reads known Safe layouts, and `account` reads account metadata. There is no general `view` or `storage` command. |
+| Historical timestamps and execution timing | Partial. PR #44 puts the Ethereum and Safe snapshot timestamps in `info`; PRs #45–#47 expose execution timing and identify executions before the proposal as onchain evidence. There is no CLI to look up an arbitrary historical block. |
+| Public security flags or labels | Open. No `labels` command or corresponding trusted public provider. |
+| Explorer block ranges | Open. Research `main` has no `explorer` command. The PR9 stack's explorer does not expose a two-ended block range. |
+| Arbitrary address logs over a range | Open. `events` requires a transaction hash, and the bounded scans in `executions` and `transfers` are purpose-specific. |
+| Unknown Safe singleton owners, other accounts' executions/signers | Open. `safe` still requires a supported singleton. The execution history command is scoped to the Safe of the request. |
+
+Research `main` can reconcile the live docket through `pending` and `info`. The PR9 stack still supplies the off-chain `source`, `explorer`, and `check-report` commands for evidence collection and report validation.

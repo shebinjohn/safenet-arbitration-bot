@@ -23,19 +23,6 @@
       "executed": "during voting"
     },
     {
-      "id": "0x9de12d44b816ded0a0d3be9d7893d3aff8a81d96ed45b9b3547ac46fcdd9a283",
-      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
-      "draft": "secure",
-      "decidedBy": "Accepted case, first judgment"
-    },
-    {
-      "id": "0xc79f18ff218f4a12a8144c7ef86e50a964798d27ff17ab114ccbf06c6d10ba2a",
-      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
-      "draft": "insecure",
-      "decidedBy": "Accepted case, third judgment",
-      "executed": "after the freeze"
-    },
-    {
       "id": "0x230c371217887198ab4122fad0a70b02b95f52d57a392c2606b5e202622fcb8b",
       "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
       "draft": "secure",

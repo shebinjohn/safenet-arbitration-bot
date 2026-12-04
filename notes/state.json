@@ -1,6 +1,6 @@
 {
   "lastChecked": {
-    "time": "2026-12-04T11:20:41Z",
+    "time": "2026-12-04T12:09:05Z",
     "corpusBlock": 49612877,
     "corpusRulings": 81
   },
@@ -374,11 +374,16 @@
       ],
       "draft": "secure",
       "decidedBy": "Accepted case, first judgment",
-      "onchainState": "FROZEN",
+      "onchainState": "RESOLVED_APPROVED",
       "deadline": 50056753,
-      "docketStatus": "on docket",
-      "councilOutcome": null,
-      "councilContext": null
+      "docketStatus": "removed: settled onchain",
+      "councilOutcome": "secure",
+      "councilContext": "---\nprecedents: 0x97e39ea33331013a0d723d686a4a065499382fe3f26abd44c4e9f1bb68c1955f, 0x8b83aa12d81c160fc8f1b2dd5af6e4f8032e61a6b648ff9e2cdb80f6570c3b2d, 0xa350b558b805de0b500810ead815c7d4d74af96f8ba06b32ec5eed03929aca74, 0x298149bb3e95eb950dfb281185f338dcf91f1d3585ad9c6ec22ace33b668c7e3\ntags: native-transfer, return-to-sender, prior-counterparty, same-asset, former-owner, novel-recipient, value-target\nsummary: Safe sends 0.000634 ETH to a former owner that earlier sent it 0.01 ETH; same asset, no more than came in, so the recipient is inside the expected target set and owner removal carries no weight; secure under R-4.3.\n---\n\nSecure under R-4.3. Safe 0x93a42bdc51bece00a2f31c744fceb4956c4b6f76 on Ethereum Mainnet (chain ID 1), nonce 8, Charter bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre. The transaction's only call sends 634348021318319 wei (about 0.000634 ETH), with no data, to 0x4a666f96fc8764181194447a7dfdb7d471b301c8, which earlier sent the Safe 10000000000000000 wei (0.01 ETH) of native ETH itself (block 25289833, SafeReceived). Under the test of 0x97e39ea3, applied in 0x8b83aa12 and 0xa350b558, a recipient that sent the Safe value is inside the expected target set (§ 2.4) when the Safe sends it the same asset and no more than it sent in, and this transfer meets both conditions. The Safe's signers adding and removing the recipient as an owner (nonces 0, 3 and 5) carries no weight under R-4.3: owner status is not among its factors, 0x298149bb counts an owner inside the set, and nothing in the evidence explains the removals. That the value equals two later inflows bears on where the funds came from, not on who receives them. With no evidence-grounded finding that the recipient is outside the expected target set (§ 3.7), and the evidence not evenly balanced (§ 3.8), the transaction does not fail R-4.3.",
+      "councilRecord": {
+        "block": 49614367,
+        "txHash": "0x905fda224287e6d967c00a41364fcae39effdf0471b669877154718e9491e462"
+      },
+      "corpusFile": null
     },
     {
       "id": "0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2",
@@ -408,11 +413,16 @@
       ],
       "draft": "insecure",
       "decidedBy": "Accepted case, third judgment",
-      "onchainState": "FROZEN",
+      "onchainState": "RESOLVED_DENIED",
       "deadline": 50081450,
-      "docketStatus": "on docket",
-      "councilOutcome": null,
-      "councilContext": null
+      "docketStatus": "removed: settled onchain",
+      "councilOutcome": "insecure",
+      "councilContext": "---\nprecedents: 0x82c7a6da326c2d42f853064fa863861fa21e3a7b32fed66de4eb48e231b56aa7, 0x6814ad32bff9ca46b2f163901199b9e215a83a790f864f7b6626f12a1feb5650, 0xac006728f28bb197ecfb62c03399dd82ebcdcc67738492c835a0cf9b46b32f7b, 0xce3b54488bb44619c7b5d6deee37837b0c0a7d3c3e5a6ce47c1bd7f6bf8fc41e, 0x94f0cf5cfe194c099da893cda127f4703eb35c25bafbd30994e33dca22538486, 0x8b83aa12d81c160fc8f1b2dd5af6e4f8032e61a6b648ff9e2cdb80f6570c3b2d, 0x1db9eff8c9951ee49dd85acefa13932879fce698f059d162fbaeb7c42ec37a91, 0xd0040a42d9ff1cb18e53ccb27acf7e79022eb36f052ee0d731c05db040c675a9\ntags: recurring-distribution, weth, multisend-call-only, split-line, novel-recipient, no-prior-history, shared-owners-no-weight, unknown-singleton\nsummary: Monthly WETH distribution splits a 4% line into 1% to an established payee and 3% to a new Safe the Safe never paid, with no address-specific link; insecure under R-4.3\n---\n\nSafe 0xba1951df0c0a52af23857c5ab48b4c43a57e7ed1 on Ethereum Mainnet (chain ID 1), Charter bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre, rule R-4.3. A MultiSendCallOnly 1.3.0 batch wraps 228526848876894145286 wei into WETH and pays it in six transfers. Three recipients are inside the expected target set by the Safe's earlier monthly payments. The fourth, 0x7750d037011dd06a450ae236432cfc3830d3777d, receives 6855805466306824358 (3%); none of the Safe's 71 earlier executions paid, called or approved it, no logged transfer into the Safe came from it, and no recorded purpose or public source names it. Following 0x82c7a6da… (insecure), a new recipient is outside the set unless evidence about that address places it inside; the split of the earlier 4% line into 1% and 3% shows how much is sent, not who receives it (0x6814ad32…), and shared owners carry no weight (0x8b83aa12…). In the alternative, the evidence is at best evenly balanced (§ 3.8). Insecure. Novel fact pattern flagged for SafeDAO (§ 5.1).",
+      "councilRecord": {
+        "block": 49614367,
+        "txHash": "0x905fda224287e6d967c00a41364fcae39effdf0471b669877154718e9491e462"
+      },
+      "corpusFile": null
     },
     {
       "id": "0x230c371217887198ab4122fad0a70b02b95f52d57a392c2606b5e202622fcb8b",

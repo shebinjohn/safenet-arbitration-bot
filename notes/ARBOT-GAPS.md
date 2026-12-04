@@ -4,7 +4,7 @@
 or logs of a simulation trace, decided three "not accepted" outcomes in a row
 (2d01, c3f9, ffa3), and a fourth on 2026-11-30 (ca755, LI.FI diamond facet tuple receivers).
 
-Each gap lists where it mattered and a proposed command for the `add-evidence` skill.
+Open gaps as of research `main` at `9772f28`. Where available, the notes below include a case and a proposed command for the `add-evidence` skill.
 
 ## Decoding tuple and struct arguments; simulation logs and transfer recipients
 
@@ -26,9 +26,9 @@ Each gap lists where it mattered and a proposed command for the `add-evidence` s
   [args...]` (eth_call of a view function at `safeBlock`, decoded by the signature),
   and `arbot storage -request-file <path> [-block N] <address> <slot>`.
 
-## Time of a past block
+## Time of an arbitrary historical block
 
-- **Mattered in:** several reports needed timestamps for history facts.
+- **Mattered in:** several reports needed timestamps for history facts outside a request's snapshot and execution timeline.
 - **Proposed:** `arbot block -request-file <path> [-chain safe|ethereum|gnosis]
   <number>` printing the block's number, hash and time.
 
@@ -59,6 +59,8 @@ Each gap lists where it mattered and a proposed command for the `add-evidence` s
 
 ## `arbot explorer` block ranges
 
+Research `main` has no `explorer` command. The proposed range applies to the PR9 stack's explorer.
+
 - **Mattered in:** `0xc3f9a39d441f…` (G4/G10: Etherscan listings capped at 10000,
   no `-from-block`/`-to-block`, so a pre-`safeBlock` usage window can't be isolated).
 - **Proposed:** `-from-block`/`-to-block` on `arbot explorer txs` and `tokentx`.
@@ -72,17 +74,9 @@ Each gap lists where it mattered and a proposed command for the `add-evidence` s
   [-from-block N] [-to-block N]`, with well-known proxy events (`Upgraded`,
   `AdminChanged`) added to `internal/events`.
 
-## Upstream main review, 2026-12-04 (`9772f28`)
+## Safe owners and history outside the request's supported layout
 
-| Gap | Status on research `main` |
-| --- | --- |
-| ABI tuples, proxy/diamond implementations and facets | Open. The ABI library handles tuple types, but the `calls` CLI exposes built-in decoders and has no `-abi`. The trace can identify a delegatecall target, but it does not resolve the facet ABI or decode tuple fields. |
-| Simulation call arguments, emitted logs and transfer recipients | Partial. `simulate -trace` exposes nested frames with addresses, selectors and input sizes. It does not expose decoded frame arguments or emitted ERC-20 transfer logs. `events` parses receipts of mined transactions, not simulation output. |
-| Arbitrary view calls and storage, including EIP-1967 slots | Open. `safe -address/-block` reads known Safe layouts, and `account` reads account metadata. There is no general `view` or `storage` command. |
-| Historical timestamps and execution timing | Partial. PR #44 puts the Ethereum and Safe snapshot timestamps in `info`; PRs #45–#47 expose execution timing and identify executions before the proposal as onchain evidence. There is no CLI to look up an arbitrary historical block. |
-| Public security flags or labels | Open. No `labels` command or corresponding trusted public provider. |
-| Explorer block ranges | Open. Research `main` has no `explorer` command. The PR9 stack's explorer does not expose a two-ended block range. |
-| Arbitrary address logs over a range | Open. `events` requires a transaction hash, and the bounded scans in `executions` and `transfers` are purpose-specific. |
-| Unknown Safe singleton owners, other accounts' executions/signers | Open. `safe` still requires a supported singleton. The execution history command is scoped to the Safe of the request. |
-
-Research `main` can reconcile the live docket through `pending` and `info`. The PR9 stack still supplies the off-chain `source`, `explorer`, and `check-report` commands for evidence collection and report validation.
+- `arbot safe` cannot read owners behind a non-§ 2.1 singleton
+  (`unknown-singleton`).
+- Execution history remains scoped to the request's Safe. There is no command
+  to enumerate another account's executions or signers.

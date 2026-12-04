@@ -16,8 +16,6 @@ Last updated: 2026-12-04. The docket page is [docket/site/index.html](../docket/
 | --- | --- | --- |
 | `0xc3f9a39d441fff84a1e296ebc6d3bbe26188af4d760829996e489d078b295b73` | insecure (R-4.3) | The user's reviewer decision; the agents' draft was `secure` under R-4.4, the only disputed rule (`notes/cases/c3f9a39d441f/report-agent-r44.md`). Keep the "reviewer decision" note. |
 | `0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2` | secure (R-4.6) | Accepted case, third judgment |
-| `0x9de12d44b816ded0a0d3be9d7893d3aff8a81d96ed45b9b3547ac46fcdd9a283` | secure (R-4.3) | Accepted case, first judgment |
-| `0xc79f18ff218f4a12a8144c7ef86e50a964798d27ff17ab114ccbf06c6d10ba2a` | insecure (R-4.3) | Accepted case, third judgment |
 | `0x230c371217887198ab4122fad0a70b02b95f52d57a392c2606b5e202622fcb8b` | secure (R-4.3) | Accepted case, second judgment |
 
 ## Open

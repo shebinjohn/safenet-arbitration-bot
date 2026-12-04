@@ -396,3 +396,8 @@ Lessons:
 
 - `0x5b550c9844df…` — docket: secure. Council: secure.
 - `0xca755c0345b5…` — docket: not accepted. Council: secure.
+
+### Onchain outcomes, 2026-12-04
+
+- `0x9de12d44b816…` — docket: secure. Council: secure.
+- `0xc79f18ff218f…` — docket: insecure. Council: insecure.

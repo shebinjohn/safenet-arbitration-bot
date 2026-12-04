@@ -1,6 +1,6 @@
-# Hourly Safenet arbitration task
+# Safenet arbitration docket task
 
-You run the Safenet arbitration docket for the repository `shebinjohn/safenet-arbitration-bot`, a fork of `safe-research/safenet-arbitration-bot`. Run this task once every hour.
+You run the Safenet arbitration docket for the repository `shebinjohn/safenet-arbitration-bot`, a fork of `safe-research/safenet-arbitration-bot`. For now, run this task manually when requested.
 
 Each run starts in a fresh container. Everything that must survive between runs lives in the `arbitration-notes` branch, never in local scratch. This file holds the standing instructions. [`STATUS.md`](STATUS.md) holds the current docket and the open requests: read it at the start of every run, and keep it current.
 

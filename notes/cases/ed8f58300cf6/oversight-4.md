@@ -1,0 +1,33 @@
+# Oversight of case 4: request 0xed8f58300cf691ec1a5a21aa4ce3d877553d8cdc55fd90c1fc4355701f023399
+
+## Result
+
+problems found
+
+## Evidence
+
+Verified with `arbot` (account, safe -address, events), as of `safeBlock` 26551277, and found correct:
+
+- F23: `0x1578ed833d986c1188d1a998aa5fecd418bef5da` has `codeHash` `0xb09ef517c48d2bf6eed05457ff56871b2596e3fc904fc6e9795882a870c2e993`, `codeSize` 23, `contract` null, `erc20` null, `nonce` 1852, `balance` 485899268705608303.
+- F28 sample: `0xd37534a7…8510` (owners owner, recipient, `0x640b84d8…7c25`, threshold 2, nonce 5), `0x25854e2a…8549` (4 owners, threshold 2, nonce 322), `0x288c0f49…ecc00` (threshold 1, nonce 22), `0xcb915b7e…13a7` (sole owner the recipient, nonce 117), `0xb47b3eef…aea9` (the recipient's three owners, threshold 2, nonce 5) and `0x0f81b6c1…2fe4` (owners `0xf6b6f078…`, `0x57757e3d…`, nonce 4) all match F28.
+- F29: the three owners have no code (`codeSize` 0), nonces 0, 4, 0 and balances 0, 493027015019692760, 500000000000000000, as stated.
+- F30 a, c, d: `arbot events` matches (a) `Transfer` of 154782985454 from the owner to the recipient in block 25642480, (c) the owner's call to the recipient in block 26198126, (d) the `ExecutionSuccess` of `0xec80c33b…8075` and the WETH `Transfer` of 2000000000100000000000 from `0xdca6ab95…` to the Safe in block 26415262, sent by the owner.
+
+Findings:
+
+1. **F30 (b) and F29: the value of the funding transfers is not confirmed onchain.** F30 says `arbot events` "confirms onchain, as Etherscan listed them" the two funding transfers, and F29 says they are "confirmed onchain in F30 b". `arbot events` for `0x9618d4e7…7948` (block 10067417, 2020-05-15T00:08:34Z, from the owner to `0x7a7033d0…`, `success`, `events` []) and `0xf641b383…31e1` (block 10067996, 2020-05-15T02:16:52Z, from the owner to `0x92df32b7…`, `success`, `events` []) shows only sender, target, status and block. It shows no value. The 500000000000000000 wei amounts come from Etherscan only (offchain, `confirmedOnchain` false). Only the sender, the recipient and the success are confirmed. The balance of `0x92df32b7…` at `safeBlock` is exactly 500000000000000000, which supports but doesn't confirm the amount for that one. The balance of `0x7a7033d0…` is 493027015019692760 and has nonce 4, so it does not support it. The facts should say "value from Etherscan".
+2. **F28: omits that `0x25854e2a…8549` has an enabled module.** `arbot safe -address` shows `"modules":["0xcfbfac74c26f8647cbdb8c5caf80bb5b32e43134"]` for it. F28 and the evidence summary report its owners, threshold and nonce, and no module. `0x288c0f49…ecc00` has threshold 1. The ruling 0x8b83aa12… named a module and threshold 1 as reasons why shared owners show nothing, and the case relies on these two Safes for the shared-owner fact, so the module and the threshold are material facts that should be in the report.
+3. **Evidence summary: G5 and G6 are `decisive: false` with `humanReview: false`, but the case calls G5 and G6 "the gap that could reverse the verdict" (Weaknesses).** A gap that could change the verdict should be `decisive`, and then `humanReview` must be `true`, with reasons. Either the gaps are decisive or the case should not say this.
+4. **Not verified:** the identity of the 23-byte code of the owner's address (G6). `arbot` does not identify it, and no `arbot` command shows more, so I take nothing from the size. Not a finding.
+
+## Case
+
+1. **Line 38, "`arbot events` confirms both transfers onchain, with no logs"**, and the amounts stated as facts. `arbot events` confirms the sending transaction, its target and its success, not the 500000000000000000 wei (see Evidence 1). The amounts are Etherscan's (offchain). Step 7 ("it funded two of the recipient's three owners") rests on them.
+2. **Line 37, "The owner's address chose the recipient ... as a co-owner ... an act of the owner's address toward the recipient itself, not an overlap of two owner lists."** The report (F28) has only the owner list of `0xd37534a7…8510`: owner, recipient and `0x640b84d8…7c25`. It does not say who added the recipient or when. "Chose" is not in the report, and the fact is an owner overlap that `arbot safe` shows. The same overstatement is in step 7 ("co-owns a Safe with the recipient ... in five independent ways") and the Verdict ("co-owns another Safe with").
+3. **Lines 39 and 44, shared-owner Safes.** The case does not state that `0x25854e2a…8549` has a module, or that `0x288c0f49…ecc00` has threshold 1 (Evidence 2), although it follows the ruling 0x8b83aa12…, whose reasons name these two.
+4. **Line 74 (step 8), "0x3d837c9e…, which accepted links of creation, ownership, and a payment that the Safe's sole owner sent."** The ruling 0x3d837c9e… (secure) records that the recipient Safe proxy, which has the Safe's own 1.5.0 proxy code, sent the Safe 4000000000000000 wei in a transaction that the Safe's sole owner sent to the recipient. It records no creation and no ownership link, and the payment came from the recipient. Line 117 describes it correctly.
+5. **Line 68, "the one 0x6814ad32… and 0xfdc0b5eda404… (insecure) asked: do the funds go to the user's own account or to an unrelated address?"** Only 0x6814ad32… says so ("whether the funds go to the user's own account or to an unrelated address is at best evenly balanced"). 0xfdc0b5ed… says that no prior history, recorded purpose or standard-user behaviour places the recipient in the set, and that the evidence is at best evenly balanced.
+6. **Line 40, abbreviation `0x290ca4da…4d6a`** (the `check-report` error). It matches no source. The sender in F18, the evidence summary and `evidence.md` is `0x290ca4da2c963dea5ae736469a5b8a53d64d4e6a`, so it should be **`0x290ca4da…4e6a`**. This is the only error. `arbot check-report -corpus .msgboard/corpus -file case-4.md .msgboard/ed8f58300cf6` reports 1 error and 0 warnings.
+7. **Weaknesses, "the evidence summary marks it not decisive, and I treat it as the one to close first."** See Evidence 3: this contradicts "the gap that could reverse the verdict".
+
+Checked and correct: the votes and disputed rule (`DENIED` vote of `0x6d081448…5312` with `rules` `["R-4.3"]`, `APPROVED` of `0xc84a0928…7362` with empty reason, `disputedRules` `["R-4.3"]`); the proposal block 49601681 and time 2026-12-03T18:01:55Z; `oracleData` `0x`; 1028 blocks (26551277 minus 26550249); the precedents' outcomes and descriptions for 0x82c7a6da…, 0x6814ad32…, 0xfdc0b5ed…, 0xe7f55a3d…, 0x298149bb…, 0x8b83aa12…, 0x586a2ed7…, 0x0a3fa617… (48 of 49) and 0xad61d659…, apart from items 4 and 5; all ten rulings exist in `.msgboard/corpus/`. Every case fact of F23 to F31 is in the report, except as noted.

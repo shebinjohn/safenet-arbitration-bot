@@ -1,0 +1,73 @@
+{
+  "id": "0xed8f58300cf691ec1a5a21aa4ce3d877553d8cdc55fd90c1fc4355701f023399",
+  "oracle": "0x4f61b8832978e83b80d69551aef07557dbe41d03",
+  "charter": "charter.safenet-gov.eth",
+  "feeToken": {
+    "address": "0x2a22f9c3b484c3629090feed35f17ff8f88f76f0",
+    "symbol": "USDC.e",
+    "decimals": 6
+  },
+  "state": "FROZEN",
+  "terms": {
+    "sponsor": "0x1f992a6d25be601af531f6f762afee8cc479c38c",
+    "bond": 800000000,
+    "slashAmount": 400000,
+    "daoFeeShare": 0,
+    "commitDeadline": 49601687,
+    "revealDeadline": 49601693
+  },
+  "fee": 400000,
+  "proposal": {
+    "consensus": "0xc855761d619f6002923507ce68b84d7689c2aa96",
+    "block": 49601681,
+    "time": "2026-12-03T18:01:55Z",
+    "ethereumBlock": 26551277,
+    "ethereumBlockTime": "2026-12-03T18:01:47Z",
+    "safeBlock": 26551277,
+    "safeBlockTime": "2026-12-03T18:01:47Z",
+    "txHash": "0xe96d07926e3f222be6f677b1a07eae202e42e5ae7146eb31fd1d96868ce17712",
+    "epoch": 34445,
+    "oracleData": "0x",
+    "safeTxHash": "0x56e962e54df9587ef3964c53c2c974870048f72e26dca28fe72755b67b6c85bb",
+    "transaction": {
+      "chainId": 1,
+      "safe": "0x3e4c3c772c1e1c576b7171b4b8e4093641914874",
+      "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "value": 0,
+      "data": "0xa9059cbb00000000000000000000000093f96d0775e3d915228bab5e91f5ef09262847aa0000000000000000000000000000000000000000000000000000001e5c3eabf0",
+      "operation": "CALL",
+      "safeTxGas": 0,
+      "baseGas": 0,
+      "gasPrice": 0,
+      "gasToken": "0x0000000000000000000000000000000000000000",
+      "refundReceiver": "0x0000000000000000000000000000000000000000",
+      "nonce": 8
+    }
+  },
+  "votes": [
+    {
+      "sentinel": "0xc84a0928632382e75c543acced101b9525027362",
+      "bond": 800000000,
+      "vote": "APPROVED",
+      "reason": "",
+      "rules": []
+    },
+    {
+      "sentinel": "0x6d081448c04d9ef7cf8ecf54207b1931ecc25312",
+      "bond": 800000000,
+      "vote": "DENIED",
+      "reason": "R-4.3",
+      "rules": [
+        "R-4.3"
+      ]
+    }
+  ],
+  "disputedRules": [
+    "R-4.3"
+  ],
+  "arbitration": {
+    "frozenBlock": 49601688,
+    "deadline": 50085528,
+    "outcome": "pending"
+  }
+}

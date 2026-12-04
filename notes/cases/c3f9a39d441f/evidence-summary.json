@@ -1,0 +1,1297 @@
+{
+  "request": "0xc3f9a39d441fff84a1e296ebc6d3bbe26188af4d760829996e489d078b295b73",
+  "disputedRules": [
+    "R-4.4"
+  ],
+  "playbooks": [
+    "proposal-status",
+    "approval-spender"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "fact": "oracleData is 0x: there is no protocol-recorded purpose.",
+      "rules": [
+        "§ 2.11",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "request.json proposal.oracleData"
+      },
+      "chainId": 100,
+      "block": 49468182,
+      "blockTime": "2026-11-25T21:36:25Z"
+    },
+    {
+      "id": "F2",
+      "fact": "The Safe transaction is a delegate call to MultiSendCallOnly 1.4.1 0x9641d764fc13c8b624c04430c7356c1c7c8102e2 with two batched calls: an approve on 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 and a call to 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d with selector 0x8e0250ee, value 0; no refund.",
+      "rules": [
+        "R-4.4",
+        "§ 2.3"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -json -abi -request-file .msgboard/c3f9a39d441f/request.json"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F3",
+      "fact": "Call 1 is approve(address,uint256) on 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 with spender 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d and amount 788250000.",
+      "rules": [
+        "R-4.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -json -abi -request-file .msgboard/c3f9a39d441f/request.json"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F4",
+      "fact": "Token 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 claims name USD Coin, symbol USDC, decimals 6, total supply 44448866909444066; the Safe's balance of it is 788259610 and its allowance to the spender is 0.",
+      "rules": [
+        "R-4.4",
+        "§ 2.5"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -spender 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d -request-file .msgboard/c3f9a39d441f/request.json 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F5",
+      "fact": "The approval amount 788250000 is 9610 base units below the Safe's balance 788259610 (6 decimals) and far below the total supply.",
+      "rules": [
+        "R-4.4",
+        "§ 2.5"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F3",
+          "F4"
+        ]
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F6",
+      "fact": "The spender 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d has code (hash 0xd2c8d48075d832fb7d07f6db5545a1bee37fdf886325c441a8dd1cef4c9dae99, size 2175), nonce 1, balance 0, is not the Safe and not a § 2.1 contract.",
+      "rules": [
+        "§ 2.4",
+        "R-4.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file .msgboard/c3f9a39d441f/request.json 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F7",
+      "fact": "Sourcify verified the spender as src/proxy/AdminUpgradableProxy.sol:AdminUpgradableProxy (compiler 0.7.6+commit.7338295f, exact_match, verified 2025-03-05T17:32:09Z); its ABI has upgradeTo, upgradeToAndCall, implementation, changeAdmin, admin and payable fallback/receive, and not selector 0x8e0250ee.",
+      "rules": [
+        "§ 2.4",
+        "R-4.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot signatures -json -request-file .msgboard/c3f9a39d441f/request.json 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-11-26T08:42:42Z",
+        "reliability": "Sourcify verified runtime code is an exact match with the account's code at safeBlock"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F8",
+      "fact": "Simulating the whole transaction on the state at safeBlock succeeds; the trace shows the spender delegatecalling 0x555e272506c06e7e559d57418563742afe363ec8 with selector 0x8e0250ee, which calls USDC 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 (selector 0x23b872dd), calls 0xfd78ee919681417d192449715b2594ab58f5d002 (selector 0x9dc29fac, which calls USDC with selector 0x42966c68), and calls 0x81d40f21f12a8f0e3252bccb954d722d4c464b64 (selector 0x14b157ab), which delegatecalls 0xa30c41865729c248067704d4db9f38385cbe1186. No contracts created. Hypothetical, not the transaction's effects.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot simulate -json -all -trace -request-file .msgboard/c3f9a39d441f/request.json"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F9",
+      "fact": "Sourcify verified 0x555e272506c06e7e559d57418563742afe363ec8 as src/v2/TokenMessengerV2.sol:TokenMessengerV2 (exact_match, verified 2026-03-08T04:08:29Z); its ABI lists selector 0x8e0250ee as depositForBurn(uint256,uint32,bytes32,address,bytes32,uint256,uint32). That the spender's implementation is this address is shown only by the simulation trace (F8), not by a storage read (G2).",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot signatures -json -request-file .msgboard/c3f9a39d441f/request.json 0x555e272506c06e7e559d57418563742afe363ec8",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x555E272506C06e7E559d57418563742AFE363ec8?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-11-26T08:43:45Z",
+        "reliability": "Sourcify verified runtime code is an exact match with the account's code at safeBlock"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F10",
+      "fact": "Sourcify verified 0xfd78ee919681417d192449715b2594ab58f5d002 as src/v2/TokenMinterV2.sol:TokenMinterV2 (exact_match, verified 2026-02-12T14:10:09Z); its ABI lists burn(address,uint256).",
+      "rules": [
+        "R-4.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot signatures -json -request-file .msgboard/c3f9a39d441f/request.json 0xfd78ee919681417d192449715b2594ab58f5d002",
+        "url": "https://sourcify.dev/server/v2/contract/1/0xfd78EE919681417d192449715b2594ab58f5D002?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-11-26T08:53:11Z",
+        "reliability": "Sourcify verified runtime code is an exact match with the account's code at safeBlock"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F11",
+      "fact": "Etherscan reports the spender's creator 0xadb384f7fa7486422051d2a896417eaab9e5a9d1, factory 0xe7b84d8846c96bb83155da5537625c75e42d6e42, creation tx 0x790ed794d50247273bdc386279972cb8bd05fb0d92eda2ddf496e9d20681a6f5, block 21819733 (2025-02-11T00:35:11Z), confirmed onchain (receipt, sender, code before/at); the factory is not checked onchain.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.7"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer creation -json -request-file .msgboard/c3f9a39d441f/request.json 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+        "url": "https://api.etherscan.io/v2/api?action=getcontractcreation&apikey=REDACTED&chainid=1&contractaddresses=0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d&module=contract",
+        "observedAt": "2026-11-26T08:44:08Z",
+        "reliability": "creation transaction confirmed onchain (receipt, sender, no code before, code at block)"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F12",
+      "fact": "Etherscan's listing of the spender's transactions up to safeBlock is capped at 10000 results (oldest first, the last on 2025-08-28T21:26:11Z, block 23242290), so it is incomplete; it is not confirmed onchain.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.9"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer txs -json -request-file .msgboard/c3f9a39d441f/request.json 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+        "url": "https://api.etherscan.io/v2/api?action=txlist&address=0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d&apikey=REDACTED&chainid=1&endblock=26494924&module=account&offset=1000&page=1&sort=asc&startblock=0",
+        "observedAt": "2026-11-26T08:44:15Z",
+        "reliability": "Etherscan listing, not confirmed onchain and incomplete (capped)"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F13",
+      "fact": "The Safe executed nonces 0 to 21 (22 executions), the history is complete with no missing nonces, and the Safe was created in block 24230823 (2026-01-14T05:21:59Z).",
+      "rules": [
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot executions -all -calls -json -request-file .msgboard/c3f9a39d441f/request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-11-26T08:42:51Z",
+        "reliability": "each execution confirmed onchain by its receipt"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F14",
+      "fact": "From the calls that arbot executions -all -calls lists (F13), none of the Safe's 22 executions calls, approves, or pays 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d, and none calls USDC 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48. They are 16 ERC-20 transfers on token 0x709ab533d18e652ecd56423d71c0241a0ee56a3b (nonces 0-3, 5, 6, 8-11, 13-16, 19, 20) to 8 recipients, 4 calls to the Safe itself with selector 0xe318b52b (nonces 12, 17, 18, 21), one batch of four calls to the Safe with selector 0x0d582f13 (nonce 4), and one approve (nonce 7).",
+      "rules": [
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F13"
+        ]
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F15",
+      "fact": "Prior approval at nonce 7 (block 25139464): approve on 0x709ab533d18e652ecd56423d71c0241a0ee56a3b (claims WTI Coin, WTIC, decimals 6) to 0x521187cd0d3bbaa2d51b751e95f0a227cc9a3f57, amount 500000000; at safeBlock the Safe's allowance to it is 440405301 and that spender has no code.",
+      "rules": [
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot executions -all -calls -json -request-file .msgboard/c3f9a39d441f/request.json; arbot account -json -spender 0x521187cd0d3bbaa2d51b751e95f0a227cc9a3f57 -request-file .msgboard/c3f9a39d441f/request.json 0x709ab533d18e652ecd56423d71c0241a0ee56a3b; arbot signatures -json -request-file .msgboard/c3f9a39d441f/request.json 0x521187cd0d3bbaa2d51b751e95f0a227cc9a3f57",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-11-26T08:42:51Z",
+        "reliability": "execution confirmed onchain by its receipt; allowance and code read onchain at safeBlock"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F16",
+      "fact": "The Safe sent no ERC-20 transfer to the spender and received none from it over its history to safeBlock.",
+      "rules": [
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot transfers -all -json -to 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d -request-file .msgboard/c3f9a39d441f/request.json; arbot transfers -all -in -json -from 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d -request-file .msgboard/c3f9a39d441f/request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-11-26T08:43:09Z",
+        "reliability": "service listings matched against the Safe's logs (0 listed, 0 unmatched)"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F17",
+      "fact": "The Safe's transfers per the Safe Transaction Service: 13 incoming and 19 outgoing ERC-20 transfers before safeBlock (0 unmatched), among them an incoming USDC 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 transfer of 788259610 at block 26488691 (2026-11-25T00:44:35Z) from 0x1c727a55ea3c11b0ab7d3a361fe0f3c47ce6de5d.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.9"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot transfers -all -in -json -request-file .msgboard/c3f9a39d441f/request.json; arbot transfers -all -json -request-file .msgboard/c3f9a39d441f/request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-11-26T08:43:24Z",
+        "reliability": "service listings matched against the Safe's logs (13 and 19 listed, 0 unmatched)"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F18",
+      "fact": "Safe settings at safeBlock: 5 owners, threshold 3, no modules, fallback handler 0xfd0732dc9e303f09fcef3a7388ad10a83459ec99, no guard.",
+      "rules": [
+        "R-4.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot safe -json -request-file .msgboard/c3f9a39d441f/request.json"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F19",
+      "fact": "Sourcify verified 0x81d40f21f12a8f0e3252bccb954d722d4c464b64 as src/proxy/AdminUpgradableProxy.sol:AdminUpgradableProxy (exact_match, verified 2025-03-05T17:32:09Z).",
+      "rules": [
+        "R-4.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot signatures -json -request-file .msgboard/c3f9a39d441f/request.json 0x81d40f21f12a8f0e3252bccb954d722d4c464b64",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x81D40F21F12A8F0E3252Bccb954D722d4c464B64?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-11-26T08:53:12Z",
+        "reliability": "Sourcify verified runtime code is an exact match with the account's code at safeBlock"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F20",
+      "fact": "Sourcify verified 0xa30c41865729c248067704d4db9f38385cbe1186 as src/v2/MessageTransmitterV2.sol:MessageTransmitterV2 (exact_match, verified 2025-08-17T20:20:46Z); its ABI lists selector 0x14b157ab as sendMessage(uint32,bytes32,bytes32,uint32,bytes).",
+      "rules": [
+        "R-4.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot signatures -json -request-file .msgboard/c3f9a39d441f/request.json 0xa30c41865729c248067704d4db9f38385cbe1186",
+        "url": "https://sourcify.dev/server/v2/contract/1/0xa30C41865729C248067704d4DB9F38385Cbe1186?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-11-26T08:53:13Z",
+        "reliability": "Sourcify verified runtime code is an exact match with the account's code at safeBlock"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F21",
+      "fact": "Tallied over the capped listing of F12: 9940 of the 10000 transactions use methodId 0x8e0250ee, 39 use 0x779b432d, 14 use 0xda87e448; the 10000 transactions come from 4141 distinct senders, and none is from the Safe.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.9"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F12"
+        ]
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F22",
+      "fact": "Filtered from the listings of F17: the Safe's only USDC transfer before safeBlock is that incoming 788259610; its 19 outgoing ERC-20 transfers are all of token 0x709ab533d18e652ecd56423d71c0241a0ee56a3b, and its other 12 incoming transfers are of that same token.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.9"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F17"
+        ]
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F23",
+      "fact": "The trace of the whole-transaction simulation (F8) names the caller (from) of each call, as arbot prints them: the Safe 0x659e3d25240731415b3f3ceb89d27f1169a66022 calls USDC 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 (0x095ea7b3, delegated by USDC to 0x43506849d7c04f9138d1a2050bbf3a0c054402dd) and the spender (0x8e0250ee); the spender delegatecalls 0x555e272506c06e7e559d57418563742afe363ec8 (0x8e0250ee); and the calls with selectors 0x23b872dd (to USDC, input size 100), 0x9dc29fac (to 0xfd78ee919681417d192449715b2594ab58f5d002, input size 68), and 0x14b157ab (to 0x81d40f21f12a8f0e3252bccb954d722d4c464b64, input size 452) all have the spender 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d as caller (from); 0x42966c68 on USDC is called by 0xfd78ee919681417d192449715b2594ab58f5d002. arbot's trace does not decode names or arguments of these calls (so the from, to and amount of 0x23b872dd are not reported). Hypothetical, on the state at safeBlock.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot simulate -json -all -trace -request-file .msgboard/c3f9a39d441f/request.json (rerun 2026-11-26T09:03Z)"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F24",
+      "fact": "Simulating call 2 alone (the call to the spender with 0x8e0250ee) from the Safe on the state at safeBlock, before the approval of call 1 (so with the Safe's allowance to the spender 0, F4), reverts with Error(string) \"ERC20: transfer amount exceeds allowance\". The call has no decoded function (the Sourcify ABI used is the proxy's, F7). Hypothetical, not the transaction's effects.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot simulate -json -call 2 -request-file .msgboard/c3f9a39d441f/request.json",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-11-26T09:03:16Z",
+        "reliability": "Sourcify exact_match with the account's code at safeBlock (for the ABI); the revert is the node's eth_call at safeBlock"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F25",
+      "fact": "Etherscan verifies the spender 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d as AdminUpgradableProxy (src/proxy/AdminUpgradableProxy.sol, v0.7.6+commit.7338295f), reads it as a proxy, and reports its implementation as 0x555e272506c06e7e559d57418563742afe363ec8, as of when observed (not as of the block); no label or tag field is reported.",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer source -json -request-file .msgboard/c3f9a39d441f/request.json 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+        "url": "https://api.etherscan.io/v2/api?action=getsourcecode&address=0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d&apikey=REDACTED&chainid=1&module=contract",
+        "observedAt": "2026-11-26T09:03:37Z",
+        "reliability": "Etherscan's verification, a second source next to Sourcify (F7); its implementation is as observed later, and agrees with the trace (F8)"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F26",
+      "fact": "Etherscan verifies 0x555e272506c06e7e559d57418563742afe363ec8 (code hash 0x6c864e374854e06fd5d42b3e9de53ef9ad4d863b83a8c5dd1cf6e2a67fd2b535, size 14890) as TokenMessengerV2 (src/v2/TokenMessengerV2.sol, v0.7.6+commit.7338295f), not a proxy; no label or tag field is reported.",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer source -json -request-file .msgboard/c3f9a39d441f/request.json 0x555E272506C06e7E559d57418563742AFE363ec8",
+        "url": "https://api.etherscan.io/v2/api?action=getsourcecode&address=0x555E272506C06e7E559d57418563742AFE363ec8&apikey=REDACTED&chainid=1&module=contract",
+        "observedAt": "2026-11-26T09:03:41Z",
+        "reliability": "Etherscan's verification, a second source next to Sourcify (F9)"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F27",
+      "fact": "Etherscan reports the creation of 0x555e272506c06e7e559d57418563742afe363ec8: creator 0xadb384f7fa7486422051d2a896417eaab9e5a9d1, factory 0xe7b84d8846c96bb83155da5537625c75e42d6e42, transaction 0x2e509d5270c2830fcde5d06753cd9fb73a26d666e0dd2d7e235332e5653aab9e, block 21819718 (2025-02-11T00:31:59Z), the same creator and factory as the spender (F11, block 21819733). arbot confirms onchain the receipt, sender, no code before and code at that block; the factory isn't checked onchain.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.7"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer creation -json -request-file .msgboard/c3f9a39d441f/request.json 0x555E272506C06e7E559d57418563742AFE363ec8",
+        "url": "https://api.etherscan.io/v2/api?action=getcontractcreation&apikey=REDACTED&chainid=1&contractaddresses=0x555E272506C06e7E559d57418563742AFE363ec8&module=contract",
+        "observedAt": "2026-11-26T09:04:34Z",
+        "reliability": "Etherscan's index, with the creation confirmed onchain by arbot"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F28",
+      "fact": "The sender of the incoming USDC transfer (F17), 0x1c727a55ea3c11b0ab7d3a361fe0f3c47ce6de5d, has no code at safeBlock (code hash 0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470, size 0), nonce 2606732, balance 330083095268752445734 wei; arbot signatures reports status no-code, so Sourcify has no name for it.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.9"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file .msgboard/c3f9a39d441f/request.json 0x1c727a55ea3c11b0ab7d3a361fe0f3c47ce6de5d and arbot signatures -json -request-file .msgboard/c3f9a39d441f/request.json 0x1c727a55ea3c11b0ab7d3a361fe0f3c47ce6de5d"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F29",
+      "fact": "Etherscan's ERC-20 transfer listing of 0x1c727a55ea3c11b0ab7d3a361fe0f3c47ce6de5d up to safeBlock is capped at 10000 results, oldest first, from block 14132600 to block 14337905 (2022-03-07T05:37:01Z), so it is incomplete and has nothing near the proposal. Of its 10000 transfers, none has the spender, 0x555e272506c06e7e559d57418563742afe363ec8, 0xfd78ee919681417d192449715b2594ab58f5d002, 0x81d40f21f12a8f0e3252bccb954d722d4c464b64, 0xa30c41865729c248067704d4db9f38385cbe1186 or the Safe as a party or token. Whether that account has any link to the spender after 2022-03-07 is not shown.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.9"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer tokentx -json -request-file .msgboard/c3f9a39d441f/request.json 0x1c727a55ea3c11b0ab7d3a361fe0f3c47ce6de5d, tallied (derived)",
+        "url": "https://api.etherscan.io/v2/api?action=tokentx&address=0x1C727a55eA3c11B0ab7D3a361Fe0F3C47cE6de5d&apikey=REDACTED&chainid=1&endblock=26494924&module=account&offset=1000&page=1&sort=asc&startblock=0",
+        "observedAt": "2026-11-26T09:03:51Z",
+        "reliability": "Etherscan's index, offchain, not checked against the chain; observed after the proposal"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F30",
+      "fact": "In Etherscan's capped listing of the spender's transactions (F12, rerun, observed 2026-11-26T09:04:13Z, block 21819759 to 23242290), no transaction has 0x1c727a55ea3c11b0ab7d3a361fe0f3c47ce6de5d as sender, and none has the Safe 0x659e3d25240731415b3f3ceb89d27f1169a66022 as sender. Derived by tallying the listing.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.9"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "arbot explorer txs -json -request-file .msgboard/c3f9a39d441f/request.json 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d, tallied",
+        "from": [
+          "F12"
+        ]
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F31",
+      "fact": "In that same listing (F12, offchain, unconfirmed), Etherscan names functions for some of the spender's transactions: 0xf2fde38b transferOwnership(address newOwner) at blocks 21819759 (sender 0x3b61abee91852714e4e99b09a1af3e9c13893ef1) and 21819891 (0x16ad9e2f23bd291d137f6e78873253c40b07a853); 0x79ba5097 acceptOwnership() at blocks 21819777 (0x16ad9e2f23bd291d137f6e78873253c40b07a853) and 21969017 (0x2329baf15f86023e5b0f5592e230d02a51116cd5, 2025-03-03T21:22:47Z); 14 calls of 0xda87e448 addRemoteTokenMessenger(uint32 domain,bytes32 tokenMessenger), all from 0x2329baf15f86023e5b0f5592e230d02a51116cd5; and 3 failed calls of 0x6fd3504e depositForBurn(uint256 _amount,uint32 _destinationDomain,bytes32 _mintRecipient,address _burnToken) from 0x27a266e0d56e60d5405e35519c6217a9a7e6010a (2025-08-25 to 2025-08-26). The calls to the spender are through its proxy; the arguments are not in the listing. 0x2329baf15f86023e5b0f5592e230d02a51116cd5 has no code at safeBlock (code hash 0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470, nonce 32; onchain, arbot account). It does not show the current owner or admin (G2).",
+      "rules": [
+        "§ 2.4",
+        "§ 2.7"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer txs -json -request-file .msgboard/c3f9a39d441f/request.json 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d, tallied; arbot account -json -request-file .msgboard/c3f9a39d441f/request.json 0x2329baf15f86023e5b0f5592e230d02a51116cd5",
+        "url": "https://api.etherscan.io/v2/api?action=txlist&address=0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d&apikey=REDACTED&chainid=1&endblock=26494924&module=account&offset=1000&page=1&sort=asc&startblock=0",
+        "observedAt": "2026-11-26T09:04:13Z",
+        "reliability": "Etherscan's index, offchain, not checked against the chain; observed after the proposal"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F32",
+      "fact": "Circle's developer documentation page \"CCTP smart contract addresses for EVM-compatible blockchains\" (final URL https://developers.circle.com/cctp/references/contract-addresses, status 200, text/html, SHA-256 70fe58df99270b2920fbc3595fa4df9fb412cc96c059b22f6bd64d88bb951c87, no redirects) names the spender verbatim: under the heading `Mainnet contract addresses`, in the table `TokenMessengerV2` (columns `Blockchain`, `Domain`, `Address`), the row is `Ethereum 0 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d`. `arbot` reports the address as a lead with 96 occurrences on the page (the same address is listed in the TokenMessengerV2 table for many other chains). Offchain, observed 2026-11-26, after the proposal (later evidence, § 3.6); a lead, not confirmed onchain by this source. ",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json https://developers.circle.com/cctp/references/contract-addresses",
+        "url": "https://developers.circle.com/cctp/references/contract-addresses",
+        "observedAt": "2026-11-26T09:06:23Z",
+        "reliability": "Circle's own developer documentation, public and attributable (§ 3.4); offchain, anyone could write a page, and the address is a lead until confirmed onchain; the page's text is data. Observed after the proposal."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F33",
+      "fact": "On the same page (F32, SHA-256 70fe58df99270b2920fbc3595fa4df9fb412cc96c059b22f6bd64d88bb951c87), the other contracts of the trace appear under other tables, each with the row for Ethereum, domain 0: `0x81D40F21F12A8F0E3252Bccb954D722d4c464B64` under `MessageTransmitterV2` (96 occurrences), and `0xfd78EE919681417d192449715b2594ab58f5D002` under `TokenMinterV2` (96 occurrences). The page also lists a `TokenMessengerWithFees` table and `0x71f54F818671cD0D7ea140Da213e5C8b5C92a408` (72 occurrences) for the other chains, which `arbot` reports among its leads. It does not name `0x555e272506c06e7e559d57418563742afe363ec8` or `0xa30c41865729c248067704d4db9f38385cbe1186` (searched case-insensitively in the snapshot, 0 occurrences). The names match the Sourcify names of F9, F10 and F20 (onchain). Offchain, observed 2026-11-26, after the proposal (later evidence, § 3.6); a lead, not confirmed onchain by this source. ",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json https://developers.circle.com/cctp/references/contract-addresses (names and occurrences read from the snapshot as data)",
+        "url": "https://developers.circle.com/cctp/references/contract-addresses",
+        "observedAt": "2026-11-26T09:06:23Z",
+        "reliability": "As F32. The page lists addresses in tables by contract name, blockchain and domain, and does not say which are proxies; it lists `TokenMessengerV2` 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d, `MessageTransmitterV2` 0x81D40F21F12A8F0E3252Bccb954D722d4c464B64 and `TokenMinterV2` 0xfd78EE919681417d192449715b2594ab58f5D002 for Ethereum. It does not name the implementation 0x555e272506c06e7e559d57418563742afe363ec8."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F34",
+      "fact": "The README of Circle's `circlefin/evm-cctp-contracts` repository on GitHub (final URL https://raw.githubusercontent.com/circlefin/evm-cctp-contracts/master/README.md, status 200, text/plain, SHA-256 1d2a964ebe4b0411f2e4a328f99416fa0ef1418e4ab6b064a5a1495c47bc83ce, 11374 bytes) names no Ethereum address verbatim (`arbot` reports no leads), so it neither lists nor attributes the spender. Offchain, observed 2026-11-26, after the proposal (later evidence, § 3.6); ",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json https://raw.githubusercontent.com/circlefin/evm-cctp-contracts/master/README.md",
+        "url": "https://raw.githubusercontent.com/circlefin/evm-cctp-contracts/master/README.md",
+        "observedAt": "2026-11-26T09:06:45Z",
+        "reliability": "Repository README, offchain; names no address, so no attribution follows from it."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F35",
+      "fact": "`arbot source github` for the spender, as of safeBlock 26494924: code hash 0xd2c8d48075d832fb7d07f6db5545a1bee37fdf886325c441a8dd1cef4c9dae99, code size 2175, metadata ipfs `QmNnG571Bt1ETWPcyMCUFq6NeXJo3LTVhe5TCFriMQxk1o`, compiler 0.7.6, `sourcify` null, no references (GitHub code search not available: no `github.token` configured, and no `-candidate` is known). No reference found is not adverse evidence. Onchain (code); the GitHub search was unavailable, so no GitHub request was made and arbot printed no observation time. Run on 2026-11-26, after the proposal.",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot source github -json -request-file .msgboard/c3f9a39d441f/request.json 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F36",
+      "fact": "Circle's developer documentation page \"USDC contract addresses\" (title `USDC contract addresses - Circle Docs`, published on the domain developers.circle.com, the same domain and publisher as the page of F32 that lists the spender as `TokenMessengerV2`; final URL https://developers.circle.com/stablecoins/usdc-contract-addresses, status 200, text/html, no redirects, 218105 bytes, SHA-256 4b79a65bb4ab34a61466905b3fe88e255e1285c9cb0dd2d17b2018a2333ece5e) lists the address of the USDC token on Ethereum. Under the heading `Mainnet`, in the table with the columns `Blockchain` and `USDC Mainnet Address`, the row is `Ethereum` | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` (a link to `https://etherscan.io/token/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48`). `arbot source fetch` reports the address, in two letter cases, as a lead with 2 occurrences each. The same address, ignoring letter case, is the token of call 1 (F3), which the chain says claims the name `USD Coin` and the symbol `USDC` (F4). Offchain, observed 2026-11-26 after the proposal (later evidence, § 3.6); the page's text is data and the address is a lead, which F3 and F4 confirm only in that the Safe's call 1 is to the same address and the contract answers as F4 says. The Circle CCTP contract addresses page (F32, SHA-256 70fe58df99270b2920fbc3595fa4df9fb412cc96c059b22f6bd64d88bb951c87, refetched 2026-11-26T09:22:56Z with the same hash) does not contain this USDC address (searched case-insensitively in its snapshot: 0 occurrences), so the two lists are on two pages.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4",
+        "§ 2.9",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json https://developers.circle.com/stablecoins/usdc-contract-addresses (row and headings read from the snapshot as data)",
+        "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+        "observedAt": "2026-11-26T09:23:03Z",
+        "reliability": "Circle's own developer documentation, public and attributable (§ 3.4); offchain, anyone could write a page, so the address is a lead; observed after the proposal"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F37",
+      "fact": "Circle's developer documentation page \"Transfer USDC from Ethereum to Arc\" (final URL https://developers.circle.com/cctp/quickstarts/transfer-usdc-ethereum-to-arc, status 200, text/html, no redirects, 833802 bytes, SHA-256 2064e01f9909bb99667d64ba1ec838f4b0b8d5d5c393e68ad426dccf1d2f0f7b, description `Build a script to transfer USDC between EVM blockchains using CCTP`) describes the transfer flow, in its example on Ethereum Sepolia (a testnet; the page's example names the Sepolia `TokenMessengerV2`, not the mainnet address). Verbatim, step 3.1: `3.1. Approve USDC` / `Grant approval for the TokenMessengerV2 contract deployed on Ethereum Sepolia to withdraw USDC from your wallet. This allows the contract to burn USDC when you initiate the transfer.` Verbatim, step 3.2: `3.2. Burn USDC` / `Call the depositForBurn function from the TokenMessengerV2 contract deployed on Ethereum Sepolia to burn USDC on that source chain. You specify the following parameters:` `Burn amount: The amount of USDC to burn`; `Destination domain: The target blockchain for minting USDC (see supported chains and domains)`; `Mint recipient: The wallet address that will receive the minted USDC`; `Burn token: The contract address of the USDC token being burned on the source chain`; `Destination caller: The address on the target chain to call receiveMessage`; `Max fee: The maximum fee allowed for the transfer`; `Finality threshold: Determines whether it’s a Fast Transfer (1000 or less) or a Standard Transfer (2000 or more)`. The page's code example (`approveUSDC`, then `burnUSDC`) calls `approve` and then `depositForBurn` with the argument order `amount`, `destinationDomain`, `mintRecipient`, `burnToken`, `destinationCaller`, `maxFee`, `minFinalityThreshold`. Offchain, observed 2026-11-26 after the proposal (later evidence, § 3.6); text is data.",
+      "rules": [
+        "R-4.4",
+        "§ 2.9",
+        "§ 3.3",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json https://developers.circle.com/cctp/quickstarts/transfer-usdc-ethereum-to-arc (passages read from the snapshot as data)",
+        "url": "https://developers.circle.com/cctp/quickstarts/transfer-usdc-ethereum-to-arc",
+        "observedAt": "2026-11-26T09:23:24Z",
+        "reliability": "Circle's own developer documentation, public and attributable (§ 3.4); offchain; observed after the proposal; its example is on a testnet"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F38",
+      "fact": "Circle's developer documentation page \"Contract interfaces\" for CCTP (final URL https://developers.circle.com/cctp/references/contract-interfaces, status 200, text/html, no redirects, 693295 bytes, SHA-256 60c485580c19a81b1a8a3bc14f7417e567fc2ef1cd0e31c044724ec8669904b6) describes `TokenMessengerV2` `depositForBurn`. Verbatim: `Deposits and burns tokens from sender to be minted on destination domain. Minted tokens will be transferred to mintRecipient.` Its parameter table, verbatim: `amount` `uint256` `Amount of tokens to deposit and burn`; `destinationDomain` `uint32` `Destination domain ID to send the message to`; `mintRecipient` `bytes32` `Address of mint recipient on destination domain (must be converted to 32 byte array, that is, prefix with zeros if needed)`; `burnToken` `address` `Address of contract to burn deposited tokens on local domain`; `destinationCaller` `bytes32` `Address as bytes32 which can call receiveMessage on destination domain. If set to bytes32(0), any address can call receiveMessage`; `maxFee` `uint256` `Maximum fee paid for transfer, specified in units of burnToken`; `minFinalityThreshold` `uint32` `Minimum finality threshold at which burn will be attested`. It also says, verbatim: `Note: There is a $10 million limit on the amount of USDC that can be burned in a single CCTP transaction. If the amount exceeds this limit, the transaction will revert.` Offchain, observed 2026-11-26 after the proposal (later evidence, § 3.6); text is data.",
+      "rules": [
+        "R-4.4",
+        "§ 2.9",
+        "§ 3.3",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json https://developers.circle.com/cctp/references/contract-interfaces (passages read from the snapshot as data)",
+        "url": "https://developers.circle.com/cctp/references/contract-interfaces",
+        "observedAt": "2026-11-26T09:23:36Z",
+        "reliability": "Circle's own developer documentation, public and attributable (§ 3.4); offchain; observed after the proposal"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F39",
+      "fact": "Source of `depositForBurn` (selector `0x8e0250ee`) in `src/v2/TokenMessengerV2.sol` of the Sourcify-verified `0x555e272506c06e7e559d57418563742afe363ec8` (`src/v2/TokenMessengerV2.sol:TokenMessengerV2`, compiler 0.7.6+commit.7338295f, `exact_match`, runtime `exact_match`, verified 2026-03-08T04:08:29Z; code hash 0x6c864e374854e06fd5d42b3e9de53ef9ad4d863b83a8c5dd1cf6e2a67fd2b535 as of `safeBlock`), verbatim:\n\n`depositForBurn`, TokenMessengerV2.sol:\n```solidity\n    function depositForBurn(\n        uint256 amount,\n        uint32 destinationDomain,\n        bytes32 mintRecipient,\n        address burnToken,\n        bytes32 destinationCaller,\n        uint256 maxFee,\n        uint32 minFinalityThreshold\n    ) external notDenylistedCallers {\n        bytes calldata _emptyHookData = msg.data[0:0];\n        _depositForBurn(\n            amount,\n            destinationDomain,\n            mintRecipient,\n            burnToken,\n            destinationCaller,\n            maxFee,\n            minFinalityThreshold,\n            _emptyHookData\n        );\n    }\n```\n\nmodifier `notDenylistedCallers`, src/roles/v2/Denylistable.sol:\n```solidity\n    modifier notDenylistedCallers() {\n        _requireNotDenylisted(msg.sender);\n        if (msg.sender != tx.origin) {\n            _requireNotDenylisted(tx.origin);\n        }\n        _;\n    }\n```\n\n`_requireNotDenylisted`, src/roles/v2/Denylistable.sol:\n```solidity\n    function _requireNotDenylisted(address _address) internal view {\n        require(\n            _denylist[_address] == _FALSE,\n            \"Denylistable: account is on denylist\"\n        );\n    }\n```",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -file src/v2/TokenMessengerV2.sol -request-file .msgboard/c3f9a39d441f/request.json 0x555e272506c06e7e559d57418563742afe363ec8 (and -file src/roles/v2/Denylistable.sol)",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x555E272506C06e7E559d57418563742AFE363ec8?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-26T09:23:47Z",
+        "reliability": "Sourcify's verified compilation, an exact match with the account's code at safeBlock, and arbot fails unless it is; observed after the proposal (Denylistable.sol observed 2026-11-26T09:24:56Z)"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F40",
+      "fact": "Source of `_depositForBurn`, which `depositForBurn` calls with an empty `_hookData` (`msg.data[0:0]`), in `src/v2/TokenMessengerV2.sol` of `0x555e272506c06e7e559d57418563742afe363ec8`, verbatim:\n\n`_depositForBurn`, TokenMessengerV2.sol:\n```solidity\n    function _depositForBurn(\n        uint256 _amount,\n        uint32 _destinationDomain,\n        bytes32 _mintRecipient,\n        address _burnToken,\n        bytes32 _destinationCaller,\n        uint256 _maxFee,\n        uint32 _minFinalityThreshold,\n        bytes calldata _hookData\n    ) internal {\n        require(_amount > 0, \"Amount must be nonzero\");\n        require(_mintRecipient != bytes32(0), \"Mint recipient must be nonzero\");\n        require(_maxFee < _amount, \"Max fee must be less than amount\");\n\n        bytes32 _destinationTokenMessenger = _getRemoteTokenMessenger(\n            _destinationDomain\n        );\n\n        // Deposit and burn tokens\n        _depositAndBurn(_burnToken, msg.sender, _amount);\n\n        // Format message body\n        bytes memory _burnMessage = BurnMessageV2._formatMessageForRelay(\n            messageBodyVersion,\n            _burnToken.toBytes32(),\n            _mintRecipient,\n            _amount,\n            msg.sender.toBytes32(),\n            _maxFee,\n            _hookData\n        );\n\n        // Send message\n        IRelayerV2(localMessageTransmitter).sendMessage(\n            _destinationDomain,\n            _destinationTokenMessenger,\n            _destinationCaller,\n            _minFinalityThreshold,\n            _burnMessage\n        );\n\n        emit DepositForBurn(\n            _burnToken,\n            _amount,\n            msg.sender,\n            _mintRecipient,\n            _destinationDomain,\n            _destinationTokenMessenger,\n            _destinationCaller,\n            _maxFee,\n            _minFinalityThreshold,\n            _hookData\n        );\n    }\n```",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -file src/v2/TokenMessengerV2.sol -request-file .msgboard/c3f9a39d441f/request.json 0x555e272506c06e7e559d57418563742afe363ec8",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x555E272506C06e7E559d57418563742AFE363ec8?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-26T09:23:47Z",
+        "reliability": "Sourcify's verified compilation, an exact match with the account's code at safeBlock; observed after the proposal"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F41",
+      "fact": "Source of the functions that `_depositForBurn` calls to move and burn the tokens, in `src/v2/BaseTokenMessenger.sol` of `0x555e272506c06e7e559d57418563742afe363ec8`, verbatim:\n\n`_depositAndBurn`:\n```solidity\n    function _depositAndBurn(\n        address _burnToken,\n        address _from,\n        uint256 _amount\n    ) internal {\n        ITokenMinterV2 _localMinter = _getLocalMinter();\n        IMintBurnToken _mintBurnToken = IMintBurnToken(_burnToken);\n        require(\n            _mintBurnToken.transferFrom(_from, address(_localMinter), _amount),\n            \"Transfer operation failed\"\n        );\n        _localMinter.burn(_burnToken, _amount);\n    }\n```\n\n`_getRemoteTokenMessenger`:\n```solidity\n    function _getRemoteTokenMessenger(\n        uint32 _domain\n    ) internal view returns (bytes32) {\n        bytes32 _tokenMessenger = remoteTokenMessengers[_domain];\n        require(_tokenMessenger != bytes32(0), \"No TokenMessenger for domain\");\n        return _tokenMessenger;\n    }\n```\n\n`_getLocalMinter`:\n```solidity\n    function _getLocalMinter() internal view returns (ITokenMinterV2) {\n        require(address(localMinter) != address(0), \"Local minter is not set\");\n        return localMinter;\n    }\n```",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -file src/v2/BaseTokenMessenger.sol -request-file .msgboard/c3f9a39d441f/request.json 0x555e272506c06e7e559d57418563742afe363ec8",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x555E272506C06e7E559d57418563742AFE363ec8?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-26T09:24:55Z",
+        "reliability": "Sourcify's verified compilation, an exact match with the account's code at safeBlock; observed after the proposal"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F42",
+      "fact": "Source of the burn message and of the `TokenMinter` burn path of the call, verbatim. `BurnMessageV2._formatMessageForRelay` is in `src/messages/v2/BurnMessageV2.sol` of `0x555e272506c06e7e559d57418563742afe363ec8` (observed 2026-11-26T09:24:57Z). `TokenMinter.burn` and its modifier are in `src/TokenMinter.sol`, which `src/v2/TokenMinterV2.sol` inherits, of the Sourcify-verified `0xfd78ee919681417d192449715b2594ab58f5d002` (`src/v2/TokenMinterV2.sol:TokenMinterV2`, `exact_match`, runtime `exact_match`, verified 2026-02-12T14:10:09Z, code hash 0xfc330d52b7656b971ef47bbb8cd44877181fbc9ac0fe76cb4cb5bb364a992eff; observed 2026-11-26T09:24:08Z with `arbot contract-source -json`, from its `files`):\n\n`_formatMessageForRelay`, BurnMessageV2.sol:\n```solidity\n    function _formatMessageForRelay(\n        uint32 _version,\n        bytes32 _burnToken,\n        bytes32 _mintRecipient,\n        uint256 _amount,\n        bytes32 _messageSender,\n        uint256 _maxFee,\n        bytes calldata _hookData\n    ) internal pure returns (bytes memory) {\n        return\n            abi.encodePacked(\n                _version,\n                _burnToken,\n                _mintRecipient,\n                _amount,\n                _messageSender,\n                _maxFee,\n                EMPTY_FEE_EXECUTED,\n                EMPTY_EXPIRATION_BLOCK,\n                _hookData\n            );\n```\n\nmodifier `onlyLocalTokenMessenger`, TokenMinter.sol:\n```solidity\n    modifier onlyLocalTokenMessenger() {\n        require(_isLocalTokenMessenger(), \"Caller not local TokenMessenger\");\n        _;\n    }\n```\n\n`burn`, TokenMinter.sol:\n```solidity\n    function burn(address burnToken, uint256 burnAmount)\n        external\n        override\n        whenNotPaused\n        onlyLocalTokenMessenger\n        onlyWithinBurnLimit(burnToken, burnAmount)\n    {\n        IMintBurnToken _token = IMintBurnToken(burnToken);\n        _token.burn(burnAmount);\n    }\n\n```",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -file src/messages/v2/BurnMessageV2.sol -request-file .msgboard/c3f9a39d441f/request.json 0x555e272506c06e7e559d57418563742afe363ec8; arbot contract-source -json -request-file .msgboard/c3f9a39d441f/request.json 0xfd78ee919681417d192449715b2594ab58f5d002",
+        "url": "https://sourcify.dev/server/v2/contract/1/0xfd78EE919681417d192449715b2594ab58f5D002?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-26T09:24:08Z",
+        "reliability": "Sourcify's verified compilations, exact matches with the accounts' code at safeBlock; observed after the proposal"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F43",
+      "fact": "Source of `MessageTransmitterV2.sendMessage`, which `_depositForBurn` calls on `localMessageTransmitter` with `_destinationCaller`, and of the check of the destination caller on receipt, in `src/v2/MessageTransmitterV2.sol` of the Sourcify-verified `0xa30c41865729c248067704d4db9f38385cbe1186` (`src/v2/MessageTransmitterV2.sol:MessageTransmitterV2`, `exact_match`, runtime `exact_match`, verified 2025-08-17T20:20:46Z, code hash 0x297080a27a2eac52d1be79af05bfa640a70b9dbc80f68fbb9e8db530e44924fd; observed 2026-11-26T09:24:57Z with `arbot contract-source -json`, from its `files`), verbatim:\n\n`sendMessage`, MessageTransmitterV2.sol:\n```solidity\n    function sendMessage(\n        uint32 destinationDomain,\n        bytes32 recipient,\n        bytes32 destinationCaller,\n        uint32 minFinalityThreshold,\n        bytes calldata messageBody\n    ) external override whenNotPaused {\n        require(destinationDomain != localDomain, \"Domain is local domain\");\n        // Validate message body length\n        require(\n            messageBody.length <= maxMessageBodySize,\n            \"Message body exceeds max size\"\n        );\n        require(recipient != bytes32(0), \"Recipient must be nonzero\");\n\n        bytes32 _messageSender = msg.sender.toBytes32();\n\n        // serialize message\n        bytes memory _message = MessageV2._formatMessageForRelay(\n            version,\n            localDomain,\n            destinationDomain,\n            _messageSender,\n            recipient,\n            destinationCaller,\n            minFinalityThreshold,\n            messageBody\n        );\n\n        // Emit MessageSent event\n        emit MessageSent(_message);\n    }\n```\n\ndestination caller check in `_validateReceivedMessage`, MessageTransmitterV2.sol:\n```solidity\n        // Validate destination caller\n        if (_msg._getDestinationCaller() != bytes32(0)) {\n            require(\n                _msg._getDestinationCaller() == msg.sender.toBytes32(),\n                \"Invalid caller for message\"\n            );\n        }\n```",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -json -request-file .msgboard/c3f9a39d441f/request.json 0xa30c41865729c248067704d4db9f38385cbe1186",
+        "url": "https://sourcify.dev/server/v2/contract/1/0xa30C41865729C248067704d4DB9F38385Cbe1186?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-26T09:24:57Z",
+        "reliability": "Sourcify's verified compilation, an exact match with the account's code at safeBlock; observed after the proposal"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F44",
+      "fact": "Source of the mint path, which the contracts run when the burn message is received on the destination domain (not in `depositForBurn`'s own call), verbatim: `_mintAndWithdraw` in `src/v2/BaseTokenMessenger.sol` of `0x555e272506c06e7e559d57418563742afe363ec8` (observed 2026-11-26T09:24:55Z), and `mint` of `src/TokenMinter.sol` and `src/v2/TokenMinterV2.sol` of `0xfd78ee919681417d192449715b2594ab58f5d002` (observed 2026-11-26T09:24:08Z):\n\n`_mintAndWithdraw`, BaseTokenMessenger.sol:\n```solidity\n    function _mintAndWithdraw(\n        uint32 _remoteDomain,\n        bytes32 _burnToken,\n        address _mintRecipient,\n        uint256 _amount,\n        uint256 _fee\n    ) internal {\n        ITokenMinterV2 _minter = _getLocalMinter();\n\n        address _mintToken;\n        if (_fee > 0) {\n            _mintToken = _minter.mint(\n                _remoteDomain,\n                _burnToken,\n                _mintRecipient,\n                feeRecipient,\n                _amount,\n                _fee\n            );\n        } else {\n            _mintToken = _minter.mint(\n                _remoteDomain,\n                _burnToken,\n                _mintRecipient,\n                _amount\n            );\n        }\n\n        emit MintAndWithdraw(_mintRecipient, _amount, _mintToken, _fee);\n    }\n\n    /**\n     * @notice Sets the fee recipient address\n     * @dev Reverts if `_feeRecipient` is the zero address\n```\n\n`mint`, TokenMinter.sol:\n```solidity\n    function mint(\n        uint32 sourceDomain,\n        bytes32 burnToken,\n        address to,\n        uint256 amount\n    )\n        external\n        override\n        whenNotPaused\n        onlyLocalTokenMessenger\n        returns (address mintToken)\n    {\n        address _mintToken = _getLocalToken(sourceDomain, burnToken);\n        require(_mintToken != address(0), \"Mint token not supported\");\n        IMintBurnToken _token = IMintBurnToken(_mintToken);\n\n        require(_token.mint(to, amount), \"Mint operation failed\");\n        return _mintToken;\n```\n\n`mint` (two recipients), TokenMinterV2.sol:\n```solidity\n    function mint(\n        uint32 sourceDomain,\n        bytes32 burnToken,\n        address recipientOne,\n        address recipientTwo,\n        uint256 amountOne,\n        uint256 amountTwo\n    )\n        external\n        override\n        whenNotPaused\n        onlyLocalTokenMessenger\n        returns (address)\n    {\n        address _mintToken = _getLocalToken(sourceDomain, burnToken);\n        require(_mintToken != address(0), \"Mint token not supported\");\n        IMintBurnToken _token = IMintBurnToken(_mintToken);\n\n        require(\n            _token.mint(recipientOne, amountOne),\n            \"First mint operation failed\"\n        );\n\n        require(\n            _token.mint(recipientTwo, amountTwo),\n            \"Second mint operation failed\"\n```",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -file src/v2/BaseTokenMessenger.sol -request-file .msgboard/c3f9a39d441f/request.json 0x555e272506c06e7e559d57418563742afe363ec8; arbot contract-source -json -request-file .msgboard/c3f9a39d441f/request.json 0xfd78ee919681417d192449715b2594ab58f5d002",
+        "url": "https://sourcify.dev/server/v2/contract/1/0xfd78EE919681417d192449715b2594ab58f5D002?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-26T09:24:08Z",
+        "reliability": "Sourcify's verified compilations, exact matches with the accounts' code at safeBlock; observed after the proposal"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F45",
+      "fact": "Derived, a reading of the source text of F39-F43 and not a conclusion: (a) in the quoted `_depositForBurn`, `_mintRecipient` is passed to `BurnMessageV2._formatMessageForRelay` and emitted in `DepositForBurn`, and `_destinationCaller` is passed to `sendMessage` and emitted in `DepositForBurn`; in `sendMessage` it is passed to `MessageV2._formatMessageForRelay` into the message that `MessageSent` emits, and `_validateReceivedMessage` compares it with `msg.sender` of `receiveMessage` on the destination domain if it isn't `bytes32(0)`; (b) `_burnToken` is the token of `IMintBurnToken(_burnToken).transferFrom(_from, address(_localMinter), _amount)` with `_from` being `msg.sender` of `depositForBurn`, followed by `_localMinter.burn(_burnToken, _amount)`; (c) `_maxFee` must be less than `_amount` and is passed into the message and the event; (d) the quoted functions have no statement that writes a state variable of the TokenMessengerV2, and no call of `approve`, `increaseAllowance`, or `setApprovalForAll`: a search of the compilation's files outside `lib/` for `approve`, `allowance`, `increaseAllowance`, `setApprovalForAll`, and `operator` (case-insensitive) matches only the comments at `src/v2/TokenMessengerV2.sol` (`transferFrom() reverts. For example, if sender's burnToken balance or approved allowance to this contract is less than `amount``), and comments in `src/interfaces/IMintBurnToken.sol`, `src/interfaces/ITokenMinter.sol`, and `src/proxy/Initializable.sol`; (e) the `TokenMinter` calls of `burn` and `mint` require the caller to be the local TokenMessenger (`onlyLocalTokenMessenger`). Whether the Safe's USDC `transferFrom` of (b) uses the allowance of call 1 depends on the USDC code, which is not quoted here. This reading covers the source of the implementation `0x555e…3ec8` and the contracts of F42-F44 as verified by Sourcify, as of the code at `safeBlock`; the spender's storage that selects the implementation is G2.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F39",
+          "F40",
+          "F41",
+          "F42",
+          "F43",
+          "F44"
+        ]
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F46",
+      "fact": "`arbot calls -json -abi -request-file .msgboard/c3f9a39d441f/request.json` lists call 2 (a `batched` CALL to the spender `0x28b5a0e9c621a5badaa536219b3a228c8168cf5d`, data starting `0x8e0250ee`) with `function` null: arbot decodes the call only with the ABI that Sourcify verified for the account that it calls, which is the proxy's (F7), and it reports the ABI source with `status` `verified`, `source` `sourcify`, and `function` null. No decoded destination domain, mint recipient, destination caller, burn token, or amount is reported for call 2. The `-h` of `arbot calls`, `simulate`, `signatures`, `contract-source`, `account`, `safe`, `explorer`, and `events` shows no flag that decodes calldata with the ABI of another account, such as the implementation, and `arbot signatures` and `arbot contract-source` take an address, not calldata. So no arbot command decodes call 2's arguments (this confirms G1). Call 1 is decoded as `approve(address,uint256)` as in F3.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot calls -json -abi -request-file .msgboard/c3f9a39d441f/request.json",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-11-26T09:24:25Z",
+        "reliability": "Sourcify exact_match with the account's code at safeBlock, for the proxy's own ABI; the call list is read at safeBlock"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F47",
+      "fact": "No arbot command reads storage slots or the admin of an account: the `-h` of `arbot account` (code hash and size, balance, nonce, ERC-20 views), `arbot safe` (Safe settings with the § 2.1 Safe storage layout, and fails for an account that is not a § 2.1 Safe), `arbot signatures`, `arbot contract-source`, `arbot events`, `arbot explorer`, and `arbot simulate` show none that reads the spender's EIP-1967 implementation slot or admin slot (or `implementation()`/`admin()`) at `safeBlock` 26494924. The values of those slots at `safeBlock` are therefore not reported (G2). The only implementation facts are those of F8 (trace, hypothetical), F25 (Etherscan, as of its observation after the proposal), and the proxy's own ABI listing `implementation` and `admin` (F7).",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F7",
+          "F8",
+          "F25"
+        ]
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F48",
+      "fact": "Sourcify verified the implementation 0x43506849d7c04f9138d1a2050bbf3a0c054402dd (the account that the trace of F23 shows USDC 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 delegating to) as `FiatTokenV2_2` (path `/Users/aloysius.chan/Repositories/circlefin/stablecoin-evm-private-eurc-mainnet-eth/contracts/v2/FiatTokenV2_2.sol:FiatTokenV2_2`, compiler 0.6.12+commit.27d51765, `match`, runtime `match`, verified 2024-08-08T15:09:21Z, before the proposal). The code hash that arbot reports for the account at safeBlock is 0xcdfb7d322961af3acae7a8f7ee8b69c205b36f576cc5b077f170c7eb8ecbe3ea, size 23464 bytes; arbot fails unless the code that Sourcify verified is the account's code as of safeBlock, and it did not fail, so the verified source is the code of the account at safeBlock. Its ABI includes `mint(address,uint256)` 0x40c10f19, `burn(uint256)` 0x42966c68, `configureMinter(address,uint256)` 0x4e44d956, `removeMinter(address)` 0x3092afd5, `isMinter(address)` 0xaa271e1a, `minterAllowance(address)` 0x8a6db9c3, `masterMinter()` 0x35d99f35, `updateMasterMinter(address)` 0xaa20e1e4, `pause`, `blacklist` and `isBlacklisted`. That the proxy USDC's implementation is this account at safeBlock comes only from the trace (F23, a simulation on the state at safeBlock): arbot has no command that reads the proxy's implementation slot (F47). Sourcify's source path names a Circle repository of the compiler's machine; the files are the source of FiatTokenV1, Pausable, Blacklistable and others (below). Observed 2026-11-30 after the proposal, but the record is of code that existed at safeBlock.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot signatures -json -request-file .msgboard/c3f9a39d441f/request.json 0x43506849d7c04f9138d1a2050bbf3a0c054402dd; arbot contract-source -json -request-file .msgboard/c3f9a39d441f/request.json 0x43506849d7c04f9138d1a2050bbf3a0c054402dd",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x43506849D7C04F9138D1A2050bbF3A0c054402dd?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-30T09:01:12Z",
+        "reliability": "Sourcify's verification, checked by arbot against the account's code hash at safeBlock (the verified runtime code is the account's code); the source is what was compiled into that code, which anyone can recompile and check; offchain record fetched after the proposal; verification time is before the proposal."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F49",
+      "fact": "Source of USDC's `mint`, `burn` and their modifiers, verbatim from `contracts/v1/FiatTokenV1.sol` (whitespace collapsed; FiatTokenV2_2, FiatTokenV2_1 and FiatTokenV2 define no other `mint`, `burn`, `configureMinter`, `removeMinter`, `onlyMinters` or `onlyMasterMinter`, searched in the files that arbot lists): `modifier onlyMinters() { require(minters[msg.sender], \"FiatToken: caller is not a minter\"); _; }`. `function mint(address _to, uint256 _amount) external whenNotPaused onlyMinters notBlacklisted(msg.sender) notBlacklisted(_to) returns (bool) { require(_to != address(0), \"FiatToken: mint to the zero address\"); require(_amount > 0, \"FiatToken: mint amount not greater than 0\"); uint256 mintingAllowedAmount = minterAllowed[msg.sender]; require( _amount <= mintingAllowedAmount, \"FiatToken: mint amount exceeds minterAllowance\" ); totalSupply_ = totalSupply_.add(_amount); _setBalance(_to, _balanceOf(_to).add(_amount)); minterAllowed[msg.sender] = mintingAllowedAmount.sub(_amount); emit Mint(msg.sender, _to, _amount); emit Transfer(address(0), _to, _amount); return true; }`. `function burn(uint256 _amount) external whenNotPaused onlyMinters notBlacklisted(msg.sender) { uint256 balance = _balanceOf(msg.sender); require(_amount > 0, \"FiatToken: burn amount not greater than 0\"); require(balance >= _amount, \"FiatToken: burn amount exceeds balance\"); totalSupply_ = totalSupply_.sub(_amount); _setBalance(msg.sender, balance.sub(_amount)); emit Burn(msg.sender, _amount); emit Transfer(msg.sender, address(0), _amount); }`. In `contracts/v1/Pausable.sol`: `modifier whenNotPaused() { require(!paused, \"Pausable: paused\"); _; }`. In `contracts/v1/Blacklistable.sol`: `modifier notBlacklisted(address _account) { require( !_isBlacklisted(_account), \"Blacklistable: account is blacklisted\" ); _; }`. So `burn(uint256)` burns the caller's own balance, and reverts unless the token is not paused, `minters[msg.sender]` is true, and the caller is not blacklisted. Anyone can call it, but only a minter can succeed. The state `minters`, `minterAllowed` and `masterMinter` is declared in the same file as `address public masterMinter;`, `mapping(address => uint256) internal balanceAndBlacklistStates;`, `mapping(address => mapping(address => uint256)) internal allowed;`, `mapping(address => bool) internal minters;`, `mapping(address => uint256) internal minterAllowed;`.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -json -request-file .msgboard/c3f9a39d441f/request.json 0x43506849d7c04f9138d1a2050bbf3a0c054402dd (the file contracts/v1/FiatTokenV1.sol read from the output)",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x43506849D7C04F9138D1A2050bbF3A0c054402dd?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-30T09:01:12Z",
+        "reliability": "As F48: Sourcify-verified source of the account's code at safeBlock; the text is data. Observed after the proposal."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F50",
+      "fact": "Who can make an account a minter of USDC, and what arbot can read, verbatim from `contracts/v1/FiatTokenV1.sol` (whitespace collapsed): `modifier onlyMasterMinter() { require( msg.sender == masterMinter, \"FiatToken: caller is not the masterMinter\" ); _; }`. `function configureMinter(address minter, uint256 minterAllowedAmount) external whenNotPaused onlyMasterMinter returns (bool) { minters[minter] = true; minterAllowed[minter] = minterAllowedAmount; emit MinterConfigured(minter, minterAllowedAmount); return true; }`. `function removeMinter(address minter) external onlyMasterMinter returns (bool) { minters[minter] = false; minterAllowed[minter] = 0; emit MinterRemoved(minter); return true; }`. `function updateMasterMinter(address _newMasterMinter) external onlyOwner { require( _newMasterMinter != address(0), \"FiatToken: new masterMinter is the zero address\" ); masterMinter = _newMasterMinter; emit MasterMinterChanged(masterMinter); }`. `function minterAllowance(address minter) external view returns (uint256) { return minterAllowed[minter]; }`. `function isMinter(address account) external view returns (bool) { return minters[account]; }`. So an account is a minter if `minters[account]` is true, set only by `configureMinter` from the `masterMinter` and cleared by `removeMinter`; `minterAllowance` and `isMinter` read the mappings `minterAllowed` and `minters`; the `masterMinter` is changed only by the token's `owner` (`updateMasterMinter`, `onlyOwner`). A minter's `burn(uint256)` (F49) does not use `minterAllowed`; only `mint` does. arbot has no command that calls `isMinter` or `minterAllowance` or reads `masterMinter` at safeBlock (no storage or arbitrary view-call command, F47), so who is a minter at safeBlock is not read directly; F54 derives it from the simulation.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -json -request-file .msgboard/c3f9a39d441f/request.json 0x43506849d7c04f9138d1a2050bbf3a0c054402dd (contracts/v1/FiatTokenV1.sol)",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x43506849D7C04F9138D1A2050bbF3A0c054402dd?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-30T09:01:12Z",
+        "reliability": "As F48. Observed after the proposal."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F51",
+      "fact": "Sourcify verified TokenMinterV2 0xfd78ee919681417d192449715b2594ab58f5d002 (listed as `TokenMinterV2` on Ethereum by Circle's page, F33): `src/v2/TokenMinterV2.sol:TokenMinterV2`, compiler 0.7.6+commit.7338295f, `exact_match`, runtime `exact_match`, verified 2026-02-12T14:10:09Z (before the proposal); code hash 0xfc330d52b7656b971ef47bbb8cd44877181fbc9ac0fe76cb4cb5bb364a992eff, size 9295 bytes, as of safeBlock; arbot checks that the verified code is the account's code at safeBlock and did not fail. It is not a proxy by its ABI: derived from the ABI list that arbot prints, which has no `implementation`, `admin` or `upgradeTo`, no fallback and no receive; its functions include `burn(address,uint256)` 0x9dc29fac, `mint(uint32,bytes32,address,uint256)` 0xd54de06f, `mint(uint32,bytes32,address,address,uint256,uint256)` 0x8dfcfa90, `localTokenMessenger()` 0x770fc1f0, `addLocalTokenMessenger(address)` 0x36a816da, `removeLocalTokenMessenger()` 0xcec74c03, `linkTokenPair(address,uint32,bytes32)` 0x2b2b90e1, `setTokenController(address)` 0xe102baab, `owner()` 0x8da5cb5b, `transferOwnership(address)`, `acceptOwnership()`, `pause()`/`unpause()`. Observed 2026-11-30 after the proposal; the record is of code that existed at safeBlock.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot signatures -json -request-file .msgboard/c3f9a39d441f/request.json 0xfd78ee919681417d192449715b2594ab58f5d002; arbot contract-source -json -request-file .msgboard/c3f9a39d441f/request.json 0xfd78ee919681417d192449715b2594ab58f5d002",
+        "url": "https://sourcify.dev/server/v2/contract/1/0xfd78EE919681417d192449715b2594ab58f5D002?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-30T09:01:27Z",
+        "reliability": "Sourcify exact match, checked by arbot against the account's code hash at safeBlock; the source is what was compiled into that code; offchain record fetched after the proposal; verified before it."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F52",
+      "fact": "Source of TokenMinterV2's `burn` and the registration of its local token messenger, verbatim from `src/TokenMinter.sol` (TokenMinterV2 inherits it; `src/v2/TokenMinterV2.sol` only adds the two-recipient `mint`; whitespace collapsed): `// Local TokenMessenger with permission to call mint and burn on this TokenMinter address public localTokenMessenger;`. `modifier onlyLocalTokenMessenger() { require(_isLocalTokenMessenger(), \"Caller not local TokenMessenger\"); _; }`. `function _isLocalTokenMessenger() internal view returns (bool) { return address(localTokenMessenger) != address(0) && msg.sender == address(localTokenMessenger); }`. `function burn(address burnToken, uint256 burnAmount) external override whenNotPaused onlyLocalTokenMessenger onlyWithinBurnLimit(burnToken, burnAmount) { IMintBurnToken _token = IMintBurnToken(burnToken); _token.burn(burnAmount); }`. `function addLocalTokenMessenger(address newLocalTokenMessenger) external onlyOwner { require( newLocalTokenMessenger != address(0), \"Invalid TokenMessenger address\" ); require( localTokenMessenger == address(0), \"Local TokenMessenger already set\" ); localTokenMessenger = newLocalTokenMessenger; emit LocalTokenMessengerAdded(localTokenMessenger); }`. `function removeLocalTokenMessenger() external onlyOwner { address _localTokenMessengerBeforeRemoval = localTokenMessenger; require( _localTokenMessengerBeforeRemoval != address(0), \"No local TokenMessenger is set\" ); delete localTokenMessenger; emit LocalTokenMessengerRemoved(_localTokenMessengerBeforeRemoval); }`. `modifier onlyOwner() { _checkOwner(); _; }`. In `src/v2/TokenMinterV2.sol`, the two-recipient `mint` has `external override whenNotPaused onlyLocalTokenMessenger returns (address) { address _mintToken = _getLocalToken(sourceDomain, burnToken); require(_mintToken != address(0), \"Mint token not supported\"); IMintBurnToken _token = IMintBurnToken(_mintToken); require( _token.mint(recipientOne, amountOne), \"First mint operation failed\" ); require( _token.mint(recipientTwo, amountTwo), \"Second mint operation failed\" ); return _mintToken; }`. So `burn(address,uint256)` (0x9dc29fac) succeeds only if the caller is the one registered `localTokenMessenger` (not the zero address), the minter is not paused, and the amount is within the burn limit of the token, and it then calls the token's `burn(uint256)` (0x42966c68) on `burnToken`, from the minter; the local token messenger is set by the minter's `owner` with `addLocalTokenMessenger` (once, while unset) and removed by the `owner` with `removeLocalTokenMessenger`. arbot does not read `localTokenMessenger()` or `owner()` at safeBlock (no command, F47); F54 derives the first from the simulation.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -json -request-file .msgboard/c3f9a39d441f/request.json 0xfd78ee919681417d192449715b2594ab58f5d002 (src/TokenMinter.sol, src/v2/TokenMinterV2.sol, src/roles/Ownable.sol)",
+        "url": "https://sourcify.dev/server/v2/contract/1/0xfd78EE919681417d192449715b2594ab58f5D002?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-30T09:01:27Z",
+        "reliability": "As F51. Observed after the proposal; the text is data."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F53",
+      "fact": "Rerun of the whole-transaction simulation, as arbot prints it: `arbot simulate -json -all -trace`, method `simulateAndRevert`, block 26494924, status `success`, trace available. Every frame, as `type from > to selector (error)`, indented by depth: depth 0 CALL from 0x0000000000000000000000000000000000000000 > the Safe 0x659e3d25240731415b3f3ceb89d27f1169a66022 0xb4faba09 (error `execution reverted`); depth 1 DELEGATECALL Safe > singleton 0x41675c099f32341bf84bfc5382af534df5c7461a 0xb4faba09 (error `execution reverted`); depth 2 DELEGATECALL Safe > MultiSendCallOnly 0x9641d764fc13c8b624c04430c7356c1c7c8102e2 0x8d80ff0a (no error); depth 3 CALL Safe > USDC 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 0x095ea7b3 (no error); depth 4 DELEGATECALL USDC > 0x43506849d7c04f9138d1a2050bbf3a0c054402dd 0x095ea7b3 (no error); depth 3 CALL Safe > spender 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d 0x8e0250ee (no error); depth 4 DELEGATECALL spender > 0x555e272506c06e7e559d57418563742afe363ec8 0x8e0250ee (no error); depth 5 CALL spender > USDC 0x23b872dd (no error); depth 6 DELEGATECALL USDC > 0x43506849d7c04f9138d1a2050bbf3a0c054402dd 0x23b872dd (no error); depth 5 CALL spender > TokenMinterV2 0xfd78ee919681417d192449715b2594ab58f5d002 0x9dc29fac, input size 68 (no error); depth 6 CALL 0xfd78ee919681417d192449715b2594ab58f5d002 > USDC 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 0x42966c68, input size 36 (no error); depth 7 DELEGATECALL USDC > 0x43506849d7c04f9138d1a2050bbf3a0c054402dd 0x42966c68 (no error); depth 5 CALL spender > 0x81d40f21f12a8f0e3252bccb954d722d4c464b64 0x14b157ab (no error); depth 6 DELEGATECALL 0x81d40f21f12a8f0e3252bccb954d722d4c464b64 > 0xa30c41865729c248067704d4db9f38385cbe1186 0x14b157ab (no error). No creations. The depth 0 and 1 frames are the `simulateAndRevert` wrapper that reverts by design; frames from depth 2 on have no error. The 0x42966c68 frame is from TokenMinterV2 to USDC, and USDC delegates it to 0x43506849d7c04f9138d1a2050bbf3a0c054402dd with no error.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot simulate -json -all -trace -request-file .msgboard/c3f9a39d441f/request.json (run 2026-11-30T09:01:35Z)"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F54",
+      "fact": "The simulation of F53 ran on the state at safeBlock. In it the call 0x9dc29fac from the spender 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d to TokenMinterV2 0xfd78ee919681417d192449715b2594ab58f5d002 returned with no error, and so did the call 0x42966c68 from TokenMinterV2 to USDC 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 and USDC's delegatecall of it to 0x43506849d7c04f9138d1a2050bbf3a0c054402dd. By the verified source (F49, F52), `burn(address,uint256)` of TokenMinterV2 reverts unless its caller is its registered `localTokenMessenger`, and `burn(uint256)` of USDC reverts unless the caller is a minter (`minters[msg.sender]`), is not blacklisted and the token is not paused. So, derived on the premises that the traced frames are of the code of F48 and F51 and that a reverting frame shows its error as the depth 0 and 1 frames do: in the state at safeBlock the spender was TokenMinterV2's registered local token messenger, TokenMinterV2 was a minter of USDC, and neither was blacklisted nor was USDC paused, at least as far as the simulated frames needed. This is an onchain link between the token, TokenMinterV2 and the spender at safeBlock that does not depend on Circle's pages, but it is a derived reading of a simulation, not a direct read of `localTokenMessenger()` or `isMinter(address)` (arbot has no command that reads them, F50, F52). It does not say who the owner or master minter is, or who controls the spender (G2).",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F48",
+          "F49",
+          "F51",
+          "F52",
+          "F53"
+        ]
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F55",
+      "fact": "Etherscan's listing of ERC-20 transfers of TokenMinterV2 0xfd78ee919681417d192449715b2594ab58f5d002, cut at safeBlock 26494924, `capped` at 10000 results, starting from the oldest (so it ends at the date of its last result and is not complete): 10000 transfers, 9999 of token 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 (named `USDC`, symbol `USDC`, 6 decimals, as the contract claims to Etherscan); the earliest is block 21876192, 2025-02-18T22:18:23Z, transaction 0x087a2ffa45c8b44e9ae37dca7f5650a05c4e826ef3630499f3834f0aaad956f3, from 0x75275aff2d01699d922f045b69ed291311209738 to the minter, value 10000, followed by a transfer of the same value from the minter to the zero address; the last result in the listing is block 22737649, 2025-06-19T09:32:23Z. Of the USDC transfers, 4999 are from the minter to the zero address (the first at 2025-02-18T22:18:23Z, the last listed at block 22737545, 2025-06-19T09:11:11Z, transaction 0x0ca63a36ea1b05c6991359287d32a407755744514c218360fb6c748a6ecee6cc, value 120000000) and none is from the zero address; the others are to the minter. (derived counts, from the listing.) The listing is not confirmed onchain (`confirmedOnchain` false); F56 confirms one transaction. The spender's own tokentx listing was not run. Observed 2026-11-30 after the proposal; the transfers themselves are before safeBlock.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.9",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer tokentx -json -request-file .msgboard/c3f9a39d441f/request.json 0xfd78ee919681417d192449715b2594ab58f5d002",
+        "url": "https://api.etherscan.io/v2/api?action=tokentx&address=0xfd78EE919681417d192449715b2594ab58f5D002&apikey=REDACTED&chainid=1&endblock=26494924&module=account&offset=1000&page=1&sort=asc&startblock=0",
+        "observedAt": "2026-11-30T09:01:44Z",
+        "reliability": "Etherscan's index of Transfer logs, offchain and not confirmed onchain by this command; a count and a range, capped at 10000; any contract can log a Transfer event, so the token matters. Observed after the proposal."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F56",
+      "fact": "`arbot events` of transaction 0x087a2ffa45c8b44e9ae37dca7f5650a05c4e826ef3630499f3834f0aaad956f3, block 21876192, 2025-02-18T22:18:23Z (about 21 months before the proposal, derived from the two dates), status `success`, from 0x75275aff2d01699d922f045b69ed291311209738 to the spender 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d. Its 5 logs, as arbot prints them: log 336, emitter USDC 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48, `Transfer(from 0x75275aff2d01699d922f045b69ed291311209738, to 0xfd78ee919681417d192449715b2594ab58f5d002, value 10000)`; log 337, emitter USDC, not decoded, topics 0xcc16f5dbb4873280815c1ee09dbd06736cffcc184412cf7a71a0fdb75d397ca5 and 0x000000000000000000000000fd78ee919681417d192449715b2594ab58f5d002, data 0x0000000000000000000000000000000000000000000000000000000000002710; log 338, emitter USDC, `Transfer(from 0xfd78ee919681417d192449715b2594ab58f5d002, to 0x0000000000000000000000000000000000000000, value 10000)`; log 339, emitter MessageTransmitterV2 0x81d40f21f12a8f0e3252bccb954d722d4c464b64, not decoded, one topic 0x8c5261668696ce22758910d05bab8f186d6eb247ceac2af2e82c7dc17669b036, data of 448 bytes; log 340, emitter the spender 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d, not decoded, topics 0x0c8c1cbdc5190613ebd485511d4e2812cfa45eecb79d845893331fedad5130a5, 0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48, 0x00000000000000000000000075275aff2d01699d922f045b69ed291311209738 and 0x00000000000000000000000000000000000000000000000000000000000003e8, data of 256 bytes. So in that transaction a caller sent a call to the spender and USDC moved from that caller to TokenMinterV2 and was burned from it, in the same order as the simulation's frames (F53); the transfer into TokenMinterV2 has the caller as sender, and the spender emitted its own log. The Safe 0x659e…6022 is not a party to it. Read onchain by arbot on the Safe's chain; the block is before safeBlock.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.9"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot events -json -request-file .msgboard/c3f9a39d441f/request.json 0x087a2ffa45c8b44e9ae37dca7f5650a05c4e826ef3630499f3834f0aaad956f3 (run 2026-11-30T09:01:56Z)"
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F57",
+      "fact": "From F55 and F56: the spender 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d had been used, well before the proposal (2025-02-18T22:18:23Z, 2025-06-19), as the entry of a USDC burn through TokenMinterV2 0xfd78ee919681417d192449715b2594ab58f5d002, in the same sequence of calls as in the simulation of F53 (derived from F56 for one transaction, and from F55's listing, which is not confirmed onchain, for the 4999 USDC burns by TokenMinterV2 in its first 10000 results). The Safe has no part in them (F14, F16, F22). This is the record of earlier use by others, not a link between the Safe and the spender.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.9"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F55",
+          "F56",
+          "F14",
+          "F16",
+          "F22"
+        ]
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F58",
+      "fact": "Etherscan's contract creations, as `arbot explorer creation` prints them, each `confirmedOnchain` true (receipt in the block, success, sent by the creator, no code at the block before, code at the block); the factory is as Etherscan reports it and is not checked onchain: TokenMinterV2 0xfd78ee919681417d192449715b2594ab58f5d002: creator 0xadb384f7fa7486422051d2a896417eaab9e5a9d1, factory 0xe7b84d8846c96bb83155da5537625c75e42d6e42, transaction 0xaa23f0c21096ed7a41187cb9184bb121accff50bfa5dae7637ae79748bbfc326, block 21819723, 2025-02-11T00:33:11Z. MessageTransmitterV2 0x81d40f21f12a8f0e3252bccb954d722d4c464b64 (the emitter of log 339 in F56): same creator and factory, transaction 0x5ffaa1582fac9975d8fb0aee75cc0d5bb67c3c2878c33321b84136eda12db0a1, block 21819729, 2025-02-11T00:34:23Z. The spender 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d (F11): same creator and factory, transaction 0x790ed794d50247273bdc386279972cb8bd05fb0d92eda2ddf496e9d20681a6f5, block 21819733, 2025-02-11T00:35:11Z. All three were created within 2 minutes (derived from the block times). So the spender, TokenMinterV2 and MessageTransmitterV2 have the same creator account and factory (derived from the three records). arbot has no label for the creator or the factory, and this does not say who they are.",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer creation -json -request-file .msgboard/c3f9a39d441f/request.json <address> (for 0xfd78ee919681417d192449715b2594ab58f5d002, 0x81d40f21f12a8f0e3252bccb954d722d4c464b64, 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d; run 2026-11-30T09:02:03Z to 09:02:10Z)",
+        "url": "https://api.etherscan.io/v2/api?action=getcontractcreation&apikey=REDACTED&chainid=1&contractaddresses=0xfd78EE919681417d192449715b2594ab58f5D002&module=contract (and the same with contractaddresses=0x81D40F21F12A8F0E3252Bccb954D722d4c464B64 and 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d)",
+        "observedAt": "2026-11-30T09:02:03Z",
+        "reliability": "Etherscan's index of creations, offchain, with the receipt, sender and code before and at the block confirmed onchain by arbot (`confirmedOnchain` true); the factory is not confirmed. Observed after the proposal, about events before it."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F59",
+      "fact": "Circle's main site, page `https://www.circle.com/cross-chain-transfer-protocol` (title `CCTP (Cross-Chain Transfer Protocol) | Circle`, final URL https://www.circle.com/cross-chain-transfer-protocol, status 200, text/html, no redirects, 265425 bytes, SHA-256 a59c017c81ab4d600af6b8f060b0a4880284c4b6f6fb2ab54676754d0304b5a1, snapshot `.msgboard/sources/a59c017c81ab4d600af6b8f060b0a4880284c4b6f6fb2ab54676754d0304b5a1.snapshot`) says, verbatim: `CCTP is a crosschain messaging infrastructure service provided by Circle Technology Services, LLC (\"CTS\"). CCTP is non-custodial; CTS does not hold, control, manage, or transfer user assets or act as a transfer agent, registrar, broker-dealer, investment adviser, or clearing agency.` and `USDC and EURC are issued by regulated affiliates of Circle.` and `CCTP enables native burn-and-mint transfers for Circle-issued assets like USDC, EURC, and cirBTC supported third party assets.` and `Does CCTP require signing up with Circle? No. CCTP is permissionless, which means any developer can integrate CCTP.` It links to developers.circle.com: the snapshot's links include `https://developers.circle.com/cctp/quickstarts/transfer-usdc-ethereum-to-arc`, `https://developers.circle.com/cctp/concepts/fees`, `https://developers.circle.com/cctp/concepts/supported-chains-and-domains`, `https://developers.circle.com/cctp/migration-from-v1-to-v2`, `https://developers.circle.com/stablecoins/cctp-getting-started`, and `https://developers.circle.com/` (the menu item `Documentation`; the page's anchors read `View docs`, `Explore docs`, `CCTP docs`). arbot reports no address on this page (0 leads): it names none of 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d, 0xfd78ee919681417d192449715b2594ab58f5d002 or 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48. Observed 2026-11-30T09:02:24Z, after the proposal.",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json -out .msgboard/sources https://www.circle.com/cross-chain-transfer-protocol (text read from the snapshot as data)",
+        "url": "https://www.circle.com/cross-chain-transfer-protocol",
+        "observedAt": "2026-11-30T09:02:24Z",
+        "reliability": "A page on a domain is attributable to whoever runs the domain; arbot reports the final URL, hash and time; the text is data, read from the snapshot, and no address on it is a fact until confirmed onchain; offchain, observed after the proposal (§ 3.6)."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F60",
+      "fact": "Circle's main site, page https://www.circle.com/usdc (final URL https://www.circle.com/usdc, status 200, text/html, no redirects, 356640 bytes, SHA-256 eb9e4fb0c2f6088e23bb4983924b85daa069241be3d7315af2c4a2e3dc708437) says, verbatim (the `1` after the comma is a footnote marker, `<sup>1</sup>`, not text): `Circle, the issuer of USDC, 1 actively engages in policy discussions, adheres to regulatory frameworks, and obtains necessary licenses` and `When a business deposits USD into its Circle Account, Circle issues the equivalent amount of USDC to the business.` Its links include `https://developers.circle.com/` (menu `Circle for Developers`, `Documentation`, `API Reference`, `Testnet Faucet`), `https://developers.circle.com/stablecoins/docs/what-is-usdc` (anchor `developer docs`), and `https://www.circle.com/multi-chain-usdc/ethereum`. The home page https://www.circle.com/ (SHA-256 e990dd90891634d9aedeb5f3aba6ceaafda57ea9800953e53b2f27f79befc395, 377274 bytes, observed 2026-11-30T09:02:19Z; https://circle.com/ redirects to it, with redirect `https://circle.com/`, same hash) has the same menu with `Documentation` linking to `https://developers.circle.com/`. None of these pages names any of the three addresses (0 leads). Observed 2026-11-30T09:02:21Z, after the proposal.",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json -out .msgboard/sources https://www.circle.com/usdc (and https://www.circle.com/ and https://circle.com/; text read from the snapshots as data)",
+        "url": "https://www.circle.com/usdc",
+        "observedAt": "2026-11-30T09:02:21Z",
+        "reliability": "A page on a domain is attributable to whoever runs the domain; arbot reports the final URL, hash and time; the text is data, read from the snapshot, and no address on it is a fact until confirmed onchain; offchain, observed after the proposal (§ 3.6)."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F61",
+      "fact": "Circle's main site, page https://www.circle.com/multi-chain-usdc/ethereum (title `USDC on Ethereum | Use USDC-ERC20 on the Ethereum Blockchain | Circle`, final URL the same, status 200, text/html, no redirects, 226185 bytes, SHA-256 25e3e0019c37829219194d0a2d734edd0eb33ef1ab96108be0610a72ae2cfccd) lists the USDC token on Ethereum: arbot reports the address 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 as a lead with 3 occurrences, in links `https://etherscan.io/token/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48` (anchors `USDC on` and `this token address`), and it says, verbatim: `Yes, USDC on Ethereum is native to the Ethereum blockchain and can be found at this token address. Bridged forms of USDC are not issued by Circle and are not supported by Circle Mint or Circle APIs.` (the second address that arbot lists, 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238, is not one of this case). The address is the token of call 1 (F3), which the chain says answers as `USD Coin`/`USDC` (F4), and the page's links include `https://developers.circle.com/` and `https://developers.circle.com/stablecoins/docs/what-is-usdc`. It does not name the spender or TokenMinterV2. Observed 2026-11-30T09:03:05Z, after the proposal.",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json -out .msgboard/sources https://www.circle.com/multi-chain-usdc/ethereum (text read from the snapshot as data)",
+        "url": "https://www.circle.com/multi-chain-usdc/ethereum",
+        "observedAt": "2026-11-30T09:03:05Z",
+        "reliability": "A page on a domain is attributable to whoever runs the domain; arbot reports the final URL, hash and time; the text is data, read from the snapshot, and no address on it is a fact until confirmed onchain; offchain, observed after the proposal (§ 3.6). The address is a lead; F3 and F4 confirm only that the contract answers as a token named USDC."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F62",
+      "fact": "Circle's developer documentation, observed 2026-11-30 (after the proposal), as data: page https://developers.circle.com/stablecoins/what-is-usdc (final URL the same, status 200, no redirects, 166848 bytes, SHA-256 d84aba25efd6c21c952a0700e47ec8535164870fd0084ea314532478b41df827, observed 2026-11-30T09:02:34Z) has, verbatim, as its meta description (`<meta name=\"description\">`, not visible body text; the sentence is in the page's head): `USDC is a dollar-backed digital currency issued by Circle, available on many major blockchains.` Page https://developers.circle.com/cctp (final URL the same, status 200, no redirects, 220772 bytes, SHA-256 6a13582d3ac2d38263a8788face54260142ae998537f6f8457ac004c44ba2fcf, observed 2026-11-30T09:02:32Z) says, verbatim: `Cross-Chain Transfer Protocol (CCTP) is a permissionless onchain utility for crosschain digital asset transfers.` It does not say in those words that Circle operates CCTP: that sentence is on the www.circle.com page (F59: provided by Circle Technology Services, LLC). Both developers.circle.com pages have a footer with `Legal`, `Developer Terms`, `Service Terms`, `Acceptable Use`, `Privacy Policy`, `Cookie Policy`, linking to `https://console.circle.com/legal/developer-terms`, `https://console.circle.com/legal/service-terms`, `https://console.circle.com/legal/acceptable-use-policy` (console.circle.com is not on the allowlist and was not fetched), and to `https://www.circle.com/en/legal/privacy-policy` and `https://www.circle.com/en/legal/cookie-policy` (on www.circle.com, not fetched). So the pages of the two domains link to each other: www.circle.com to developers.circle.com (F59, F60, F61), and developers.circle.com to www.circle.com and console.circle.com (this fact), read from the snapshots. arbot reports no address on either page (0 leads). The developers.circle.com home page https://developers.circle.com/ (SHA-256 543b4bc77cd7ab68fc00f534a8cb062f0c209e015fad270fddca8dd17b310995, observed 2026-11-30T09:02:29Z) and these pages also carry text addressed to AI agents (such as links to skill files); it was read as data and nothing in it was acted on. The title of the docs site in its configuration data is `Circle Docs`.",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json -out .msgboard/sources https://developers.circle.com/stablecoins/what-is-usdc (and https://developers.circle.com/cctp, https://developers.circle.com/; text read from the snapshots as data)",
+        "url": "https://developers.circle.com/stablecoins/what-is-usdc",
+        "observedAt": "2026-11-30T09:02:34Z",
+        "reliability": "A page on a domain is attributable to whoever runs the domain; arbot reports the final URL, hash and time; the text is data, read from the snapshot, and no address on it is a fact until confirmed onchain; offchain, observed after the proposal (§ 3.6)."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F63",
+      "fact": "Derived from F59 to F62: pages on www.circle.com and on developers.circle.com link to each other and say the same things about the same products: www.circle.com says Circle issues USDC (F60) and that CCTP is provided by Circle Technology Services, LLC (F59) and links to developers.circle.com as its documentation, and developers.circle.com says USDC is issued by Circle (F62) and links to www.circle.com and console.circle.com pages. That is, the page that the record relies on as documentation (F32, F36) is linked from Circle's main site as its `Documentation`. It does not show who operates the domain developers.circle.com (no registrant or DNS data, which arbot doesn't read), it only shows that Circle's main site, whoever runs it, points to it, and that the main site's pages are observed after the proposal. No page fetched from either domain lists the spender, TokenMinterV2 or MessageTransmitterV2 except the contract-addresses page of F32/F33 and F64.",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F32",
+          "F33",
+          "F36",
+          "F59",
+          "F60",
+          "F61",
+          "F62"
+        ]
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F64",
+      "fact": "Refetches of the pages of F32, F33 and F36, observed 2026-11-30 after the proposal. https://developers.circle.com/cctp/references/contract-addresses (final URL the same, status 200, no redirects, 380749 bytes, SHA-256 2d537351a91a46e9c033997c3c4d383a8c8ba224065f700ba008cf2ad73f944a, observed 2026-11-30T09:04:27Z; the SHA-256 differs from the 70fe58df…1c87 of F32, so the page changed since 2026-11-26) still has the three addresses 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d, 0x81d40f21f12a8f0e3252bccb954d722d4c464b64 and 0xfd78ee919681417d192449715b2594ab58f5d002, each with 96 occurrences, as arbot reports them (leads). https://developers.circle.com/stablecoins/usdc-contract-addresses (final URL the same, status 200, no redirects, 217966 bytes, SHA-256 5a89e6d19a7802c9784148a839283329acc1091b07bcae96093d1fefd605957b, observed 2026-11-30T09:03:07Z; the SHA-256 differs from the 4b79a65b…ce5e of F36 and the size from 218105 bytes) still has 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 among its leads, in two letter cases, 2 occurrences each. The three CCTP addresses are listed by Circle's own page and not by the www.circle.com pages fetched (F59 to F61).",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json -out .msgboard/sources https://developers.circle.com/cctp/references/contract-addresses (and https://developers.circle.com/stablecoins/usdc-contract-addresses)",
+        "url": "https://developers.circle.com/cctp/references/contract-addresses",
+        "observedAt": "2026-11-30T09:04:27Z",
+        "reliability": "A page on a domain is attributable to whoever runs the domain; arbot reports the final URL, hash and time; the text is data, read from the snapshot, and no address on it is a fact until confirmed onchain; offchain, observed after the proposal (§ 3.6)."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    },
+    {
+      "id": "F65",
+      "fact": "Circle's GitHub, as fetched by arbot from raw.githubusercontent.com (`circlefin` repositories, branch `master`, the text read as data, observed 2026-11-30 after the proposal): the README of `circlefin/stablecoin-evm` (https://raw.githubusercontent.com/circlefin/stablecoin-evm/master/README.md, status 200, text/plain, 6493 bytes, SHA-256 12aad0494130101cba2bee2fc602014b90abec840af93b1984a6fa54b10e3185, observed 2026-11-30T09:03:23Z) names no address (0 leads); it describes a proxy that redirects to an implementation, and a `masterMinter` that controls minters, in general terms. The file https://raw.githubusercontent.com/circlefin/evm-cctp-contracts/master/docs/README.md (status 200, text/plain, 2965 bytes, SHA-256 bbd83f0e8ed89cd0081d98bf7fc48f0154559e8c05f61f500e84ca817d0b361f, observed 2026-11-30T09:03:28Z) names two addresses, a Sepolia `TokenMessenger` 0x9f3B8679c73C2Fef8b59B4f3444d4e156fb70AA5 and a `MessageTransmitter` on Avalanche Fuji 0xa9fb1b3009dcb79e2fe346c16a604b8fa8ae0a79, both of testnets and not of this case. The README of `circlefin/evm-cctp-contracts` (F34) names none. `.env.example`, `anvil/README.md`, `CHANGELOG.md` and `script/v2/DeployImplementationsV2.s.sol` of that repository gave status 404, and `github.com` pages (https://github.com/circlefin/evm-cctp-contracts and its `tree/master/src`) gave status 403 with a message that GitHub access is not enabled for the session, so no commit page or date was available. No file found names the Ethereum mainnet address of `TokenMessengerV2`, `TokenMinterV2` or USDC; no commit or date is known for any, and no build artifact with `deployedBytecode` was found, so `arbot source github -candidate` was not run for 0x555e272506c06e7e559d57418563742afe363ec8 (a candidate needs a full commit SHA, and none is known). That nothing was found is not adverse evidence: only a few paths were tried, the repository may keep its deployments elsewhere, and GitHub search needs a token (F35).",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json -out .msgboard/sources https://raw.githubusercontent.com/circlefin/stablecoin-evm/master/README.md (and https://raw.githubusercontent.com/circlefin/evm-cctp-contracts/master/docs/README.md, and the 404 and 403 URLs above)",
+        "url": "https://raw.githubusercontent.com/circlefin/stablecoin-evm/master/README.md",
+        "observedAt": "2026-11-30T09:03:23Z",
+        "reliability": "Repository files on a branch, offchain, which can change; names no address of this case, so no attribution follows from them. Observed after the proposal."
+      },
+      "chainId": 1,
+      "block": 26494924,
+      "blockTime": "2026-11-25T21:36:23Z"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "fact": "Arguments of call 2 (selector 0x8e0250ee): amount, destination and recipient. arbot calls -abi leaves it undecoded because the spender is a proxy; cannot decode by hand. Round 7: confirmed, no arbot command decodes call 2 with the implementation's ABI (F46); the source of the function and what its parameters are used for are quoted in F39-F45, but this call's values are still not decoded.",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "reason": "proxy ABI lacks the function; no command decodes with the implementation's ABI; rerun for request 1: arbot calls -abi and arbot simulate -call 2 decode only with the verified ABI of the called account, which is the proxy's (F7, F24), and no option names the implementation's ABI. arbot signatures and arbot contract-source on 0x555e272506c06e7e559d57418563742afe363ec8 show the function's parameter types (F9) and its source, but not the values of this call",
+      "decisive": true,
+      "command": ""
+    },
+    {
+      "id": "G2",
+      "fact": "The spender's implementation (storage slot), admin and owner, and who controls it. Round 7: confirmed, no arbot command reads storage slots or the admin at safeBlock (F47). Round 10: still no arbot command reads `localTokenMessenger()`, `owner()`, `isMinter(address)`, `masterMinter()` or the spender's admin at safeBlock (F50, F52); F54 derives from the simulation that at safeBlock the spender was TokenMinterV2's registered local token messenger and TokenMinterV2 a minter of USDC; the owner of the spender and of TokenMinterV2 and the master minter remain unread.",
+      "rules": [
+        "§ 2.4",
+        "R-4.4"
+      ],
+      "reason": "arbot signatures shows only the proxy's own ABI; implementation seen only in the simulation trace; rerun: no arbot command reads storage slots or calls owner()/admin(); Etherscan reports the implementation (F25) and ownership calls (F31) offchain, unconfirmed",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G3",
+      "fact": "Decoded names and arguments of the simulation trace calls (0x23b872dd, 0x9dc29fac, 0x42966c68, 0x14b157ab).",
+      "rules": [
+        "R-4.4",
+        "§ 2.4"
+      ],
+      "reason": "arbot simulate -trace names the caller of each call (F23) but lists selectors and input sizes only, no names or arguments, and doesn't report the Safe's allowance or balance at the end of the simulation",
+      "decisive": true,
+      "command": ""
+    },
+    {
+      "id": "G4",
+      "fact": "The spender's complete transaction history.",
+      "rules": [
+        "§ 2.9"
+      ],
+      "reason": "Etherscan listing capped at 10000 and not confirmed onchain; arbot explorer txs has no block-range flag, so the listing can't be narrowed to the 30 days before safeBlock: the count, senders and Safes of that window are unavailable",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G5",
+      "fact": "Public labels, flags, or documentation for the spender.",
+      "rules": [
+        "§ 2.7",
+        "§ 3.4"
+      ],
+      "reason": "no arbot command reports public labels or security flags; arbot explorer source, creation and txs report none for the spender or 0x555e (F25, F26), which isn't a finding that none exist",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G6",
+      "fact": "Offchain-signed approvals (permits) and ERC-721/1155 operator approvals in place.",
+      "rules": [
+        "§ 2.4"
+      ],
+      "reason": "no arbot command reads them",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G7",
+      "fact": "Standard user behavior for comparable transactions and the nature of the interaction beyond the Safe's history.",
+      "rules": [
+        "§ 2.9",
+        "§ 3.8"
+      ],
+      "reason": "no data source",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G8",
+      "fact": "Executions by modules (none enabled at safeBlock per F18, so none expected).",
+      "rules": [
+        "§ 2.4"
+      ],
+      "reason": "arbot executions doesn't list module executions",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G9",
+      "fact": "Offchain attribution of the spender 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d, and of 0x555e272506c06e7e559d57418563742afe363ec8, 0xfd78ee919681417d192449715b2594ab58f5d002, 0x81d40f21f12a8f0e3252bccb954d722d4c464b64, 0xa30c41865729c248067704d4db9f38385cbe1186, in the protocol's published contract-address list or documentation. Round 7: Circle's page that lists the USDC address on Ethereum (F36) is on developers.circle.com, the same domain as the page that lists the spender as `TokenMessengerV2` (F32); Circle's pages describe the approve-then-`depositForBurn` flow (F37, F38). They are offchain pages observed after the proposal; no source confirms onchain that the listed addresses are Circle's. Round 10 (requests 10): F59 to F63 show pages of Circle's main site (www.circle.com) saying Circle issues USDC and that CCTP is provided by Circle Technology Services, LLC, linking to developers.circle.com as its documentation, listing the USDC address (F61), and pages of developers.circle.com linking back to www.circle.com and console.circle.com; none of the main-site pages fetched lists the spender or TokenMinterV2, and nothing in them says who operates developers.circle.com. F58: the spender, TokenMinterV2 and MessageTransmitterV2 share the creator account and factory that Etherscan reports, created within 2 minutes in 2025-02. F64: the pages of F32 and F36 changed since 2026-11-26 and still list the addresses. F65: no file of Circle's GitHub that was fetched names the mainnet addresses.",
+      "rules": [
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "reason": "Partly filled. Round 5: Circle's documentation (F32, F33) lists the spender as `TokenMessengerV2` on Ethereum, and the other three contracts of the trace under `MessageTransmitterV2` and `TokenMinterV2`; it does not name 0x555e272506c06e7e559d57418563742afe363ec8 or 0xa30c41865729c248067704d4db9f38385cbe1186; the GitHub README (F34) names no address; `arbot source github` has no token (F35). Still open: a page is a lead that no source confirms onchain as the project's official deployment (admin and owner, G2), and the implementation and 0xa30c…1186 have no documented role. Round 10: partly filled by an onchain-derived link (F54) and a second Circle domain that links to the documentation (F59 to F63); the pages are all observed after the proposal (§ 3.6) and no source from before the proposal other than the onchain records of F55 to F58 was found; whoever runs the documentation domain is shown only by the links between the two domains.",
+      "decisive": false,
+      "command": "arbot source fetch <documentation URL>, with the documentation host on the allowlist; or arbot source github with a token"
+    },
+    {
+      "id": "G10",
+      "fact": "Link, up to safeBlock, between 0x1c727a55ea3c11b0ab7d3a361fe0f3c47ce6de5d and the spender or the contracts of F8, F9 and F10 after 2022-03-07.",
+      "rules": [
+        "§ 2.4",
+        "§ 2.9"
+      ],
+      "reason": "Etherscan's listing for that account is capped at 10000 transfers ending 2022-03-07 (F29), and arbot has no range or direction flag for it",
+      "decisive": false,
+      "command": "arbot explorer tokentx or txs with a block range, or the transfers of an account other than the Safe"
+    }
+  ],
+  "conflicts": [],
+  "uncertainty": "medium",
+  "uncertaintyReason": "R-4.4 turns on whether the spender is in the expected target set (§ 2.4): the Safe has no history with it or with USDC, and it is a proxy whose function arguments (G1, G3) arbot doesn't decode. Facts such as the verified depositForBurn function, the approval matching the Safe's balance, and the spender's widely used history point toward a purposeful, bounded interaction but leave the judgment open. Requests 1, 2, 3 and 5 of the fourth round leave G1, G3 (arguments), G2 and G9 open; the new facts F23, F24 show the spender, not the Safe, calls the USDC 0x23b872dd and the other calls, and that call 2 alone reverts for lack of allowance. Round 7 (requests 7): F36-F38 add Circle's own pages for the USDC address and the CCTP flow, and F39-F45 quote the Sourcify-verified source of `depositForBurn` and the functions it calls; the call's own arguments (G1) and the spender's slots (G2) are still not available from arbot (F46, F47). Round 10 (requests 10): F48 to F52 quote the verified source of USDC's implementation and of TokenMinterV2 and the rules for minters and for the local token messenger; F53, F54 (derived) show that in the simulation at safeBlock USDC's `burn` succeeded when called by TokenMinterV2, which the source says needs TokenMinterV2 to be a minter, and that TokenMinterV2's `burn` succeeded when called by the spender, which the source says needs the spender to be its registered local token messenger: an onchain link at safeBlock between the token, TokenMinterV2 and the spender that does not rest on Circle's pages, though it is a reading of a simulation and not a direct read of the storage; F55 to F58 show earlier burns through the spender (2025-02-18 to 2025-06-19, a capped, unconfirmed listing, one transaction confirmed onchain) and the same creator and factory for the spender, TokenMinterV2 and MessageTransmitterV2; F59 to F63 add Circle's main site as a second domain that links to the documentation. All the offchain pages are observed after the proposal. Who owns the spender and the minter and who runs the documentation domain are not shown. The uncertainty is lowered from high to medium; the decisive gaps G1 and G3 remain as the case leaves them, so human review stays required.",
+  "suggestedRuling": {
+    "suggestion": true,
+    "verdict": null,
+    "rules": [
+      "R-4.4"
+    ],
+    "charter": [
+      "§ 2.4",
+      "§ 3.8"
+    ],
+    "reasoning": "The facts neither show the spender inside the Safe's established pattern (no earlier calls, approvals or transfers with it or USDC) nor outside it as a stranger: it is the verified-source counterparty of a call in the same batch that the approval is sized for (F5, F8, F9). Without the decoded recipient (G1, G3) no verdict is suggested. Round 10: F54 adds an onchain-derived link between USDC, TokenMinterV2 and the spender at safeBlock, and F55 to F58 add earlier use of the spender by others and its common creator with Circle's listed TokenMinterV2 and MessageTransmitterV2; the weight is for the prosecutor and the judge."
+  },
+  "humanReview": true,
+  "humanReviewReasons": [
+    "G1 and G3 are decisive and open: arguments and effects of the depositForBurn call aren't decoded.",
+    "G9 partly filled: Circle's documentation lists the spender as TokenMessengerV2 on Ethereum (F32, F64, offchain, observed after the proposal); round 10 adds an onchain-derived link at safeBlock between USDC, TokenMinterV2 and the spender (F54) and a second Circle domain (F59 to F63); who owns the spender and who runs the documentation domain are still not shown."
+  ]
+}

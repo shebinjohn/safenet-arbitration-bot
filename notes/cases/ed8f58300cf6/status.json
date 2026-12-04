@@ -1,0 +1,108 @@
+{
+  "request": "0xed8f58300cf691ec1a5a21aa4ce3d877553d8cdc55fd90c1fc4355701f023399",
+  "state": "FROZEN",
+  "safe": "0x3e4c3c772c1e1c576b7171b4b8e4093641914874",
+  "chainId": 1,
+  "safeBlock": 26551277,
+  "safeTxHash": "0x56e962e54df9587ef3964c53c2c974870048f72e26dca28fe72755b67b6c85bb",
+  "nonce": {
+    "transaction": 8,
+    "safeAtSafeBlock": 8,
+    "safeAtLatest": 9,
+    "latestBlock": 26554587,
+    "stale": false,
+    "consumedAfterSafeBlock": true
+  },
+  "execution": {
+    "status": "executed",
+    "txHash": "0x0602ab73ffd0c9b423dca86cbd5d34c1b118fd5b387ad2a54b3c83ea2a786c49",
+    "block": 26551280,
+    "blockTime": "2026-12-03T18:02:23Z",
+    "success": true,
+    "safeTxHash": "0x56e962e54df9587ef3964c53c2c974870048f72e26dca28fe72755b67b6c85bb",
+    "source": "service",
+    "reason": "The Safe Transaction Service names transaction 0x0602ab73ffd0c9b423dca86cbd5d34c1b118fd5b387ad2a54b3c83ea2a786c49, whose receipt has the Safe's ExecutionSuccess log of the Safe transaction hash, in block 26551280.",
+    "service": {
+      "url": "https://api.safe.global/tx-service/eth",
+      "observedAt": "2026-12-04T05:05:18Z"
+    },
+    "scanned": null
+  },
+  "timing": {
+    "value": "during-voting",
+    "execution": {
+      "block": 26551280,
+      "time": "2026-12-03T18:02:23Z"
+    },
+    "proposal": {
+      "block": 49601681,
+      "time": "2026-12-03T18:01:55Z"
+    },
+    "commitDeadline": {
+      "block": 49601687,
+      "reached": true,
+      "time": "2026-12-03T18:02:25Z"
+    },
+    "revealDeadline": {
+      "block": 49601693,
+      "reached": true,
+      "time": "2026-12-03T18:02:55Z"
+    },
+    "frozen": {
+      "block": 49601688,
+      "time": "2026-12-03T18:02:30Z"
+    },
+    "resolved": null,
+    "now": {
+      "block": 49609533,
+      "time": "2026-12-04T05:05:15Z"
+    }
+  },
+  "queue": {
+    "fromBlock": 49359761,
+    "toBlock": 49609533,
+    "proposals": [
+      {
+        "request": "0xa7c9b81d77588d2d740369910ca703c9ca54ffa52555b213e7e553dc1f2b2c7a",
+        "block": 49514471,
+        "txHash": "0x9b2f28eac6b0999f90a3698e3de9b7046a2c72d59f846b6f6783cadb4b2b06ec",
+        "safeTxHash": "0x2815885ba667ae15c242ba2a3c7bc7b79c75accebac8ad391d0eacae3742af37",
+        "chainId": 1,
+        "nonce": 4,
+        "sameNonce": false
+      },
+      {
+        "request": "0x298b15ffe0be3cb044e824e96dc7d87af898e555cd84c792296ce71c1d6ff6f2",
+        "block": 49529832,
+        "txHash": "0x00b838e97633df730c09f91f1980bd0294d6e8646b2ac34d75a19fe5a1b668a2",
+        "safeTxHash": "0xd90481295d674d05bc0095db66febf36b2ce15b5ebdcca8c25cd1bfa424c69da",
+        "chainId": 1,
+        "nonce": 5,
+        "sameNonce": false
+      },
+      {
+        "request": "0xe3f6ae8fce65cb9da4bc55049f0ed7682f6249526c7af45262ebf2d8e014d2b3",
+        "block": 49581147,
+        "txHash": "0x7905831b422c5870aaa719ae7d01ac33e388b385d9bf3a7ed03719391771b94a",
+        "safeTxHash": "0xd54d4879081008b52473aaf32b14eb92633db60f2fc6f4e0476792eb9b7338b4",
+        "chainId": 1,
+        "nonce": 6,
+        "sameNonce": false
+      },
+      {
+        "request": "0x3f3b1cf01a8c3d2d6648d43ee8a57613629f8c049e050698d3150382b2be51ea",
+        "block": 49601228,
+        "txHash": "0xb1d132296fdb3e172b311eb25acb544efa6062148c24b697416e57f46b7ab75b",
+        "safeTxHash": "0x8ddb2053f5011824735b09b8afc424ce9df95aa7dd8289a411ba53bb1e455ae6",
+        "chainId": 1,
+        "nonce": 7,
+        "sameNonce": false
+      }
+    ]
+  },
+  "notes": [
+    "Effects after the Safe block aren't evidence (Charter § 3.6): this status reports facts about the proposal, not evidence of its effects.",
+    "The Safe used the transaction's nonce 8 after the Safe block 26551277: its nonce is 9 at the latest block 26554587.",
+    "The Safe transaction was executed at 2026-12-03T18:02:23Z, during-voting: the proposal was at 2026-12-03T18:01:55Z, on Gnosis Chain."
+  ]
+}

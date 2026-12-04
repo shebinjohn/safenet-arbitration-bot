@@ -1,0 +1,451 @@
+{
+  "request": "0x9de12d44b816ded0a0d3be9d7893d3aff8a81d96ed45b9b3547ac46fcdd9a283",
+  "disputedRules": [
+    "R-4.3"
+  ],
+  "playbooks": [
+    "proposal-status",
+    "value-recipient"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "fact": "The Safe transaction is a CALL from the Safe 0x93a42bdc51bece00a2f31c744fceb4956c4b6f76 (Ethereum Mainnet, nonce 8) to 0x4a666f96fc8764181194447a7dfdb7d471b301c8 with value 634348021318319 wei, data `0x`, safeTxGas 0, baseGas 0, gasPrice 0, gasToken 0x0000000000000000000000000000000000000000 and refundReceiver 0x0000000000000000000000000000000000000000. Safe transaction hash 0xd52b480b4807ab2a4a01c97075bae98b16b359a48a403d60c0c855ae83730aa8.",
+      "rules": [
+        "R-4.3",
+        "§ 2.3"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "request.json proposal.transaction; arbot calls -json -abi -request-file request.json"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F2",
+      "fact": "The transaction makes one call, the root call, to the recipient. It has no placeholder, no batched calls and no refund call.",
+      "rules": [
+        "R-4.3",
+        "§ 2.3"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -json -abi -request-file request.json"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F3",
+      "fact": "The proposal's oracleData is `0x`: there is no protocol-recorded purpose.",
+      "rules": [
+        "R-4.3",
+        "§ 2.11"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "request.json proposal.oracleData"
+      },
+      "chainId": 100,
+      "block": 49572906,
+      "blockTime": "2026-12-02T01:19:25Z"
+    },
+    {
+      "id": "F4",
+      "fact": "The recipient 0x4a666f96fc8764181194447a7dfdb7d471b301c8 has code hash 0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470, code size 0, is not the Safe itself and is not a § 2.1 contract, has native balance 484301025989202 wei and nonce 31176, and has no ERC-20 interface (erc20 null).",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file request.json 0x4a666f96fc8764181194447a7dfdb7d471b301c8"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F5",
+      "fact": "The Safe is a 1.4.1 proxy of the 1.5.0 singleton 0xff51a5898e281db6dfc7855790607438df2ca44b, with 4 owners 0x16285b235b413bfd376ecbe66f2f9f5f6ea5313c, 0x348775a05cf5b6fc9d18830cfbd63dae0fb3c668, 0x3f5bd2e9da51dc76f7f3308daa904c1b9e90460f and 0x8c906bd27ba9ea828b32dae484eea5982b20cdb9, threshold 2, nonce 6, no modules, fallback handler 0x3efcbb83a4a7afcb4f68d501e2c2203a38be77f4, no guard and no module guard.",
+      "rules": [
+        "§ 2.1",
+        "§ 2.10",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot safe -json -request-file request.json; arbot calls -json -abi -request-file request.json"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F6",
+      "fact": "The recipient 0x4a666f96fc8764181194447a7dfdb7d471b301c8 is not among the Safe's owners, and has no code, so it is not a Safe.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F4",
+          "F5"
+        ]
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F7",
+      "fact": "The Safe was created in block 25288207 (2026-06-10T16:20:59Z) by transaction 0x20468a03eda9b1178e08a8e295cec511bbc482f15ab8f010ed5e899b4555d3c5 through the factory 0x4e1dcf7ad4e460cfd30791ccc4f9c8a4f820ec67. The Safe Transaction Service lists 6 executions, nonces 0 to 5, and the history is complete (no missing nonces, no rejected executions).",
+      "rules": [
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot executions -all -calls -abi -json -request-file request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-12-02T02:06:09Z",
+        "reliability": "each execution confirmed onchain by its receipt and its Safe transaction hash; history complete for nonces 0 to 5"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F8",
+      "fact": "The executions are: nonces 0, 1, 3 and 5, calls to the Safe itself with value 0 (blocks 25298262, 25298296, 26410716 and 26423015); nonce 2 (block 25399475, 2026-06-26T04:39:59Z, transaction 0xd99db0f80182a89a0299af346ade1c36b89146b8338a50bfe036a8ecfd6c6635), a CALL with value 10000000000000000 wei and data `0x` to the owner 0x16285b235b413bfd376ecbe66f2f9f5f6ea5313c; nonce 4 (block 26410730), a DELEGATECALL to 0x6439e7abd8bb915a5263094784c5cf561c4172ac, decoded by the Sourcify ABI as `migrateWithFallbackHandler()`. None of the executions calls or pays the recipient.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot executions -all -calls -abi -json -request-file request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-12-02T02:06:09Z",
+        "reliability": "each execution confirmed onchain by its receipt and its Safe transaction hash; history complete for nonces 0 to 5"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F9",
+      "fact": "`arbot transfers -all` lists no ERC-20 transfers out of the Safe up to safeBlock (service lists 0 transfers in 0 blocks, 0 unmatched). It doesn't list native transfers out.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot transfers -all -json -request-file request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-12-02T02:06:30Z",
+        "reliability": "the blocks that the service names are read onchain, and the transfers are the logs of those blocks"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F10",
+      "fact": "The recipient 0x4a666f96fc8764181194447a7dfdb7d471b301c8 sent the Safe 21 ERC-20 `Transfer` events of 21 different tokens in blocks 25288823 to 25289006 (2026-06-10T18:25:23Z to 2026-06-10T19:02:11Z), the first in transaction 0x07cbf82b9868faab90bf1475d38e0fce9b61c51a6a56754789a86d4d1e48aae0 (token 0xf8d8edec826a08ab7bf3b6add31d960dfa567c00, value 866024403). That is 616 blocks after the Safe's creation block 25288207.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot transfers -all -in -json -request-file request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-12-02T02:06:44Z",
+        "reliability": "the blocks that the service names are read onchain, and the transfers are the logs of those blocks"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F11",
+      "fact": "Of those 21 tokens, `arbot account` reports that 11 claim the name `Uniswap V2` and symbol `UNI-V2` and 10 claim the name `SushiSwap LP Token` and symbol `SLP`, all with 18 decimals (what the contracts claim, not what they are). Each has code. A 22nd token, 0x53fdca91fd33b9131b5ceade42a3edbd9b38edff, claims the name `Royal Cat` and symbol `CAT`; it logged a transfer of 1000000000000000000 to the Safe from its own address in block 25557299 (2026-07-18T04:49:35Z).",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file request.json <token> for each of the 21 tokens"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F12",
+      "fact": "The recipient 0x4a666f96fc8764181194447a7dfdb7d471b301c8 sent the Safe native currency: 10000000000000000 wei in block 25289833 (2026-06-10T21:47:59Z), transaction 0x71ec5e2212ad57394749e2cbfbd6f9d5554b24382c1f5579d96de9fb9a530ea0, as a `SafeReceived` event.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot transfers -all -in -json -request-file request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-12-02T02:06:44Z",
+        "reliability": "the blocks that the service names are read onchain, and the transfers are the logs of those blocks"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F13",
+      "fact": "The Safe received native currency twice on 2026-11-15, after its nonce 5 execution: 180000000000000 wei from its owner 0x348775a05cf5b6fc9d18830cfbd63dae0fb3c668 in block 26423245 (2026-11-15T21:57:59Z), transaction 0xfda75ad2c359daf85ffc930898aff2c56320c620fa5ef1fa25806f5ed4146ee2, and 454348021318319 wei from 0x5a46cbd87475e5a4968c1fb32d6586bef1230e2f in block 26423255 (2026-11-15T21:59:59Z), transaction 0x140373c012499f2b836120c7b49ff035a06de949bef3b3a494c18dc689b7cd47. 0x5a46cbd87475e5a4968c1fb32d6586bef1230e2f has no code, nonce 173 and balance 904728394500 wei at safeBlock; it is not an owner.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot transfers -all -in -json -request-file request.json; arbot account -json -request-file request.json 0x5a46cbd87475e5a4968c1fb32d6586bef1230e2f",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-12-02T02:06:44Z",
+        "reliability": "the blocks that the service names are read onchain, and the transfers are the logs of those blocks"
+      },
+      "chainId": 1,
+      "block": 26423255,
+      "blockTime": "2026-11-15T21:59:59Z"
+    },
+    {
+      "id": "F14",
+      "fact": "The two native inflows of F13, 180000000000000 and 454348021318319 wei, sum to 634348021318319 wei, the value of the transaction.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F1",
+          "F13"
+        ]
+      },
+      "chainId": 1,
+      "block": null,
+      "blockTime": ""
+    },
+    {
+      "id": "F15",
+      "fact": "The transaction's value, 634348021318319 wei, is less than the 10000000000000000 wei that the recipient sent the Safe (F12).",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F1",
+          "F12"
+        ]
+      },
+      "chainId": 1,
+      "block": null,
+      "blockTime": ""
+    },
+    {
+      "id": "F16",
+      "fact": "The Safe sent value only once before safeBlock, 10000000000000000 wei at nonce 2 to its owner (F8); it has made no other payment with value, so it has no earlier first payment to a new non-owner recipient to compare with, and the recipient has no earlier payment from the Safe.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 2.9"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F8",
+          "F9"
+        ]
+      },
+      "chainId": 1,
+      "block": null,
+      "blockTime": ""
+    },
+    {
+      "id": "F17",
+      "fact": "Resemblance search over 34 distinct addresses of the Safe's history (owners, fallback handler, singleton, factory, execution targets, the zero address, inflow senders, and inflow tokens), comparing the first 4 and last 4 hex digits after `0x`: no address other than the recipient shares either the first 4 (4a66) or the last 4 (01c8) hex digits with the recipient. The recipient's first appearance is its inflow at block 25288823 (F10); no payment to it or to any address that resembles it exists.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F5",
+          "F7",
+          "F8",
+          "F10",
+          "F12",
+          "F13"
+        ]
+      },
+      "chainId": 1,
+      "block": null,
+      "blockTime": ""
+    },
+    {
+      "id": "F18",
+      "fact": "Etherscan reports no contract creation for the recipient, which has no code (`confirmedOnchain` `n/a`).",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer creation -json -request-file request.json 0x4a666f96fc8764181194447a7dfdb7d471b301c8",
+        "url": "https://api.etherscan.io/v2/api?action=getcontractcreation&apikey=REDACTED&chainid=1&contractaddresses=0x4A666F96fC8764181194447A7dFdb7d471b301C8&module=contract",
+        "observedAt": "2026-12-02T02:07:16Z",
+        "reliability": "Etherscan index; nothing onchain confirms it (n/a)"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F19",
+      "fact": "Etherscan lists 10000 normal transactions of the recipient (capped, so incomplete) from block 23787857 (2025-11-13T04:18:59Z) to block 25113607 (2026-05-17T08:07:23Z), 9941 sent by it and 71 sent to it; its most frequent `functionName` is `transfer(address _to, uint256 _value)` (7508). None involves the Safe, which didn't exist before block 25288207. Not confirmed onchain.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer txs -json -request-file request.json 0x4a666f96fc8764181194447a7dfdb7d471b301c8",
+        "url": "https://api.etherscan.io/v2/api?action=txlist&address=0x4A666F96fC8764181194447A7dFdb7d471b301C8&apikey=REDACTED&chainid=1&endblock=26539101&module=account&offset=1000&page=1&sort=asc&startblock=0",
+        "observedAt": "2026-12-02T02:07:31Z",
+        "reliability": "Etherscan index; listing not confirmed onchain (confirmedOnchain false)"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "F20",
+      "fact": "Etherscan lists 10000 ERC-20 transfers of the recipient (capped, so incomplete), from 2025-11-13T04:25:47Z to block 25115503 (2026-05-17T14:27:35Z), none involving the Safe. Not confirmed onchain.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer tokentx -json -request-file request.json 0x4a666f96fc8764181194447a7dfdb7d471b301c8",
+        "url": "https://api.etherscan.io/v2/api?action=tokentx&address=0x4A666F96fC8764181194447A7dFdb7d471b301C8&apikey=REDACTED&chainid=1&endblock=26539101&module=account&offset=1000&page=1&sort=asc&startblock=0",
+        "observedAt": "2026-12-02T02:07:59Z",
+        "reliability": "Etherscan index; listing not confirmed onchain (confirmedOnchain false)"
+      },
+      "chainId": 1,
+      "block": 26539101,
+      "blockTime": "2026-12-02T01:19:23Z"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "fact": "Native currency sent out of the Safe by internal calls, modules or delegate calls, other than the top-level value of its executions (arbot transfers doesn't list native or ERC-721 transfers out)",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "arbot transfers lists only ERC-20 transfers out; the complete execution history (F7) shows no execution that pays the recipient, and the Safe has no modules",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G2",
+      "fact": "Native currency sent to the Safe's address before its creation at block 25288207, which logs no SafeReceived event",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "a codeless address logs no SafeReceived event",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G3",
+      "fact": "The recipient's own history after 2026-05-17 and its history with accounts other than the Safe",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "Etherscan's listings are capped at 10000 results from the oldest and end on 2026-05-17, before the Safe's creation, and aren't confirmed onchain; internal calls aren't listed",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G4",
+      "fact": "Public labels or security flags on the recipient (§ 2.7, § 3.4)",
+      "rules": [
+        "R-4.3",
+        "§ 2.7"
+      ],
+      "reason": "Etherscan's labels need a paid plan and no trusted provider is integrated; the Council checks by hand",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G5",
+      "fact": "Standard user behavior for comparable transactions (§ 2.9) and any purpose of the payment other than a protocol-recorded one",
+      "rules": [
+        "R-4.3",
+        "§ 2.9",
+        "§ 2.11"
+      ],
+      "reason": "no arbot command reports them; oracleData is 0x",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G6",
+      "fact": "What the 21 tokens that the recipient sent the Safe are, beyond the names and symbols that they claim, and whether those transfers were deliberate",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "any contract can log a Transfer event, and these tokens' own contracts weren't examined; the native 10000000000000000 wei inflow (F12) is logged by the Safe's own SafeReceived event",
+      "decisive": false,
+      "command": ""
+    }
+  ],
+  "conflicts": [],
+  "uncertainty": "medium",
+  "uncertaintyReason": "R-4.3 is principle-based and needs a judgment on the facts: the recipient is a codeless non-owner that the Safe never paid, but it sent the Safe native currency and tokens soon after the Safe's creation, and its address resembles no other address of the history. No open gap is decisive.",
+  "suggestedRuling": {
+    "suggestion": true,
+    "verdict": "secure",
+    "rules": [
+      "R-4.3"
+    ],
+    "charter": [
+      "§ 2.4",
+      "§ 3.7",
+      "§ 3.8"
+    ],
+    "reasoning": "The recipient is not an owner or Safe and has no protocol-recorded purpose, but it is a prior counterparty that sent the Safe native currency (10000000000000000 wei, more than the 634348021318319 wei now sent) and 21 ERC-20 transfers shortly after the Safe's creation, and no address of the history resembles it, so address poisoning is not indicated. This is closest to the prior-inflow rulings 0x4ede043bb8245cf9dea51cdcf844efbf7fc11e9be833257f65eab7c38c248cd5 (secure), 0x586a2ed7fc5cbbe9043a34fb9d9d81a7f46b66740a84767c8515b782b97cf6eb (secure), it is distinguished from the novel-recipient rulings 0x844fe527e82fbf88b70e05db4c487de8143ca5d3b97e2eca24f6348c4d894434 (insecure), 0x9f9b950888156e986d957bdd7d110fa5cfa0cd67af2694c70af4b7cbc2c5d9d8 (insecure) and 0x12e1aabb531225b4c273d3be11d0e5ed1b6227614ed63eaf5006e494f6083e1b (insecure) by the recipient's prior inflows to the Safe. The prosecutor should weigh whether the dust-like ERC-20 inflows (F10, F11) and the pooled native inflows of F13 and F14 count for or against."
+  },
+  "humanReview": false,
+  "humanReviewReasons": []
+}

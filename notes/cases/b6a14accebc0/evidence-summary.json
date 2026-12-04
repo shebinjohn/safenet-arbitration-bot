@@ -1,0 +1,541 @@
+{
+  "request": "0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2",
+  "disputedRules": [
+    "R-4.6"
+  ],
+  "playbooks": [
+    "proposal-status",
+    "target-risk"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "fact": "The Safe transaction (nonce 309) is a DELEGATECALL from Safe 0x25854e2a49a6cdaec7f0505b4179834509038549 to MultiSendCallOnly 1.4.1 0x9641d764fc13c8b624c04430c7356c1c7c8102e2 (code hash 0xecd5bd14a08c5d2122379900b2f272bdf107a7e92423c10dd5fe3254386c9939). The Safe is a 1.1.1 proxy with singleton 0x41675c099f32341bf84bfc5382af534df5c7461a (version 1.4.1). The batch makes two zero-value CALLs: (1) to 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 with selector 0x1726b1d5 and data that passes 0xccae58287955fb468f8a7c8b345a976cf6e12e6e, 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2, 0x8a24daf6c93322fb855d02d5b04e1b2d6231a371, 0, 1000000000000000000 (0x0de0b6b3a7640000) and 0x6b0f50be; (2) to 0xccae58287955fb468f8a7c8b345a976cf6e12e6e with selector 0xbcd1bf34 and the single argument 0. gasPrice is 0, so there is no refund call. arbot decodes neither call as a well-known function.",
+      "rules": [
+        "R-4.6",
+        "§ 2.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -json -abi -request-file request.json"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F2",
+      "fact": "0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 has code (hash 0x965622d8d12328f6b6fe0791b162d6c0d9a2c52f59acafab408a034060cf920e, size 1335), is not a § 2.1 contract, has balance 0 and nonce 1, and is not an ERC-20 token. Its code ends in solc metadata (ipfs, compiler 0.8.26, CID QmdXR1LFtmpKbzNzkaDWEYPHAe8kp4zGaRsrRKzjWvgFPJ).",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file request.json 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0; arbot source github -json -request-file request.json 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F3",
+      "fact": "0xccae58287955fb468f8a7c8b345a976cf6e12e6e has code (hash 0x24ed6288482b26145cd3fd582e6f2837d8752ba76f8b65cb2a4aa23763cbb69b, size 1449), is not a § 2.1 contract, has balance 0 and nonce 3. It answers as an ERC-20 token that claims the name `CCM Hedged ETH`, symbol `ccmHedgedETH`, 18 decimals and total supply 0 (what the contract claims); the Safe's balance of it is 0.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file request.json 0xccae58287955fb468f8a7c8b345a976cf6e12e6e"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F4",
+      "fact": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 (passed as an argument of call 1, not called) has code (hash 0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23, size 3124), and answers as an ERC-20 token that claims the name `Wrapped Ether`, symbol `WETH`, 18 decimals and total supply 2343622146016959624392975; the Safe's balance of it is 0.",
+      "rules": [
+        "R-4.6",
+        "§ 2.4",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file request.json 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F5",
+      "fact": "0x8a24daf6c93322fb855d02d5b04e1b2d6231a371 (passed as an argument of call 1, not called) has code (hash 0xf7fe4a391fb503ad3818a632a9a7d55c970dd6a380db0c570a650406a4282528, size 292), balance 0, nonce 1, and is not an ERC-20 token.",
+      "rules": [
+        "R-4.6",
+        "§ 2.4",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file request.json 0x8a24daf6c93322fb855d02d5b04e1b2d6231a371"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F6",
+      "fact": "Sourcify has no verification of 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0, 0xccae58287955fb468f8a7c8b345a976cf6e12e6e or 0x8a24daf6c93322fb855d02d5b04e1b2d6231a371 (status unverified, observed 2026-12-01T23:06:26Z, 23:06:38Z and 23:06:50Z). Sourcify has WETH 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 verified as `WETH9.sol:WETH9`, compiler 0.4.19+commit.c4cbbb05, match, verifiedAt 2024-08-08T13:28:37Z.",
+      "rules": [
+        "R-4.6",
+        "§ 2.7",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot signatures -json -request-file request.json <address>",
+        "url": "https://sourcify.dev/server/v2/contract/1/0xF9E98B0BDe823eFED0A5ae7c9d8323bDF20DC6d0?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-01T23:06:26Z",
+        "reliability": "Sourcify verifies by compiling sources to the onchain runtime code, which arbot checks against the account's code at safeBlock; an unverified status shows only that Sourcify has no record, not that the contract is unsafe"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F7",
+      "fact": "Etherscan's record has 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 unverified; 0xccae58287955fb468f8a7c8b345a976cf6e12e6e verified as `LagoonVaultProxy` (src/proxy/LagoonVaultProxy.sol, compiler v0.8.26+commit.8a97fa7a), read as a proxy with implementation 0x6c77c47fb8168e22976c3b0338cb1769c952249f; 0x8a24daf6c93322fb855d02d5b04e1b2d6231a371 verified as `Silo` (src/v0.6.0/Silo.sol, compiler v0.8.26+commit.8a97fa7a, not a proxy); WETH 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 verified as `WETH9`. The record is as of its observation, not of safeBlock, and has no verification time.",
+      "rules": [
+        "R-4.6",
+        "§ 2.7",
+        "§ 3.4",
+        "§ 3.6"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer source -json -request-file request.json <address>",
+        "url": "https://api.etherscan.io/v2/api?action=getsourcecode&address=0xCCaE58287955fB468f8a7c8b345A976Cf6e12E6E&apikey=REDACTED&chainid=1&module=contract",
+        "observedAt": "2026-12-01T23:10:54Z",
+        "reliability": "Etherscan is a public block explorer, but nothing onchain confirms its source record (confirmedOnchain n/a), so it is a lead for the code's name and compiler, not a checked fact; observed after the proposal"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F8",
+      "fact": "Etherscan indexes 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 as created by 0x1578ed833d986c1188d1a998aa5fecd418bef5da through factory 0x4e59b44847b379578588920ca78fbf26c0b4956c in transaction 0x6c5137194e285bb5f3a35c16622529788133217226b3cfdc23789cd9a668d2de, block 26518387 (2026-11-29T04:01:59Z), which is, derived, 19941 blocks before safeBlock. The chain confirms the receipt, the sender, no code at the block before and code at the block; the factory is not checked.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer creation -json -request-file request.json 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0",
+        "url": "https://api.etherscan.io/v2/api?action=getcontractcreation&apikey=REDACTED&chainid=1&contractaddresses=0xF9E98B0BDe823eFED0A5ae7c9d8323bDF20DC6d0&module=contract",
+        "observedAt": "2026-12-01T23:09:48Z",
+        "reliability": "creation transaction receipt, sender and code before and at the block confirmed onchain (confirmedOnchain true); the factory is as Etherscan reports it"
+      },
+      "chainId": 1,
+      "block": 26518387,
+      "blockTime": "2026-11-29T04:01:59Z"
+    },
+    {
+      "id": "F9",
+      "fact": "Etherscan indexes 0xccae58287955fb468f8a7c8b345a976cf6e12e6e as created by 0x1578ed833d986c1188d1a998aa5fecd418bef5da through factory 0x8d6f5479b14348186fae9bc7e636e947c260f9b1 in transaction 0x3ecc90ad45818fac295dd6cc20969abade29ac34089fed8091175e53c267ab15, block 26431551 (2026-11-17T01:42:35Z). It indexes 0x8a24daf6c93322fb855d02d5b04e1b2d6231a371 in the same transaction and block, created by the same account 0x1578ed833d986c1188d1a998aa5fecd418bef5da through factory 0xccae58287955fb468f8a7c8b345a976cf6e12e6e. The chain confirms both (receipt, sender, no code before, code at the block). The factory 0x8d6f5479b14348186fae9bc7e636e947c260f9b1 has code (hash 0x03069ed16da4bf40d5ba0f5201ce7c80757e683e6c323888de8051e32370e1c4, size 1112) and nonce 371 at safeBlock.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer creation -json -request-file request.json 0xccae58287955fb468f8a7c8b345a976cf6e12e6e; arbot explorer creation -json -request-file request.json 0x8a24daf6c93322fb855d02d5b04e1b2d6231a371; arbot account -json -request-file request.json 0x8d6f5479b14348186fae9bc7e636e947c260f9b1",
+        "url": "https://api.etherscan.io/v2/api?action=getcontractcreation&apikey=REDACTED&chainid=1&contractaddresses=0xCCaE58287955fB468f8a7c8b345A976Cf6e12E6E&module=contract",
+        "observedAt": "2026-12-01T23:10:05Z",
+        "reliability": "creation transaction receipt, sender and code before and at the block confirmed onchain (confirmedOnchain true); the factories are as Etherscan reports them"
+      },
+      "chainId": 1,
+      "block": 26431551,
+      "blockTime": "2026-11-17T01:42:35Z"
+    },
+    {
+      "id": "F10",
+      "fact": "The vault's implementation 0x6c77c47fb8168e22976c3b0338cb1769c952249f (named by Etherscan, F7; a lead until confirmed) has code at safeBlock (hash 0x6d589fd4f68b0939a4518dc7aaa1c10eca7076a731039aed8c87cceb292a56af, size 23949), nonce 2. Sourcify has it verified as `src/v0.6.0/vault/Vault-v0.6.0.sol:LagoonVault`, compiler 0.8.26+commit.8a97fa7a, match, verifiedAt 2026-05-24T09:11:36Z, and its ABI has `updateNewTotalAssets(uint256)` with selector 0xbcd1bf34, the selector of call 2. Etherscan indexes its creation by 0xcbcc2ebdc6cb5ed8b6449b961d43f69e0af3319e in transaction 0x8531c4001c7db3dc65b1e919c268312d54d499f1b77aaf2005fd357ab17e3db0, block 25151340 (2026-05-22T14:16:59Z), confirmed onchain. arbot did not confirm that the vault 0xccae58287955fb468f8a7c8b345a976cf6e12e6e delegates to it.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot account -json -request-file request.json 0x6c77c47fb8168e22976c3b0338cb1769c952249f; arbot signatures -json -request-file request.json 0x6c77c47fb8168e22976c3b0338cb1769c952249f; arbot explorer creation -json -request-file request.json 0x6c77c47fb8168e22976c3b0338cb1769c952249f",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x6C77c47FB8168E22976C3B0338CB1769c952249f?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-01T23:12:42Z",
+        "reliability": "Sourcify's compilation matches the onchain code at safeBlock; the link from the vault to this implementation is Etherscan's, unconfirmed onchain"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F11",
+      "fact": "arbot simulate -all, run on the state at safeBlock without the trace, returns success with return data 0x for the whole batch (method simulateAndRevert). The refund is not simulated.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot simulate -json -all -request-file request.json"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F12",
+      "fact": "Before safeBlock the Safe executed nonce 307 in block 26437965 (2026-11-17T23:10:23Z), transaction 0x5eccd40dd1cf1136c720d4591c5fba0607e72d7666a8d46810854797ebf022a3, Safe transaction hash 0x94c50e636e0453d395c16b7460db82e7835cade08f0e46424eb33b98035d19ac, a CALL with value 0 to the vault 0xccae58287955fb468f8a7c8b345a976cf6e12e6e with selector 0x7f649783 and data that passes 0x1578ed833d986c1188d1a998aa5fecd418bef5da, the account that Etherscan lists as creator of the three targets (F8, F9). The transaction succeeded and logged an event of the vault (topic 0xf93f9a76c1bf3444d22400a00cb9fe990e6abe9dbb333fda48859cfee864543d, data 0x0000000000000000000000000000000000000000000000000000000000000001) that arbot doesn't decode. It then executed nonce 308 in block 26524379 (2026-11-30T00:04:11Z), transaction 0x6050340ae4084354cd772bad3cc67213478e558a758d2a9b4cae64a8d9b5599a, a CALL with value 0 to 0xcfbfac74c26f8647cbdb8c5caf80bb5b32e43134 with selector 0x885133e3 and data that passes 0x1578ed833d986c1188d1a998aa5fecd418bef5da and 0. The Safe's earlier executions make no call to 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 or 0x8a24daf6c93322fb855d02d5b04e1b2d6231a371. The vault 0xccae58287955fb468f8a7c8b345a976cf6e12e6e appears as the target of nonce 307 only.",
+      "rules": [
+        "R-4.6",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot executions -all -calls -json -request-file request.json; arbot events -json -request-file request.json 0x5eccd40dd1cf1136c720d4591c5fba0607e72d7666a8d46810854797ebf022a3",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-12-01T23:13:40Z",
+        "reliability": "each execution is reported only if its EIP-712 hash matches the one the Safe logged; the receipt of nonce 307 was read onchain"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F13",
+      "fact": "The Safe's whole-history listing is incomplete: nonces 0 to 96 are missing, because the node had pruned old logs (error: pruned history unavailable, earliest available 15500000); 309 executions are listed up to safeBlock, the Safe's account was created in block 10067480 (2020-05-15T00:22:35Z). Interactions with the targets in nonces 0 to 96 are unknown.",
+      "rules": [
+        "§ 2.4",
+        "R-4.6"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot executions -all -calls -json -request-file request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-12-01T23:13:40Z",
+        "reliability": "executions confirmed onchain by their logs; the scan for the missing nonces failed on a pruned node"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F14",
+      "fact": "Every target that the transaction calls or passes (0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0, 0xccae58287955fb468f8a7c8b345a976cf6e12e6e, 0x8a24daf6c93322fb855d02d5b04e1b2d6231a371, 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2) has code at safeBlock, so none is self-destructed; the vault's implementation too.",
+      "rules": [
+        "R-4.6"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F10"
+        ]
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F15",
+      "fact": "The oracleData of the proposal is 0x: there is no protocol-recorded purpose (§ 2.11).",
+      "rules": [
+        "§ 2.11"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "request.json field proposal.oracleData"
+      },
+      "chainId": 100,
+      "block": 49571064,
+      "blockTime": "2026-12-01T22:44:15Z"
+    },
+    {
+      "id": "F16",
+      "fact": "The Safe's allowance at safeBlock, as arbot account prints it (safeAllowance): of WETH 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 to call 1's target 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0: 0; of WETH to the vault 0xccae58287955fb468f8a7c8b345a976cf6e12e6e: 0; of the vault's token 0xccae58287955fb468f8a7c8b345a976cf6e12e6e (claims `CCM Hedged ETH`) to 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0: 0; of the vault's token to itself: 0. The Safe's balance of WETH and of the vault's token is 0 (safeBalance). The batch touches no other token as an ERC-20 (0x8a24daf6c93322fb855d02d5b04e1b2d6231a371 is not a token, F5; 0xf9e9... is not a token, F2). So, at safeBlock, neither call-1's target nor the vault could pull WETH or the vault's token from the Safe by allowance. This says nothing about other tokens or later blocks.",
+      "rules": [
+        "R-4.6",
+        "R-4.4",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -spender <address> -request-file request.json <token>, run four times: WETH with spender 0xf9e9... and with spender 0xccae...; token 0xccae... with spender 0xf9e9... and with spender 0xccae..., observed 2026-12-01T23:41:58Z to 23:42:41Z"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F17",
+      "fact": "arbot simulate -json -call 1 (no trace), eth_call from the Safe to 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 with value 0 and call 1's data, on the state at safeBlock (`first` true, so it ran on the state that call 1 would run on): status success, no revert, return data 0x. arbot has no function for selector 0x1726b1d5 (Sourcify has no ABI for the account: function null). It doesn't show the nested calls (G8). Simulation at safeBlock is onchain data, not an effect of the executed transaction.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot simulate -json -call 1 -request-file request.json (observed 2026-12-01T23:42:59Z)"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F18",
+      "fact": "Etherscan's source record of the vault 0xccae58287955fb468f8a7c8b345a976cf6e12e6e (F7), read again: verified, `LagoonVaultProxy`, src/proxy/LagoonVaultProxy.sol, compiler v0.8.26+commit.8a97fa7a, optimization on (runs 1), evmVersion shanghai, read as a proxy with implementation 0x6c77c47fb8168e22976c3b0338cb1769c952249f; confirmedOnchain n/a. Observed 2026-12-01T23:46:47Z, about 62 minutes after safeBlock; Etherscan's record has no verification time, so it may have been verified after the proposal (§ 3.6). The implementation link is Etherscan's and arbot did not confirm it onchain (F10).",
+      "rules": [
+        "R-4.6",
+        "§ 2.7",
+        "§ 3.4",
+        "§ 3.6"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer source -json -request-file request.json 0xccae58287955fb468f8a7c8b345a976cf6e12e6e",
+        "url": "https://api.etherscan.io/v2/api?action=getsourcecode&address=0xCCaE58287955fB468f8a7c8b345A976Cf6e12E6E&apikey=REDACTED&chainid=1&module=contract",
+        "observedAt": "2026-12-01T23:46:47Z",
+        "reliability": "Etherscan is a public block explorer; its source record is a lead for the code's name, compiler and proxy reading, not a checked fact: nothing onchain confirms it (n/a), it is as of observation not safeBlock, and it applies to the vault only. The code hash and size at safeBlock are onchain (F3). The same reliability basis applies to the Etherscan reading of F7 and the implementation link of F10."
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F19",
+      "fact": "Etherscan's list of normal transactions of the creator 0x1578ed833d986c1188d1a998aa5fecd418bef5da up to safeBlock (1,876 transactions, uncapped, from 2020-04-19T15:12:48Z to 2026-12-01T22:16:23Z; 1,843 sent by it, 33 to it; internal calls not listed). Derived counts from that list: (a) it deployed contracts directly in 2 transactions: 0xbcb0a406ff33388799d24409737d034eefc94ac7 (tx 0x4c589a273ddb9e6bbf4dfff8b4efe8ac069fea5903447e2759a2fbffc53ac2ac, block 22742704, 2025-06-20T02:27:59Z) and 0xc555cf61479618993dc7916d5b405ceb63942aa0 (tx 0x318b94d3444343daa200e775bcdccb9291e76825af86e42f3f2577c5b4efd767, block 23944563, 2025-12-05T05:03:23Z); (b) its tx 0x3ecc90ad45818fac295dd6cc20969abade29ac34089fed8091175e53c267ab15 (2026-11-17T01:42:35Z, F9) was to factory 0x8d6f5479b14348186fae9bc7e636e947c260f9b1 and created the vault and silo, and its tx 0x6c5137194e285bb5f3a35c16622529788133217226b3cfdc23789cd9a668d2de (2026-11-29T04:01:59Z, F8, which created call 1's target) was to 0xcb39fdd05d9477778ae2aaf457655815fbb9b8e7 with an execTransaction selector; (c) it sent 307 transactions to this Safe 0x25854e2a49a6cdaec7f0505b4179834509038549 (298 with an execTransaction function name, 9 with no data), from 2020-05-15T00:24:24Z to 2026-09-18T01:24:59Z, the last tx 0xf38907cbb64bc4aa70ecfd1b9e6b1efee91061a0b3d2dccc69905d8c06e0bd67, which shows it as a recurring sender to the Safe, not that it is an owner or controls the Safe; (d) it sent 0xccae58287955fb468f8a7c8b345a976cf6e12e6e (the vault) a requestDeposit call (selector 0x85b77f45), tx 0xfa94906f39a7eb1beedfa825226e43cf79cfdd06389522477341394650db3293, block 26538190, 2026-12-01T22:16:23Z, 138 blocks (derived) before safeBlock; (e) its other recent activity (2026-11-13 to 2026-12-01) includes createProxyWithNonce (0x14f2982d601c9458f93bd70b218933a6f8165e7b, 2026-11-13T13:52:35Z), execTransaction calls to 0xcb39fdd05d9477778ae2aaf457655815fbb9b8e7 and 0xdca6ab9508d28c0eb7b120b8252041edcb56753f, payERC20Beneficiary calls (2026-11-23), and a USDC-address transfer on 2026-12-01T01:53:59Z. It never transacted with 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 or 0x8a24daf6c93322fb855d02d5b04e1b2d6231a371 (they were created by its other transactions or by factories); the list is a lead and not every transaction was checked onchain. Counts and the 'derived' statements are mine from the listing.",
+      "rules": [
+        "R-4.6",
+        "§ 2.4",
+        "§ 2.8",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer txs -json -request-file request.json 0x1578ed833d986c1188d1a998aa5fecd418bef5da",
+        "url": "https://api.etherscan.io/v2/api?action=txlist&address=0x1578eD833D986c1188D1a998aA5FEcD418beF5da&apikey=REDACTED&chainid=1&endblock=26538328&module=account&offset=1000&page=1&sort=asc&startblock=0",
+        "observedAt": "2026-12-01T23:47:02Z",
+        "reliability": "Etherscan's index of transactions, not checked onchain (confirmedOnchain false); a function name is Etherscan's decoding of the selector; internal calls are not listed; observed after the proposal but cut at safeBlock; counts are derived from the list"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F20",
+      "fact": "arbot simulate -json -call 1 -trace (debug_traceCall, callTracer; trace available true; `first` true; eth_call from the Safe 0x25854e2a49a6cdaec7f0505b4179834509038549 to 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0, value 0, on the state at safeBlock): status success, return data 0x, no creations. Frames as arbot prints them (depth, type, from, to, value, selector, inputSize; no frame has an error): 0 CALL 0x25854e2a49a6cdaec7f0505b4179834509038549 to 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 value 0 selector 0x1726b1d5 inputSize 196; 1 STATICCALL 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 to 0xccae58287955fb468f8a7c8b345a976cf6e12e6e value null selector 0x70a08231 inputSize 36; 2 DELEGATECALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0x6c77c47fb8168e22976c3b0338cb1769c952249f value 0 selector 0x70a08231 inputSize 36; 1 STATICCALL 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 to 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 value null selector 0x70a08231 inputSize 36. So call 1's target makes two read-only STATICCALLs (to the vault, which delegate calls its implementation, and to WETH), and nothing else. No frame moves value (frame 0 value 0, the delegate call 0, the static calls can't send any: value null). No frame is a call from the Safe other than frame 0. arbot names no function in a trace; of the selectors that it prints, none is one that it decodes as ERC-20 transfer or transferFrom (it decodes those only in call data, F1). The simulation is onchain data at safeBlock (§ 2.8), not an effect of the executed transaction; it ran on the state at safeBlock, not on the state that the transaction is executed on.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot -config .msgboard/config-etherscan.json simulate -json -call 1 -trace -request-file request.json (observed 2026-12-02T05:04:03Z)"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F21",
+      "fact": "arbot simulate -json -all -trace (the whole batch: simulateAndRevert of the Safe 0x25854e2a49a6cdaec7f0505b4179834509038549, delegate calling MultiSendCallOnly 0x9641d764fc13c8b624c04430c7356c1c7c8102e2 with the transaction's data; method simulateAndRevert; status success, return data 0x, no creations; trace available true). Frames as arbot prints them (depth, type, from, to, value, selector, inputSize, error), the top two being the by-design revert of simulateAndRevert: 0 CALL 0x0000000000000000000000000000000000000000 to 0x25854e2a49a6cdaec7f0505b4179834509038549 0 0xb4faba09 612 error `execution reverted`; 1 DELEGATECALL 0x25854e2a49a6cdaec7f0505b4179834509038549 to 0x41675c099f32341bf84bfc5382af534df5c7461a 0 0xb4faba09 612 error `execution reverted`; 2 DELEGATECALL 0x25854e2a49a6cdaec7f0505b4179834509038549 to 0x9641d764fc13c8b624c04430c7356c1c7c8102e2 0 0x8d80ff0a 484; 3 CALL 0x25854e2a49a6cdaec7f0505b4179834509038549 to 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 0 0x1726b1d5 196 (call 1); 4 STATICCALL 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 to 0xccae58287955fb468f8a7c8b345a976cf6e12e6e null 0x70a08231 36; 5 DELEGATECALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0x6c77c47fb8168e22976c3b0338cb1769c952249f 0 0x70a08231 36; 4 STATICCALL 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 to 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 null 0x70a08231 36; 3 CALL 0x25854e2a49a6cdaec7f0505b4179834509038549 to 0xccae58287955fb468f8a7c8b345a976cf6e12e6e 0 0xbcd1bf34 36 (call 2); 4 DELEGATECALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0x6c77c47fb8168e22976c3b0338cb1769c952249f 0 0xbcd1bf34 36; 5 DELEGATECALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0xd0d59413fdc165902517536eb3275c3d05eb6d94 0 0x0c2b5b91 4; 5 DELEGATECALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0xd0d59413fdc165902517536eb3275c3d05eb6d94 0 0xbcd1bf34 36; 6 STATICCALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0xccae58287955fb468f8a7c8b345a976cf6e12e6e null 0x5c975abb 4; 7 DELEGATECALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0x6c77c47fb8168e22976c3b0338cb1769c952249f 0 0x5c975abb 4; 6 STATICCALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0xccae58287955fb468f8a7c8b345a976cf6e12e6e null 0x38d52e0f 4; 7 DELEGATECALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0x6c77c47fb8168e22976c3b0338cb1769c952249f 0 0x38d52e0f 4; 6 STATICCALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 null 0x70a08231 36; 6 STATICCALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0xccae58287955fb468f8a7c8b345a976cf6e12e6e null 0x70a08231 36; 7 DELEGATECALL 0xccae58287955fb468f8a7c8b345a976cf6e12e6e to 0x6c77c47fb8168e22976c3b0338cb1769c952249f 0 0x70a08231 36. Only the Safe's two calls (depth 3: to 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 and to 0xccae58287955fb468f8a7c8b345a976cf6e12e6e) are calls from the Safe besides the delegate calls of the batch; every frame's value is 0 or null. No frame transfers value from the Safe, and the frames' selectors include none that arbot decodes as ERC-20 transfer or transferFrom (arbot names no function in a trace). The batch makes no CREATE or CREATE2 (creations is empty). The by-design revert of the top frames is stated by arbot's note. Onchain data at safeBlock (§ 2.8), not an effect of the executed transaction; the gas refund, signatures, nonce, guard and safeTxGas aren't simulated.",
+      "rules": [
+        "R-4.6",
+        "R-4.2",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot -config .msgboard/config-etherscan.json simulate -json -all -trace -request-file request.json (observed 2026-12-02T05:04:31Z)"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F22",
+      "fact": "The Safe's executions since block 26518387 (the creation block of call 1's target 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0, F8), from arbot executions -all -calls -abi, as of safeBlock: exactly one, at block 26524379 (2026-11-30T00:04:11Z), tx 0x6050340ae4084354cd772bad3cc67213478e558a758d2a9b4cae64a8d9b5599a, Safe tx hash 0x04e50f55ac201fb62a732b508ccfd484c52de917dcba53d0e2a2651ef140cad4, nonce 308, success, source service, a CALL with value 0 to 0xcfbfac74c26f8647cbdb8c5caf80bb5b32e43134 (Sourcify verified) with data selector 0x885133e3 whose first argument is the creator 0x1578ed833d986c1188d1a998aa5fecd418bef5da. No execution since block 26518387 approves, or calls, 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0: the output has no occurrence of 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 (it has 309 executions in all). The history isn't complete: nonces 0 to 96 are missing (the node pruned logs before block 15500000; JSON-RPC error 4444), so this says nothing about them or about module executions (G7); the creation of the Safe is block 10067480, 2020-05-15T00:22:35Z. The request's own execution is not listed (proposalExecution null at safeBlock).",
+      "rules": [
+        "R-4.6",
+        "R-4.4",
+        "§ 2.4",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot -config .msgboard/config-chainlist.json executions -json -all -calls -abi -request-file request.json (service https://api.safe.global/tx-service/eth, observed 2026-12-02T05:04:48Z)"
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F23",
+      "fact": "Etherscan's list of normal transactions of call 1's target 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 up to safeBlock: count 0, not capped (max 10000): it neither sent nor received a transaction in Etherscan's index up to block 26538328. It has code at safeBlock (F2) and was created by an earlier creation of the creator (F8), so it was deployed by a transaction that is not a transaction to it. Internal calls aren't listed, so it says nothing of what other contracts called it. confirmedOnchain false (not checked against the chain). Observed after the proposal (2026-12-02T05:12:20Z) but cut at safeBlock.",
+      "rules": [
+        "R-4.6",
+        "§ 2.4",
+        "§ 2.8",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot -config .msgboard/config-etherscan.json explorer txs -json -request-file request.json 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0",
+        "url": "https://api.etherscan.io/v2/api?action=txlist&address=0xF9E98B0BDe823eFED0A5ae7c9d8323bDF20DC6d0&apikey=REDACTED&chainid=1&endblock=26538328&module=account&offset=1000&page=1&sort=asc&startblock=0",
+        "observedAt": "2026-12-02T05:12:20Z",
+        "reliability": "Etherscan is a public block explorer that indexes onchain transactions, which are public and can each be checked against the chain (arbot events on the Safe's chain); it is a lead, not a checked fact: arbot did not confirm this list onchain (confirmedOnchain false), and an empty list is only as complete as Etherscan's index. It is treated as a lead for the same reason as F18 and F19."
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    },
+    {
+      "id": "F24",
+      "fact": "Reliability basis for Etherscan's transaction listing of F19 (§ 3.4), stated as for F18: Etherscan is a public block explorer whose transaction list indexes the chain's own public transactions, each with a hash, block and sender that anyone can check against the chain with arbot events; it is a widely used public source whose index is derived from the chain, not written by the creator or the Safe. It is still a lead, not a checked fact: arbot reports confirmedOnchain false for the list, a function name is Etherscan's decoding of a selector, internal calls aren't listed, and it was observed after the proposal (2026-12-01T23:47:02Z) but cut at safeBlock. The parts of F19 that the chain confirms are F8 and F9 (the creator sent both creations; no code before) and F12 (the creator's address in the Safe's nonce 307 call); the rest of F19 (counts, the 307 transactions to the Safe, the requestDeposit call to the vault) rests on Etherscan alone. This reliability basis is derived from how arbot labels the source, not a new reading.",
+      "rules": [
+        "R-4.6",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "from": [
+          "F19",
+          "F18",
+          "F8",
+          "F9",
+          "F12"
+        ]
+      },
+      "chainId": 1,
+      "block": 26538328,
+      "blockTime": "2026-12-01T22:44:11Z"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "fact": "Public security flags (§ 2.7) for every target: no trusted provider is integrated, so none was checked.",
+      "rules": [
+        "R-4.6",
+        "§ 2.7"
+      ],
+      "reason": "known arbot gap; the absence of a checked flag is not evidence that there is none; the Council checks by hand",
+      "decisive": true,
+      "command": ""
+    },
+    {
+      "id": "G2",
+      "fact": "Whether the targets are known protocol contracts per documentation: Etherscan names `LagoonVaultProxy`, `LagoonVault` and `Silo`, but the documentation host of that project is not on the sources.allow list (developers.circle.com, www.circle.com, circle.com, github.com, raw.githubusercontent.com, docs.pendle.finance, docs.velora.xyz, docs.li.fi, docs.layerswap.io), so nothing was fetched. The documentation host is a gap; 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 has no name at all.",
+      "rules": [
+        "R-4.6",
+        "§ 3.4"
+      ],
+      "reason": "host not allowlisted",
+      "decisive": true,
+      "command": "arbot source fetch -json <url> (after adding the host to sources.allow)"
+    },
+    {
+      "id": "G3",
+      "fact": "Source code of 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 (call 1's target, which receives the vault, WETH and silo addresses and 1000000000000000000): unverified on Sourcify and Etherscan, so what its selector 0x1726b1d5 does is unknown. 0xccae58287955fb468f8a7c8b345a976cf6e12e6e and 0x8a24daf6c93322fb855d02d5b04e1b2d6231a371 are unverified on Sourcify.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "reason": "no verified source for its code; arbot doesn't decompile",
+      "decisive": true,
+      "command": ""
+    },
+    {
+      "id": "G4",
+      "fact": "CLOSED. The call trace of the batch (nested calls, creations) was obtained on 2026-12-02: F21. Earlier it failed five times with HTTP 429.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "reason": "closed by F21",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G5",
+      "fact": "Onchain evidence of compromise, such as recent admin or ownership changes of the targets: no arbot command lists the logs of an arbitrary contract, so only the events of single named transactions could be read (nonce 307's, F12), and they are partly undecoded.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "reason": "no command lists a contract's logs",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G6",
+      "fact": "Where each target's code is published on GitHub: GitHub is not configured (no token), so search is unavailable (run for 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 only; it applies to every target).",
+      "rules": [
+        "R-4.6",
+        "§ 3.4"
+      ],
+      "reason": "GitHub not configured",
+      "decisive": false,
+      "command": "arbot source github -json -request-file request.json <address>"
+    },
+    {
+      "id": "G7",
+      "fact": "Safe interactions with the targets in nonces 0 to 96 (history incomplete, F13); executions by modules; and the runtime code and effects of the contracts that the targets call in turn. The Safe's executions since block 26518387 are complete for that window (F22); the unknown nonces are 0 to 96.",
+      "rules": [
+        "§ 2.4",
+        "R-4.6"
+      ],
+      "reason": "node pruned old logs",
+      "decisive": false,
+      "command": "arbot executions -all -calls -json -request-file request.json (on an archive node)"
+    },
+    {
+      "id": "G8",
+      "fact": "CLOSED. The traces of call 1 and of the whole batch were obtained on 2026-12-02 (F20, F21): both available, no creations, no value moved, no frame a call from the Safe other than its two batched calls. Earlier failures (HTTP 429 of https://eth.drpc.org on 2026-12-01) are superseded.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "reason": "closed by F20 and F21",
+      "decisive": false,
+      "command": ""
+    }
+  ],
+  "conflicts": [],
+  "uncertainty": "high",
+  "uncertaintyReason": "G1 is a decisive open gap (public security flags unchecked), and the code of the call-1 target 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 is unverified, its documentation off the allowlist. The traces (F20, F21) now close the trace gap: call 1's target only makes two read-only static calls (to the vault and WETH), nothing creates a contract or moves value, and the Safe gave the target no approval or call since its creation (F22, F23 empty, F16). No evidence of malice was found. Uncertainty stays high only because of G1, G2 and G3.",
+  "suggestedRuling": {
+    "suggestion": true,
+    "verdict": "secure",
+    "rules": [
+      "R-4.6"
+    ],
+    "charter": [
+      "§ 3.7",
+      "§ 3.8"
+    ],
+    "reasoning": "The only vote that cites R-4.6 gives no basis, and no admissible evidence found shows a target malicious, compromised, exploited or high-risk: every target has code at safeBlock, the vault and silo were created by one account 0x1578ed833d986c1188d1a998aa5fecd418bef5da that the Safe's nonce 307 execution passed to the same vault, the simulation succeeds, and absence of evidence is not determinative alone (§ 3.8). The closest precedent is 0xcbfadf6b9595bdd5140712ca54bc13921d8ea8b587e9bd2522110b6ca6d2967b (bare R-4.6 vote, unverified contracts, secure), with 0x8581d6d577495cc447116df1b2757bf64bc3fa25474f2cd532173274769facac and the base precedent 0x6eedd07c9fdd32f3245c45ea98e435154b6e7df90c2743f5cdae1a04452b6064. The unverified call-1 target and the unchecked flags need the Council's hand check. Round 3: the traces show that call 1's target makes only two static calls (F20, F21) and moves no value; the Safe gave it no approval or call since its creation (F22); Etherscan lists no transaction of it (F23)."
+  },
+  "humanReview": true,
+  "humanReviewReasons": [
+    "G1 is decisive and open: public security flags (§ 2.7) weren't checked.",
+    "G2 and G3 are open: the documentation of the targets is off the allowlist, and the code of 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 is unverified (its traced behavior is in F20 and F21)."
+  ]
+}

@@ -1,0 +1,500 @@
+<title>Safenet Arbitration Docket</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: one docket column. Summary first, then a section per group of related requests, then cross-cutting notes. A request ID opens its full draft ruling in the same column. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #1b2330;
+  --muted: #5b6575;
+  --line: #d9dde4;
+  --accent: #2d5bd7;
+  --secure: #1f7a4d;
+  --secure-bg: #e3f3ea;
+  --insecure: #b3261e;
+  --insecure-bg: #fbe5e3;
+  --open: #8a5a00;
+  --open-bg: #fbefd6;
+  --code-bg: #eef1f5;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161d; --surface: #1a2029; --fg: #e4e8ee; --muted: #9aa4b3; --line: #2c3440;
+    --accent: #8eadff; --secure: #6fd3a0; --secure-bg: #17352a; --insecure: #ff8a80; --insecure-bg: #3d1d1b;
+    --open: #f2c165; --open-bg: #3a2c10; --code-bg: #232a35; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a2029; --fg: #e4e8ee; --muted: #9aa4b3; --line: #2c3440;
+  --accent: #8eadff; --secure: #6fd3a0; --secure-bg: #17352a; --insecure: #ff8a80; --insecure-bg: #3d1d1b;
+  --open: #f2c165; --open-bg: #3a2c10; --code-bg: #232a35; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+#docket td a.mono { white-space: nowrap; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+main { max-width: 1080px; margin: 0 auto; }
+#docket, #report-view { display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0; max-width: 72ch; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+a.mono { overflow-wrap: anywhere; }
+.muted { color: var(--muted); font-size: 0.85em; }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+header { display: flex; flex-direction: column; gap: 10px; }
+.lede { color: var(--muted); font-size: 1.02rem; }
+.tally { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.tally span { padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 600; font-size: 0.8rem; white-space: nowrap; }
+.secure { background: var(--secure-bg); color: var(--secure); }
+.insecure { background: var(--insecure-bg); color: var(--insecure); }
+.open { background: var(--open-bg); color: var(--open); }
+section { display: flex; flex-direction: column; gap: 14px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+#docket table { min-width: 1080px; }
+td.votes { white-space: nowrap; font-size: 0.82rem; }
+td.votes a { font-weight: 600; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--surface); }
+tr:last-child td { border-bottom: none; }
+td.num { font-variant-numeric: tabular-nums; font-family: var(--f-mono); font-size: 0.82rem; white-space: nowrap; }
+.group { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.callout { border-left: 3px solid var(--open); padding: 10px 14px; background: var(--open-bg); border-radius: 0 6px 6px 0; }
+.callout p { color: var(--fg); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.two > div { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+footer { color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 6px; }
+
+/* Report view */
+.report-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.report-bar .spacer { flex: 1 1 auto; }
+.report-bar a.nav { font-weight: 600; text-decoration: none; }
+.report-bar .rid { font-family: var(--f-mono); font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
+.md { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.md h1 { font-size: 1.8rem; }
+.md h2 { font-size: 1.35rem; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.md h3 { font-size: 1.08rem; margin-top: 6px; }
+.md h4 { font-family: var(--f-display); font-size: 0.95rem; margin: 4px 0 0; }
+.md ul, .md ol { max-width: 86ch; }
+.md ol { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.md li > ul, .md li > ol { margin-top: 6px; }
+.md blockquote { margin: 0; padding: 10px 16px; border-left: 3px solid var(--line); background: var(--surface); border-radius: 0 6px 6px 0; display: flex; flex-direction: column; gap: 8px; }
+.md table { min-width: 640px; }
+.md td { font-size: 0.85rem; }
+.md pre { margin: 0; padding: 14px; background: var(--code-bg); border-radius: 8px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.md pre code { background: none; padding: 0; font-size: 0.8rem; }
+.md hr { border: none; border-top: 1px solid var(--line); width: 100%; }
+.status { color: var(--muted); }
+.sentinel-name { font-weight: 600; font-size: 0.85em; }
+ul.signed-list a.mono { font-size: 0.8rem; }
+button.dl { font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
+button.dl:hover { border-color: var(--accent); }
+button.dl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.dl:disabled { cursor: default; opacity: 0.6; }
+p.signed { color: var(--muted); font-size: 0.88rem; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<main>
+<div id="docket">
+<header>
+  <div class="eyebrow">Safenet Security Council · Draft rulings for review · 4 December 2026</div>
+  <h1>Safenet Arbitration Docket</h1>
+  <p class="lede">Seven disputed Safenet requests awaiting a Council decision, all under Charter <a class="mono" href="https://ipfs.io/ipfs/bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre" target="_blank" rel="noopener">bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre</a>. These are drafts from <code>arbot</code> and its agents. Nothing has been submitted onchain, and the Council rules through the Arbitrator Safe. Select a request ID to read its full draft ruling, or download it as Markdown.</p>
+  <div class="tally">
+    <span class="open">1 no case accepted</span>
+    <span class="insecure">2 insecure</span>
+    <span class="secure">4 secure</span>
+  </div>
+</header>
+
+<section>
+  <h2>Docket</h2>
+  <p>Every request is <code>FROZEN</code>, and none has a ruling in the corpus yet. The proposal time links to the proposal transaction on Gnosis Chain. The deadline is the Gnosis Chain block after which the arbitration can time out. Each Safe has already executed its transaction: <a class="mono" href="#r-c3f9a39d441f">0xc3f9a39d441f…</a> after the freeze; <a class="mono" href="#r-5b550c9844df">0x5b550c9844df…</a> during voting; <a class="mono" href="#r-b6a14accebc0">0xb6a14accebc0…</a> during voting; <a class="mono" href="#r-c79f18ff218f">0xc79f18ff218f…</a> after the freeze; <a class="mono" href="#r-230c37121788">0x230c37121788…</a> during voting. Executions after the proposal aren't evidence (§ 3.6), and no draft relies on them.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Request</th><th>Safe · nonce</th><th>Proposed (UTC)</th><th>Disputed</th><th>Votes</th><th>Draft</th><th>Decided by</th><th>Onchain action</th><th>Deadline</th><th>Report</th></tr></thead>
+    <tbody>
+<tr><td><a class="mono" href="#r-c3f9a39d441f">0xc3f9a39d441f…</a></td><td><a class="mono" href="https://etherscan.io/address/0x659e3d25240731415b3f3ceb89d27f1169a66022" target="_blank" rel="noopener">0x659e…6022</a> · 22</td><td class="num"><a class="mono" href="https://gnosisscan.io/tx/0xdc9e649f01d742d6a68e72cb333bba4d879f7522936e5b5dd820d43522033897" target="_blank" rel="noopener">11-25 21:36</a></td><td>R-4.4</td><td class="votes"><a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> deny <code>R-4.4</code><br><a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> approve</td><td><span class="pill insecure">insecure</span></td><td>Reviewer decision under R-4.3 (agents: secure under R-4.4)</td><td><span class="mono">resolveDispute(…, false, …)</span></td><td class="num"><a class="mono" href="https://gnosisscan.io/block/49952029" target="_blank" rel="noopener">49952029</a></td><td><button type="button" class="dl" data-report="c3f9a39d441f" hidden>Download</button></td></tr>
+<tr><td><a class="mono" href="#r-ca755c0345b5">0xca755c0345b5…</a></td><td><a class="mono" href="https://etherscan.io/address/0x2b33c1ab1fcd2b5f29bb7306ca5f1919ae06fa39" target="_blank" rel="noopener">0x2b33…fa39</a> · 53</td><td class="num"><a class="mono" href="https://gnosisscan.io/tx/0x4e50829a5e32bd5e20a8732081d7d47311011667ecba821d917e9bed50ee01b0" target="_blank" rel="noopener">11-30 08:23</a></td><td>R-4.3</td><td class="votes"><a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> approve<br><a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> deny <code>R-4.3</code></td><td><span class="pill open">not accepted</span></td><td>2 judgments, both thrown out</td><td>Council decides</td><td class="num"><a class="mono" href="https://gnosisscan.io/block/50027743" target="_blank" rel="noopener">50027743</a></td><td><button type="button" class="dl" data-report="ca755c0345b5" hidden>Download</button></td></tr>
+<tr><td><a class="mono" href="#r-5b550c9844df">0x5b550c9844df…</a></td><td><a class="mono" href="https://etherscan.io/address/0x56db38470cbe98ade518c3fdf0ad4de647d81b8d" target="_blank" rel="noopener">0x56db…1b8d</a> · 37</td><td class="num"><a class="mono" href="https://gnosisscan.io/tx/0x8cd0dc71c4c75f365f6b713c08f7dae7f499e014b4a7f764d7f1b160fcd12ca5" target="_blank" rel="noopener">12-01 18:14</a></td><td>R-4.3</td><td class="votes"><a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> approve<br><a class="" href="https://gnosisscan.io/address/0xb28eb357bfa420c17bae3e6bfdb50094fb5babf2" target="_blank" rel="noopener">0xb28e…abf2</a> deny <code>R-4.3</code><br><a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> approve</td><td><span class="pill secure">secure</span></td><td>Accepted case, first judgment</td><td><span class="mono">resolveDispute(…, true, …)</span></td><td class="num"><a class="mono" href="https://gnosisscan.io/block/50051724" target="_blank" rel="noopener">50051724</a></td><td><button type="button" class="dl" data-report="5b550c9844df" hidden>Download</button></td></tr>
+<tr><td><a class="mono" href="#r-b6a14accebc0">0xb6a14accebc0…</a></td><td><a class="mono" href="https://etherscan.io/address/0x25854e2a49a6cdaec7f0505b4179834509038549" target="_blank" rel="noopener">0x2585…8549</a> · 309</td><td class="num"><a class="mono" href="https://gnosisscan.io/tx/0xcf86b481bc5b9d22a5480a9436e5370e93cdacd5e12e3fdc2b4eb51ae08c560b" target="_blank" rel="noopener">12-01 22:44</a></td><td>R-4.6</td><td class="votes"><a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> approve<br><a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> deny <code>R-4.6</code></td><td><span class="pill secure">secure</span></td><td>Accepted case, third judgment</td><td><span class="mono">resolveDispute(…, true, …)</span></td><td class="num"><a class="mono" href="https://gnosisscan.io/block/50054911" target="_blank" rel="noopener">50054911</a></td><td><button type="button" class="dl" data-report="b6a14accebc0" hidden>Download</button></td></tr>
+<tr><td><a class="mono" href="#r-9de12d44b816">0x9de12d44b816…</a></td><td><a class="mono" href="https://etherscan.io/address/0x93a42bdc51bece00a2f31c744fceb4956c4b6f76" target="_blank" rel="noopener">0x93a4…6f76</a> · 8</td><td class="num"><a class="mono" href="https://gnosisscan.io/tx/0x1fe58949088314a89dd1c85de0c8a8f79be0d95f398a15213dc6e810ac9c2a7b" target="_blank" rel="noopener">12-02 01:19</a></td><td>R-4.3</td><td class="votes"><a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> deny <code>R-4.3</code><br><a class="" href="https://gnosisscan.io/address/0x101d59dbb8c5e70f45d52634f23800fca4fbe031" target="_blank" rel="noopener">OpenCover</a> approve<br><a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> approve</td><td><span class="pill secure">secure</span></td><td>Accepted case, first judgment</td><td><span class="mono">resolveDispute(…, true, …)</span></td><td class="num"><a class="mono" href="https://gnosisscan.io/block/50056753" target="_blank" rel="noopener">50056753</a></td><td><button type="button" class="dl" data-report="9de12d44b816" hidden>Download</button></td></tr>
+<tr><td><a class="mono" href="#r-c79f18ff218f">0xc79f18ff218f…</a></td><td><a class="mono" href="https://etherscan.io/address/0xba1951df0c0a52af23857c5ab48b4c43a57e7ed1" target="_blank" rel="noopener">0xba19…7ed1</a> · 72</td><td class="num"><a class="mono" href="https://gnosisscan.io/tx/0x959d2f45dad4b2442ad1e9a5707cb7c7c74379585d888853e683538381095f98" target="_blank" rel="noopener">12-03 12:16</a></td><td>R-4.3</td><td class="votes"><a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> approve<br><a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> deny <code>R-4.3</code></td><td><span class="pill insecure">insecure</span></td><td>Accepted case, third judgment</td><td><span class="mono">resolveDispute(…, false, …)</span></td><td class="num"><a class="mono" href="https://gnosisscan.io/block/50081450" target="_blank" rel="noopener">50081450</a></td><td><button type="button" class="dl" data-report="c79f18ff218f" hidden>Download</button></td></tr>
+<tr><td><a class="mono" href="#r-230c37121788">0x230c37121788…</a></td><td><a class="mono" href="https://etherscan.io/address/0x6444b311593b9e976847a66bd07e2648fd7a6481" target="_blank" rel="noopener">0x6444…6481</a> · 7</td><td class="num"><a class="mono" href="https://gnosisscan.io/tx/0xdd46c24e4443714046cf166c29b77276f49819e772646eec7b55971df3ba5909" target="_blank" rel="noopener">12-03 15:56</a></td><td>R-4.3</td><td class="votes"><a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> approve<br><a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> deny <code>R-4.3</code></td><td><span class="pill secure">secure</span></td><td>Accepted case, second judgment</td><td><span class="mono">resolveDispute(…, true, …)</span></td><td class="num"><a class="mono" href="https://gnosisscan.io/block/50084048" target="_blank" rel="noopener">50084048</a></td><td><button type="button" class="dl" data-report="230c37121788" hidden>Download</button></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="group">
+  <div class="group-head"><h2>A first-time USDC bridge to Solana</h2><span class="pill insecure">insecure, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.4</code>, from sentinel <a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> <span class="muted mono">0xc84a…7362</span>; <a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> <span class="muted mono">0x6d08…5312</span> approved. Reopened on 30 November to weigh Circle's official documentation. Verdict changed by the reviewer on 3 December.</p>
+  <div class="two">
+    <div>
+      <h3><a class="mono" href="#r-c3f9a39d441f">0xc3f9a39d441f…</a> (Ethereum, nonce 22)</h3>
+      <ul>
+        <li><strong>Call:</strong> a MultiSendCallOnly batch from the Safe <a class="mono" href="https://etherscan.io/address/0x659e3d25240731415b3f3ceb89d27f1169a66022" target="_blank" rel="noopener">0x659e…6022</a>: <code>approve</code> of 788250000 of <a class="mono" href="https://etherscan.io/address/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48" target="_blank" rel="noopener">0xa0b8…eb48</a> (claims <code>USDC</code>) to Circle's CCTP <code>TokenMessengerV2</code> <a class="mono" href="https://etherscan.io/address/0x28b5a0e9c621a5badaa536219b3a228c8168cf5d" target="_blank" rel="noopener">0x28b5…cf5d</a>, then <code>depositForBurn</code>, which burns the USDC and mints it to a recipient on destination domain 5, Solana. The domain is the reviewer's decoding; <code>arbot</code> leaves the call's arguments undecoded.</li>
+        <li><strong>Recipient:</strong> new. None of the Safe's 22 executions calls the spender or USDC, so it has never bridged or paid a Solana address. Its only USDC is the 788259610 it received in block 26488691, and the batch sends all but 9610 base units of it.</li>
+        <li><strong>No test transfer, no purpose:</strong> no smaller send first, and <code>oracleData</code> is empty.</li>
+        <li><strong>Decision:</strong> insecure under R-4.3. Nothing places the value's recipient inside the expected target set, and at best the evidence is evenly balanced (§ 3.8).</li>
+        <li><strong>Agents' draft (superseded):</strong> secure under R-4.4. Case 12 was accepted in a fourth judgment: the spender itself is inside the set, through a simulation-derived link to Circle's minter, earlier use by others, and Circle's documentation. The full analysis is in the report.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on <a class="mono" href="#r-c3f9a39d441f">0xc3f9a39d441f…</a>:</strong> only R-4.4 was cited, and no sentinel cited R-4.3. Adopting this verdict means reading R-4.4's "equivalent permissions" as reaching where the approved funds go, or treating R-4.3 as in play. Case 12 flagged that question for SafeDAO (§ 5.1). Under R-4.4 alone, as the agents read it, the transaction is <code>secure</code>. The mint recipient's history on Solana wasn't examined. The Safe executed the transaction after the freeze; that is status only.</p></div>
+</section>
+
+<section class="group">
+  <div class="group-head"><h2>A LayerSwap bridge deposit whose receivers aren't decoded</h2><span class="pill open">no case accepted, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel <a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> <span class="muted mono">0x6d08…5312</span>; <a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> <span class="muted mono">0xc84a…7362</span> approved.</p>
+  <div class="two">
+    <div>
+      <h3><a class="mono" href="#r-ca755c0345b5">0xca755c0345b5…</a> (Ethereum, nonce 53)</h3>
+      <ul>
+        <li><strong>Call:</strong> a MultiSendCallOnly batch from the Safe <a class="mono" href="https://etherscan.io/address/0x2b33c1ab1fcd2b5f29bb7306ca5f1919ae06fa39" target="_blank" rel="noopener">0x2b33…fa39</a>: <code>approve</code> of 1000000000 of <a class="mono" href="https://etherscan.io/address/0xdac17f958d2ee523a2206206994597c13d831ec7" target="_blank" rel="noopener">0xdac1…1ec7</a> (claims <code>USDT</code>) to the LI.FI diamond <a class="mono" href="https://etherscan.io/address/0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae" target="_blank" rel="noopener">0x1231…4eae</a>, then <code>swapAndStartBridgeTokensViaLayerSwap</code> on its Sourcify-verified <code>LayerSwapFacet</code>.</li>
+        <li><strong>Where value goes:</strong> by the facet's verified source, to the call's <code>depositoryReceiver</code> (whitelisted by the depository), fee recipients, and a destination-chain <code>bridgeData.receiver</code>. All are tuple arguments that <code>arbot</code> doesn't decode, and the trace shows no recipients.</li>
+        <li><strong>History:</strong> 53 executions, complete. 11 approve and call the diamond. In the four earlier LayerSwap deposits (nonces 46, 47, 49, 52), the logged tokens all reached <a class="mono" href="https://etherscan.io/address/0x2fc617e933a52713247ce25730f6695920b3befe" target="_blank" rel="noopener">0x2fc6…befe</a>, a codeless account the Safe never paid directly.</li>
+        <li><strong>Cases:</strong> case 3 argued <code>insecure</code> from the receiver being unread, and case 5 argued <code>secure</code>, conditional on it. Both were thrown out: the receiver is direct evidence in the payload that nobody has read.</li>
+        <li><strong>Draft:</strong> no case accepted in 2 judgments. Human review required. Not executed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on <a class="mono" href="#r-ca755c0345b5">0xca755c0345b5…</a>:</strong> decode call 2 with the facet's ABI. If <code>depositoryReceiver</code> is <a class="mono" href="https://etherscan.io/address/0x2fc617e933a52713247ce25730f6695920b3befe" target="_blank" rel="noopener">0x2fc6…befe</a>, and the fee recipients and <code>bridgeData.receiver</code> match those of nonces 46 to 52, the recipients are prior counterparties of this route, which points to <code>secure</code>. Any new recipient falls under <a class="mono" href="https://gnosisscan.io/tx/0xab0ed2fa2e7f8e5fabbf7310e5a6d16cd717332002a051fbaa57c1781be0b885" target="_blank" rel="noopener">0x82c7a6da…</a> <span class="muted">(insecure)</span> (insecure) unless address-specific evidence places it inside. Whether the destination-chain receiver is a § 2.4 target is novel and flagged for SafeDAO (§ 5.1).</p></div>
+</section>
+
+<section class="group">
+  <div class="group-head"><h2>A withdrawal request whose later claims paid another address</h2><span class="pill secure">secure, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel <a class="" href="https://gnosisscan.io/address/0xb28eb357bfa420c17bae3e6bfdb50094fb5babf2" target="_blank" rel="noopener">0xb28e…abf2</a> <span class="muted mono">0xb28e…abf2</span>; <a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> <span class="muted mono">0xc84a…7362</span> and <a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> <span class="muted mono">0x6d08…5312</span> approved.</p>
+  <div class="two">
+    <div>
+      <h3><a class="mono" href="#r-5b550c9844df">0x5b550c9844df…</a> (Ethereum, nonce 37)</h3>
+      <ul>
+        <li><strong>Call:</strong> <code>requestWithdraw(address,uint256)</code> from the Safe <a class="mono" href="https://etherscan.io/address/0x56db38470cbe98ade518c3fdf0ad4de647d81b8d" target="_blank" rel="noopener">0x56db…1b8d</a> on the ERC1967 proxy <a class="mono" href="https://etherscan.io/address/0x0a71509dff50940945538b6c9137d26b1d4468a8" target="_blank" rel="noopener">0x0a71…68a8</a>, whose implementation is Sourcify-verified as <code>UniswapHook</code>.</li>
+        <li><strong>Where value goes:</strong> by the verified source, the Safe's own SLP shares go into the contract as a request the Safe controls. There's no receiver parameter, and no native value moves in the simulation.</li>
+        <li><strong>History:</strong> 37 executions, complete. 15 earlier calls to this proxy, 7 of them the same request.</li>
+        <li><strong>Later claims:</strong> Etherscan, not confirmed onchain, shows the Safe's 7 earlier <code>claimWithdraw</code> calls paying USDC to <a class="mono" href="https://etherscan.io/address/0x893bf65063485aaa950e58abdd40d095e8aa560d" target="_blank" rel="noopener">0x893b…560d</a>, a codeless account that appears nowhere else in its history. The claim's receiver is chosen in that later transaction.</li>
+        <li><strong>Draft:</strong> secure, accepted in the first judgment.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on <a class="mono" href="#r-5b550c9844df">0x5b550c9844df…</a>:</strong> the draft holds that R-4.3 reaches only what this request moves, and follows the vault request rulings such as <a class="mono" href="https://gnosisscan.io/tx/0x05110a69cff5c5a7cce4f50fcab52c45d67bc5e32b4b3ede245d1928534a44ba" target="_blank" rel="noopener">0xa7682c03…</a> <span class="muted">(secure)</span> on that step. If the Council holds that it also reaches the payout of a later claim, the answer turns on whether <a class="mono" href="https://etherscan.io/address/0x893bf65063485aaa950e58abdd40d095e8aa560d" target="_blank" rel="noopener">0x893b…560d</a> is in the Safe's expected target set. The evidence doesn't settle that, and the claims' onchain logs weren't collected. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction during voting; that is status only.</p></div>
+</section>
+
+<section class="group">
+  <div class="group-head"><h2>A batch that calls an unverified third-party contract</h2><span class="pill secure">secure, R-4.6</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.6</code>, with no other reason, from sentinel <a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> <span class="muted mono">0x6d08…5312</span>; <a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> <span class="muted mono">0xc84a…7362</span> approved.</p>
+  <div class="two">
+    <div>
+      <h3><a class="mono" href="#r-b6a14accebc0">0xb6a14accebc0…</a> (Ethereum, nonce 309)</h3>
+      <ul>
+        <li><strong>Call:</strong> a MultiSendCallOnly 1.4.1 batch from the Safe <a class="mono" href="https://etherscan.io/address/0x25854e2a49a6cdaec7f0505b4179834509038549" target="_blank" rel="noopener">0x2585…8549</a>. Call 1 goes to <a class="mono" href="https://etherscan.io/address/0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0" target="_blank" rel="noopener">0xf9e9…c6d0</a>, an unverified contract created on 29 November, passing it the vault, WETH and a silo. Call 2 is <code>updateNewTotalAssets(0)</code> on the vault <a class="mono" href="https://etherscan.io/address/0xccae58287955fb468f8a7c8b345a976cf6e12e6e" target="_blank" rel="noopener">0xccae…2e6e</a> (<code>CCM Hedged ETH</code>), which the Safe called before at nonce 307.</li>
+        <li><strong>Trace:</strong> the contract makes two read-only calls, to the vault and WETH. Nothing moves value or creates a contract.</li>
+        <li><strong>Permissions:</strong> the Safe's allowances to it are 0, and no execution since its creation approves or calls it. Its creator also created the vault and the silo.</li>
+        <li><strong>Draft:</strong> secure, accepted in the third and last judgment, after two cases were thrown out until the traces were in evidence.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on <a class="mono" href="#r-b6a14accebc0">0xb6a14accebc0…</a>:</strong> public security flags weren't checked (§ 2.7); check them by hand before ruling. The contract's code is unknown, and the trace shows its behavior only on the state at the Safe block. If the Council reads the unverified, recent, unexplained target as evenly balanced, the transaction is <code>insecure</code> (§ 3.8). Flagged for SafeDAO (§ 5.1). The Safe executed the transaction during voting; that is status only.</p></div>
+</section>
+
+<section class="group">
+  <div class="group-head"><h2>A small ETH return to an account that funded the Safe</h2><span class="pill secure">secure, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel <a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> <span class="muted mono">0xc84a…7362</span>; <a class="" href="https://gnosisscan.io/address/0x101d59dbb8c5e70f45d52634f23800fca4fbe031" target="_blank" rel="noopener">OpenCover</a> <span class="muted mono">0x101d…e031</span> and <a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> <span class="muted mono">0x6d08…5312</span> approved.</p>
+  <div class="two">
+    <div>
+      <h3><a class="mono" href="#r-9de12d44b816">0x9de12d44b816…</a> (Ethereum, nonce 8)</h3>
+      <ul>
+        <li><strong>Call:</strong> 634348021318319 wei of native ETH from the Safe <a class="mono" href="https://etherscan.io/address/0x93a42bdc51bece00a2f31c744fceb4956c4b6f76" target="_blank" rel="noopener">0x93a4…6f76</a> to <a class="mono" href="https://etherscan.io/address/0x4a666f96fc8764181194447a7dfdb7d471b301c8" target="_blank" rel="noopener">0x4a66…01c8</a>, a codeless account.</li>
+        <li><strong>History:</strong> 6 executions, complete; the Safe never paid this account.</li>
+        <li><strong>Link:</strong> that account sent the Safe 10000000000000000 wei in block 25289833, logged by the Safe itself. This transaction returns less of the same asset. It also sent the Safe 21 LP-token transfers, which the draft gives no weight either way. Nothing in the Safe's history resembles it.</li>
+        <li><strong>Draft:</strong> secure, accepted in the first judgment, following <a class="mono" href="https://gnosisscan.io/tx/0xd71e6db739e003ede4fdfe1d03ae4979892aa46894dbad1da477cb7292943cc9" target="_blank" rel="noopener">0x97e39ea3…</a> <span class="muted">(insecure)</span>'s same-asset test. Not executed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on <a class="mono" href="#r-9de12d44b816">0x9de12d44b816…</a>:</strong> the only link is the account's own unsolicited inflow, and Etherscan shows it as a high-volume sender. If the Council holds that such an inflow can't place a recipient inside the set, the evidence is evenly balanced and the transaction <code>insecure</code> (§ 3.8). Flagged for SafeDAO (§ 5.1).</p></div>
+</section>
+
+<section class="group">
+  <div class="group-head"><h2>A monthly WETH split with one new payee</h2><span class="pill insecure">insecure, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel <a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> <span class="muted mono">0x6d08…5312</span>; <a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> <span class="muted mono">0xc84a…7362</span> approved.</p>
+  <div class="two">
+    <div>
+      <h3><a class="mono" href="#r-c79f18ff218f">0xc79f18ff218f…</a> (Ethereum, nonce 72)</h3>
+      <ul>
+        <li><strong>Call:</strong> a MultiSendCallOnly batch from the Safe <a class="mono" href="https://etherscan.io/address/0xba1951df0c0a52af23857c5ab48b4c43a57e7ed1" target="_blank" rel="noopener">0xba19…7ed1</a> wraps 228526848876894145286 wei into WETH and pays it out in six transfers.</li>
+        <li><strong>Repeat payees:</strong> <a class="mono" href="https://etherscan.io/address/0x7bee381d8ea5ae16459bccd06ee5600bd0f1e86f" target="_blank" rel="noopener">0x7bee…e86f</a>, <a class="mono" href="https://etherscan.io/address/0x70a0a7be87deb51e1fab16d4f2bf00be1510e476" target="_blank" rel="noopener">0x70a0…e476</a> and <a class="mono" href="https://etherscan.io/address/0xf3a7142e23f58a98058891c39bb79f8fa4069715" target="_blank" rel="noopener">0xf3a7…9715</a> were paid in the Safe's earlier monthly payments, so they are inside the set.</li>
+        <li><strong>New payee:</strong> <a class="mono" href="https://etherscan.io/address/0x7750d037011dd06a450ae236432cfc3830d3777d" target="_blank" rel="noopener">0x7750…777d</a>, a 2-of-3 Safe created on 2 October, gets 3%. None of the Safe's 71 executions ever paid, called or approved it, and it shares no owner with the Safe. Its 3% plus 1% to <code>0x70a0…</code> equals the 4% line <code>0x70a0…</code> got in earlier months.</li>
+        <li><strong>Draft:</strong> insecure, accepted in the third and last judgment. Nothing about the new address places it inside the set; the split shows how much is sent, not who receives it.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on <a class="mono" href="#r-c79f18ff218f">0xc79f18ff218f…</a>:</strong> <code>arbot</code> can't read the owners of <code>0x70a0…</code>, which runs an older Gnosis Safe singleton. Check by hand: call <code>getOwners()</code> on it at Ethereum block 26549554 and compare with the new payee's three owners. The draft holds that an overlap wouldn't change the verdict, but if the Council treats one as evidence, the balance moves toward <code>secure</code>. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction after the freeze; that is status only.</p></div>
+</section>
+
+<section class="group">
+  <div class="group-head"><h2>USDT to a Safe the founding owner created</h2><span class="pill secure">secure, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel <a class="" href="https://gnosisscan.io/address/0x6d081448c04d9ef7cf8ecf54207b1931ecc25312" target="_blank" rel="noopener">Candide</a> <span class="muted mono">0x6d08…5312</span>; <a class="" href="https://gnosisscan.io/address/0xc84a0928632382e75c543acced101b9525027362" target="_blank" rel="noopener">BlockSec</a> <span class="muted mono">0xc84a…7362</span> approved.</p>
+  <div class="two">
+    <div>
+      <h3><a class="mono" href="#r-230c37121788">0x230c37121788…</a> (Ethereum, nonce 7)</h3>
+      <ul>
+        <li><strong>Call:</strong> 61650000 USDT, all but 80 units of the balance, from the Safe <a class="mono" href="https://etherscan.io/address/0x6444b311593b9e976847a66bd07e2648fd7a6481" target="_blank" rel="noopener">0x6444…6481</a> to <a class="mono" href="https://etherscan.io/address/0x3aae4bbdab7b385d60569a58618893d5e879c259" target="_blank" rel="noopener">0x3aae…c259</a>, a Safe it never paid.</li>
+        <li><strong>Link:</strong> the Safe's founding owner <a class="mono" href="https://etherscan.io/address/0x4064d147e8e2e0a9da9a2558f3f7d12162f1c700" target="_blank" rel="noopener">0x4064…c700</a> created the recipient in the Safe's own creation block, as its only owner. Its two other owners, both owners of the Safe, were added in that owner's transactions. Threshold 1, no module.</li>
+        <li><strong>Draft:</strong> secure, accepted in the second judgment. The creation and owner history are the user's own prior transactions (§ 2.4). It narrows <a class="mono" href="https://gnosisscan.io/tx/0x63e3e9b619f74f8b7b70ac9d83774980599847d2d4f0ad22740faf3c1434fc43" target="_blank" rel="noopener">0x8b83aa12…</a> <span class="muted">(secure)</span>, which gave shared owners no weight.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on <a class="mono" href="#r-230c37121788">0x230c37121788…</a>:</strong> a close case. If the Council declines the narrowing of <a class="mono" href="https://gnosisscan.io/tx/0x63e3e9b619f74f8b7b70ac9d83774980599847d2d4f0ad22740faf3c1434fc43" target="_blank" rel="noopener">0x8b83aa12…</a> <span class="muted">(secure)</span>, or finds the evidence evenly balanced, the transaction is <code>insecure</code> (§ 3.8). Who signed the second owner addition isn't shown, and the recipient needs 1 of 3 signatures where the Safe needs 2 of 4. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction during voting; that is status only.</p></div>
+</section>
+
+<section>
+  <h2>Notes</h2>
+  <ul>
+    <li><strong>Settled since the last version.</strong> In Gnosis Chain transaction <a class="mono" href="https://gnosisscan.io/tx/0x74257d214ed898952641a08535edf1d303bd4dc6c1a79bb0b5e63d802feb706a" target="_blank" rel="noopener">0x74257d…eb706a</a> (block 49477793), the Council ruled six requests of this docket <code>secure</code> under R-4.3 and removed them from arbitration: <code>0x863d07a43e2c…</code>, <code>0xd39dc3a746b9…</code>, <code>0xf8a4d29019be…</code>, <code>0xb2aaafd43fb7…</code>, <code>0x3296fc227b79…</code> and <code>0x5d7d0c00a4a5…</code>. Five match their drafts. For <code>0x863d07a43e2c…</code>, where no case was accepted, the Council held that a Safe transaction executed onchain before its proposal is prior onchain history under § 2.8, which places its recipient in the expected target set. That answers the precedent conflict the draft raised. The rulings join the corpus once indexed.</li>
+    <li><strong>Settled on 27 November.</strong> In Gnosis Chain transaction <a class="mono" href="https://gnosisscan.io/tx/0xed6c1608ea4dc9332f57a0596bea61cb79bb54efb95a3d5b3e53d55d4283f9dd" target="_blank" rel="noopener">0xed6c16…83f9dd</a> (block 49498130), the Council ruled <code>0x2d0174daa69d…</code> <code>secure</code> under R-4.3, where no case had been accepted. It found the swap's <code>beneficiary</code> zero, so the verified router pays the output to the Safe, and relied on Velora's documentation of the router and the Safe's earlier use of it. That is the check the draft's callout asked for.</li>
+    <li><strong>Settled on 1 December.</strong> In Gnosis Chain transaction <a class="mono" href="https://gnosisscan.io/tx/0x73af512787dbf47fd6e1d3a3c40b27d1a6e65a130b828cc97e065d62ea163afb" target="_blank" rel="noopener">0x73af51…163afb</a> (block 49562757), the Council ruled <code>0xffa3c8072266…</code> <code>secure</code> under R-4.3, where no case had been accepted. It found that <code>exitPostExpToToken</code> on Pendle's documented RouterV4 facet names the Safe as receiver, and that a trace pays 119,771.66 USDC to the Safe and to no one else. It relied on Pendle's deployment list and developer documentation. That is the check the draft's callout asked for. The sentinel on the losing side was slashed.</li>
+    <li><strong>Also settled on 1 December.</strong> In Gnosis Chain transaction <a class="mono" href="https://gnosisscan.io/tx/0x05110a69cff5c5a7cce4f50fcab52c45d67bc5e32b4b3ede245d1928534a44ba" target="_blank" rel="noopener">0x05110a…4a44ba</a> (block 49562789), the Council ruled three requests of this docket <code>secure</code> under R-4.3, each matching its draft:
+      <ul>
+        <li><code>0xa7682c035962…</code>, the Lagoon vault redeem into the vault's own pending silo;</li>
+        <li><code>0xac1e39678da5…</code>, the second vault redeem by the same Safe;</li>
+        <li><code>0x9498ad7a1d1b…</code>, the repeat USDT payment to a prior payee with a later lookalike.</li>
+      </ul></li>
+    <li><strong>Gaps in <code>arbot</code> that decided outcomes.</strong>
+      <ul>
+        <li>There is no source of public security flags or labels (§ 2.7). No trusted, free provider is known.</li>
+        <li>It can't make a view call to, or read the storage of, an arbitrary contract, such as a router's owner or facets.</li>
+        <li>It can't give the time of a past block.</li>
+        <li>It can't decode an argument that is a tuple, such as a swap's <code>beneficiary</code>, or show a simulation's logs or the arguments of its calls, so it can't say who a swap or exit pays.</li>
+        <li>It can't decode a call to a proxy with its implementation's ABI, or read a proxy's implementation and admin slots, as in <a class="mono" href="#r-c3f9a39d441f">0xc3f9a39d441f…</a> and <code>0xffa3c8072266…</code>, or resolve a diamond's facet ABI, as in <a class="mono" href="#r-ca755c0345b5">0xca755c0345b5…</a>.</li>
+      </ul>
+      The last four are candidates for the <code>add-evidence</code> skill.</li>
+    <li><strong>How these were run.</strong> Precedents were checked against the 70 rulings of upstream <code>main</code>'s corpus. The newer drafts use Etherscan through a configured API key; its listings are offchain, and the drafts label what the chain doesn't confirm. The Safe Transaction Service now has a key too, but still answered 429 at times; the drafts' facts come from runs that succeeded. Of the public Arbitrum RPCs, only Blast's served old state for <code>0x863d…</code>. For <a class="mono" href="#r-c3f9a39d441f">0xc3f9a39d441f…</a>, <code>arbot source fetch</code> read Circle's pages from an allowlist of developers.circle.com, www.circle.com, circle.com, github.com and raw.githubusercontent.com; each page is recorded with its URL, observation time and hash. github.com pages answered 403 from this session, so Circle's commit pages weren't read.</li>
+  </ul>
+</section>
+<footer>
+  <div>The Download buttons save a request’s draft ruling as a Markdown file, after you confirm. Each request ID above opens that request's full draft ruling, with its Charter quotations, material evidence, precedents and draft <code>context</code>. Links to addresses, transactions and blocks open Etherscan for Ethereum Mainnet, Arbiscan for Arbitrum One and Gnosisscan for Gnosis Chain. Precedent IDs link to the Council's ruling transaction.</div>
+  <div>Sentinel names are from the current participant set in the <a href="https://docs.safefoundation.org/safenet-aegis/governance/participant-selection#current-participant-set" target="_blank" rel="noopener">Safe Foundation's documentation</a>, observed 24 November 2026. An address outside that set shows without a name.</div>
+  <div>Every fact in these drafts comes from <code>arbot</code> output that the oversight agent checked, except where a draft names a gap.</div>
+</footer>
+</div>
+
+<div id="report-view" hidden>
+  <div class="report-bar">
+    <a class="nav" href="#docket">← Docket</a>
+    <span id="report-pill"></span>
+    <span class="rid" id="report-rid"></span>
+    <button type="button" class="dl" id="report-dl" hidden>Download</button>
+    <span class="spacer"></span>
+    <a class="nav" id="report-prev" href="#docket">‹ Previous</a>
+    <a class="nav" id="report-next" href="#docket">Next ›</a>
+  </div>
+  <article class="md" id="report-body"><p class="status">Loading the draft ruling…</p></article>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+(function () {
+  var REPORTS = {"c3f9a39d441f": "0xc3f9a39d441fff84a1e296ebc6d3bbe26188af4d760829996e489d078b295b73", "ca755c0345b5": "0xca755c0345b5141657774799a27e03030689f9e2783c34e11a064bc9f88d8ac2", "5b550c9844df": "0x5b550c9844dfccfcd6ad6059f706304c1f95fa54e8c2bc942e36c6c7d4e11f8f", "b6a14accebc0": "0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2", "9de12d44b816": "0x9de12d44b816ded0a0d3be9d7893d3aff8a81d96ed45b9b3547ac46fcdd9a283", "c79f18ff218f": "0xc79f18ff218f4a12a8144c7ef86e50a964798d27ff17ab114ccbf06c6d10ba2a", "230c37121788": "0x230c371217887198ab4122fad0a70b02b95f52d57a392c2606b5e202622fcb8b"};
+  var VERDICTS = {"c3f9a39d441f": ["insecure", "insecure"], "ca755c0345b5": ["open", "not accepted"], "5b550c9844df": ["secure", "secure"], "b6a14accebc0": ["secure", "secure"], "9de12d44b816": ["secure", "secure"], "c79f18ff218f": ["insecure", "insecure"], "230c37121788": ["secure", "secure"]};
+  var PRECEDENTS = {"0x013a069068db3f944269551962baaba19a86aa458f65e951cd3dfc319fc08646": "0x311e9dba0ac6f51ddd1d66dbae759263fc79ab56bc3f503cd19424d4253773f8", "0x0158644eacdf6487a242ae7cf0405e30ef33669b02cdd5cf7754dfcb50a7cd98": "0x292d59bb3250ff2bfaa7416516fb5df5a4e37d9dd0a7cf37b922296977a63526", "0x0263bd9a76793c3bdd19e1ac7718ba4646e190fc97661519bf20f41194f3e3c3": "0x8c9f43f692db7d4b251c81fb29edabd3c46931ebde397e7fd48279ab24f07a8c", "0x03320db4f5092ec2e73e9391419e853fd839d91fe3155edcc3d970fc9dcfc9bc": "0xcb63f537ed806c53cabac6671a6ec973a697752a166e7f753e8c3f3859dd088b", "0x05bf86ad3fef3996b6296152536f7fc3acb38674319cb42b7a91b92bcaf31cbc": "0x1bc3146467ac4cb98c0fe54c45eb0f768818254a1a68ae7625abf96f507b5966", "0x077791fe52b006b7440aaccb4240ee043a64862aa4dc299632905559541e08be": "0x63e3e9b619f74f8b7b70ac9d83774980599847d2d4f0ad22740faf3c1434fc43", "0x09090c33b08be94e518bbf141c3170a0ee4d10a15ff682853dfa026fb3f5e0c0": "0x8c7ecc62dccb491b385e7868140ae0948afeda92a88a8abbaf80778623c419d0", "0x0a3fa61708e054883ba28fcd115b083964c243bd02840d8798c770cbd06aea58": "0x85939bc683cb36a50b5c3bef1e7973722420de7d5c9f3e94921e56878f42789f", "0x0dc9a33f36a42eba7b46bacd4031c8a98719afac51094079703609f8618db977": "0xfa5c9dbac93284a5ff322c1c0b3f49200f2554366b7090cf6df3f553b2b9370d", "0x12e1aabb531225b4c273d3be11d0e5ed1b6227614ed63eaf5006e494f6083e1b": "0x40fd41c487e7acac5a971dd9f29595a8dc3c0f15d5b0f956c312abc440410a42", "0x19dd7cbdf2596e9f2c6d16a902a930d0d5b67a2a2f3e89f3e5e5d0ae561b2d5c": "0xeccfe6d7289bdd782c427a210625665d65fbbfc0d2af0886a3b9b31f23fca56c", "0x1db9eff8c9951ee49dd85acefa13932879fce698f059d162fbaeb7c42ec37a91": "0x82874a0f1a769f647346fa61326163fa284a1b04b8a9b14f9d39b5e812039975", "0x1fcf956366f2cbb8edda558c0d803c5adb8b00459f8a1e91a85e213d632282c8": "0x8c9f43f692db7d4b251c81fb29edabd3c46931ebde397e7fd48279ab24f07a8c", "0x266a0fe0dd9d80d2e8e922639f557433d72fa79a876a16e419fbb6d1be87690c": "0x913ea143db510916578bd56165eadf35648db01b1d61b3e91d3f6a5c44ea2114", "0x26eccf3e8d13579055012521da30f303af31d8c3ac2336dd24c92f54f808548f": "0x5a1e1567aece20be5dba12bfc83f579c973688e3c6549c9ec3d7e5f2118931df", "0x28ed8e742b7b0131f067a1b15a7308949e8fec7e51505069e2b610d4382f7580": "0x55e403ecb76803d20eff5b2b442fbca0e2c64196fff83bf3c5d398076561dde8", "0x298149bb3e95eb950dfb281185f338dcf91f1d3585ad9c6ec22ace33b668c7e3": "0xca8eceb4d395025590f3a36d9d2d745f190398ca9a5e7cb8f0941f1284cfffde", "0x2a00c4f75bcf131b8ef67f845e1c8b93e14ebf97814cc530fc1b8f65c192169a": "0x292d59bb3250ff2bfaa7416516fb5df5a4e37d9dd0a7cf37b922296977a63526", "0x2d0174daa69d7c4d9ad46dd6099e17f069a1f016ae4e797321fda98169e05898": "0xed6c1608ea4dc9332f57a0596bea61cb79bb54efb95a3d5b3e53d55d4283f9dd", "0x3296fc227b790dcc866b4d5060408027c725e6a8c60bc8f262e87c35d75586cd": "0x74257d214ed898952641a08535edf1d303bd4dc6c1a79bb0b5e63d802feb706a", "0x3d7428c4ae875e18f3ab0edf30709d4a3fc55d19fa7bfba86bc08284e27371cc": "0xcdf57ef54fca1e70f290458ae4089967ee22ddb42d370900e0d19e260623584c", "0x3d837c9edcb8ecb10692732311125853e606f75af1d560f546229546041f5d5f": "0x3cf438b679cd9038bdf9d253841f6fb95dab3c4148e183fedc9d7e439e22878f", "0x404a64609a4db2cb5d9e384ba95f8ea414e00a497c8b5bc4a784d8d1ee29bb9f": "0x8fe668fcb6803262dad337fec2a235f087fe3c6aa26003cc88af944b54bd29ab", "0x40af524ca5078185c1ad3d41b74abc04005355a00c0b7bd3c53b0234e7a27f36": "0xb3f7ce91a3873387ccb13ec5c2c4bbdee6c448245c208aff547a1532a60d5695", "0x46a105a5e885281abc0c81a742eed63a5377ad0045d5732349c4f07935501060": "0x99e84b0cb7085455cb730dbe09dd2f72efd214635149fd41d243dd1bfb22d4f8", "0x4e701ce5e706bcbb71b2647beefa775d170281bc3f1d6bfb1387639a3e88c25b": "0x67d99f320f2af51cf11c980c921f47176a1150a45ed7ca257c068b6296f97eb2", "0x4ede043bb8245cf9dea51cdcf844efbf7fc11e9be833257f65eab7c38c248cd5": "0xa4053717f4283d36698feb880dbca3bc251bf48f41a96fb5f1b60570b6b0a8f9", "0x515a478d670680921f1d3b292776e6c5dd370514d4a3e9edaaddc2875a8f47ba": "0x754b9bf7998febca79d3d631bfcb5adab9b1e8307bec531e808ca1bffb138139", "0x586a2ed7fc5cbbe9043a34fb9d9d81a7f46b66740a84767c8515b782b97cf6eb": "0x9e35d7512185505e7bf1696690668dd47bc83e78fe846cf3e7f401f701f2cde6", "0x5a5a248f863ab189d8170147aee52b8cb6203f592996ef19793e7c040165b31e": "0xa516dbcb827487f6ab76182172dee9a92fd56fb071ecc1f7e325fe66877f8f5c", "0x5d05c97126068fef0018afdb623304f6501e7e954dea42c0b8ec8aba8faa957d": "0x3d255899967bf7455885ba58f7aee304b58cb563b94d3672cb9d51a0ad715049", "0x5d7d0c00a4a573d86a1bd618d7e7516c2a36da7c7252facfe8fd0e327cf57ad1": "0x74257d214ed898952641a08535edf1d303bd4dc6c1a79bb0b5e63d802feb706a", "0x5f5ff7ee811ef6f20b8e31f4af26be86ffbfa382b5fee792406a006c3bf17340": "0xcbbd40a003c3ebc72db42c0334c6dcfb5323c5ff5212cae85ec91428e80a4031", "0x6652ef59f0d6407810cb3e7b9baead7722e2cfa4daa6f27a2dfc22b5eb58912b": "0x613ef8dd485b3ed5bcb9de105766aca7b2a3393b5f2c63abe0e2361740e798a3", "0x6814ad32bff9ca46b2f163901199b9e215a83a790f864f7b6626f12a1feb5650": "0x272b1f4c76789bcc43f1e2b9fde89e38d9550993d80a473807a0a91e674f0444", "0x6b655b88b3e9ea11cdeb69a34b375ad673ac3907670843acc8100c5974c838ed": "0x8c9f43f692db7d4b251c81fb29edabd3c46931ebde397e7fd48279ab24f07a8c", "0x6eedd07c9fdd32f3245c45ea98e435154b6e7df90c2743f5cdae1a04452b6064": "0x3d4433ad976d8be62c24fc840ed818ca3a6b1be07b504a75252cc5e18bb6d260", "0x82c7a6da326c2d42f853064fa863861fa21e3a7b32fed66de4eb48e231b56aa7": "0xab0ed2fa2e7f8e5fabbf7310e5a6d16cd717332002a051fbaa57c1781be0b885", "0x844fe527e82fbf88b70e05db4c487de8143ca5d3b97e2eca24f6348c4d894434": "0xbc1ba3009157c99cf2bf60486f14b1c6cacedaf8f9a8991374563cf08f292d43", "0x8581d6d577495cc447116df1b2757bf64bc3fa25474f2cd532173274769facac": "0x292d59bb3250ff2bfaa7416516fb5df5a4e37d9dd0a7cf37b922296977a63526", "0x85b8da91ee8cf81c01030962511b3628bcf9b674c066c6bf2e0d7b98ecf61124": "0x41a4896cdcf58ac184c1e1d37ada1cd4b1fc4236311061e98ea6e5e1faec59b1", "0x863d07a43e2ceaf3f2ffe84f37eaf9b3f5da36b0806bce181f3dd8b1f9073951": "0x74257d214ed898952641a08535edf1d303bd4dc6c1a79bb0b5e63d802feb706a", "0x863de17ab8e90819ae25a260eb5097297266f53292907711b37ff16c1f8eb612": "0x8a040791e54df4abed430ad19018b336433ba6fe319bddd0495b0bacd44b35f9", "0x8b83aa12d81c160fc8f1b2dd5af6e4f8032e61a6b648ff9e2cdb80f6570c3b2d": "0x63e3e9b619f74f8b7b70ac9d83774980599847d2d4f0ad22740faf3c1434fc43", "0x8fce822d95a8e36b3b87ee992c9fa07342011179c1dace7a96dcca812f6555b7": "0xeccfe6d7289bdd782c427a210625665d65fbbfc0d2af0886a3b9b31f23fca56c", "0x9498ad7a1d1bf65b7c17cfcf118f5186104087c0513b6c77824430fb94ee8381": "0x05110a69cff5c5a7cce4f50fcab52c45d67bc5e32b4b3ede245d1928534a44ba", "0x94f0cf5cfe194c099da893cda127f4703eb35c25bafbd30994e33dca22538486": "0xb714943fa40b6c5397894705389be8ab002ba80c420825c873d9e1cade26a9b9", "0x97e39ea33331013a0d723d686a4a065499382fe3f26abd44c4e9f1bb68c1955f": "0xd71e6db739e003ede4fdfe1d03ae4979892aa46894dbad1da477cb7292943cc9", "0x98b1cf86b6b7287eb40024a8b8640f8785d220490a188f7b508488e3747311d0": "0xb714943fa40b6c5397894705389be8ab002ba80c420825c873d9e1cade26a9b9", "0x998b9630ee776a1fd86e754653d303e9819fdf36a5cde274c56c61cfc4d0319f": "0x272b1f4c76789bcc43f1e2b9fde89e38d9550993d80a473807a0a91e674f0444", "0x9f7ccd783679d470c235a40732f5e94f82d46e972f06a844a7c4f01f6ae140c5": "0xfd7abe56e6eb7936072e7ae53e59d668b8ac976407fe431269ea8959ed7393b4", "0x9f9b950888156e986d957bdd7d110fa5cfa0cd67af2694c70af4b7cbc2c5d9d8": "0x42001af72f271faf370a6ebf45ad2e17fe3454c5c54f1c8a2fc8f663d3d859fa", "0xa049284bbb5473c8994e5160c9006c60a4d651545b8d09990581f6d92d1b0f27": "0x106cd7a664f71fb84d29310ea197004dfd32131c66b7b57d2e5c823551cdba68", "0xa1d41dbda94d48dff2943eedb6e02bf63935778b8069e616c1baa70b5903469e": "0x04d91784f5a7713db9665688544cfedd858b5743cdcf7a5c86593db708359d26", "0xa2e204cf4cfd5dc85a9a268e78307027255ec72fd5436775b4e87dae2861386c": "0x10d03e337ee78ec9bc4e2138fb51c99110e76392c9b88832dad6de8c5d857732", "0xa350b558b805de0b500810ead815c7d4d74af96f8ba06b32ec5eed03929aca74": "0xe3ec8b4e05b7ed29d137f8f16e4016a6ce772447913bc0237df0ce0680465391", "0xa7682c0359629555e3e5166cd603cc18b00e7d4804b845f60ece8627f92023ea": "0x05110a69cff5c5a7cce4f50fcab52c45d67bc5e32b4b3ede245d1928534a44ba", "0xac006728f28bb197ecfb62c03399dd82ebcdcc67738492c835a0cf9b46b32f7b": "0xb714943fa40b6c5397894705389be8ab002ba80c420825c873d9e1cade26a9b9", "0xac1e39678da522567017855de0fab2f49ac0b34b871ed0b49aabdde50e13c1d7": "0x05110a69cff5c5a7cce4f50fcab52c45d67bc5e32b4b3ede245d1928534a44ba", "0xad61d6599473d771a227ae6a4d675faef10478e1eeb4c618d54b171711d74701": "0xc4ddfcd330e4bd0f66a1b84c149435ecc96562c7011b7bc0dd1cb773288eb898", "0xb2aaafd43fb765f57ce6e0bced137080a4820faad4fb4d1e0e6a5499c1a5face": "0x74257d214ed898952641a08535edf1d303bd4dc6c1a79bb0b5e63d802feb706a", "0xb839c64408975c6ca5848b5e28bd95c2b82b0a28997404b4f694099726eeca1f": "0xe8bae46b0822bc87c3d70091d724e772dcc341a087827e48678a34019ef93314", "0xb91fb7486e245df59ce6256bd3b27f7e271a90f59a978eb6426373f68e3504bf": "0x090e16cc4e2eb6af74b63e60de4bad30d189a45e306ff5480afc97b9605c58ed", "0xc232037c7ebbd57c6b3639c6025044acfeb019da912206cd1df47382d66d721d": "0x45d2f1b1e652d45cca49cea555464f69d18efbeb72ffff1fe17172f52fbb777b", "0xc5f628b1f456be6de95ed3f729547dca96ba88a1acfa08478532d435252cb396": "0xbd18377e7d541fbe4b0522c59ba166859b2b1cada0613aa68f9c36de244bed5c", "0xca4239c7925e35172ebec87941c76f61d50fdd57eef0b00d49a468ee040e1fcd": "0x99cd2fb19ee9766e3e8ca00240646aab7e0fa8d8004f930c065fc72eef47cba0", "0xcbfadf6b9595bdd5140712ca54bc13921d8ea8b587e9bd2522110b6ca6d2967b": "0x292d59bb3250ff2bfaa7416516fb5df5a4e37d9dd0a7cf37b922296977a63526", "0xcde6362b44e1e59a8c3d38808c0aaa5b3568aba5cc1ba7d49517da60fe5a45dc": "0x7b9174c924e7f23bc51d362dd8569340dd429d7d2aeaa66fc36688d6e83c373c", "0xce3b54488bb44619c7b5d6deee37837b0c0a7d3c3e5a6ce47c1bd7f6bf8fc41e": "0x71525797aa8e613c2f7fb7b8d3db9e6dffd6a98dcc8d3ad7c0a40fa2dcec4367", "0xcea5de6feb9aa1dc03802df6f35fd9b6262c72da1602a23328ab8b2c61f1e6e8": "0xeccfe6d7289bdd782c427a210625665d65fbbfc0d2af0886a3b9b31f23fca56c", "0xd0040a42d9ff1cb18e53ccb27acf7e79022eb36f052ee0d731c05db040c675a9": "0x11d06867a99aed612dabc9ecaeac9e11aadc76c07b34772084e6208f6f046046", "0xd39dc3a746b99025aea3c2b72d8a99e22fc56b23f35bbc870c457a70d7a5faf4": "0x74257d214ed898952641a08535edf1d303bd4dc6c1a79bb0b5e63d802feb706a", "0xe10abd9ef52e01e19a9e4604f1d3cec02e334a443c57ac2d3c4dc5e9ab1ebccf": "0x9869098a7d0ea6479fe9368341dedbedc251833acd5348ed3982dbdd7205d6ad", "0xe7f55a3d7ae76f57dea242e5c81a2b5ba38a949963f2368aac163e748c9295c2": "0xb9e5d42e2e499ac8e09cc339b7b5d0c83b0946ab62217b2cfc918c9177a7e86f", "0xeb623117ee4cadbf13383747774b5e44532dba26f807a302bd51399c6e3f6289": "0x078abc007299d5c3ec95f68ad053df83fc3b58166d18ab0aab0328f4fc7a0840", "0xedc790eff7b7bfe61d5605fc06afffe886650da4a3660ec5dfc9a006a68bbdf4": "0xf1123598c1c832bce039fc0dcda97e9a23cda38e2438a90cbdad76d11475b543", "0xf5bb310767f28db3282c4ce3670da5a6ae9b9630d66a31b3b5a0056f5466e1d4": "0xeccfe6d7289bdd782c427a210625665d65fbbfc0d2af0886a3b9b31f23fca56c", "0xf7678b52e8cb1d267d94f0c6c70d42f018b5fcccf373a74a6c8c0d4ea0110cff": "0x973c6c2f35d2123f0aaa2064772be0eccdc3bbd054ea8fca9f3772e99dce21dd", "0xf8a4d29019bef4fffac973bdb07bde83bb8b5275a6b35c1cbe420ea0d7e4e7ab": "0x74257d214ed898952641a08535edf1d303bd4dc6c1a79bb0b5e63d802feb706a", "0xfdc0b5eda404ade903eee60683a607f72577547c298ef96dccfc98edb797452e": "0x9ec5e8d1b549b8cc30c1d593254dfc19ab1c92de41fec891cc85a910fb0e09f3", "0xffa3c8072266bdf3981cb0de27f5684d9b9459c3e4d02231713e32a9af911ddc": "0x73af512787dbf47fd6e1d3a3c40b27d1a6e65a130b828cc97e065d62ea163afb"};
+  var EXPLORERS = {"c3f9a39d441f": ["https://etherscan.io", "Etherscan"], "ca755c0345b5": ["https://etherscan.io", "Etherscan"], "5b550c9844df": ["https://etherscan.io", "Etherscan"], "b6a14accebc0": ["https://etherscan.io", "Etherscan"], "9de12d44b816": ["https://etherscan.io", "Etherscan"], "c79f18ff218f": ["https://etherscan.io", "Etherscan"], "230c37121788": ["https://etherscan.io", "Etherscan"]};
+  var SENTINELS = {"0x101d59dbb8c5e70f45d52634f23800fca4fbe031": "OpenCover", "0x0637ccf4b63df46265cf4afcd7b0c9d06b98c3ca": "IntentGuard", "0xc84a0928632382e75c543acced101b9525027362": "BlockSec", "0x6d081448c04d9ef7cf8ecf54207b1931ecc25312": "Candide"};
+  var ORDER = Object.keys(REPORTS);
+  var docket = document.getElementById("docket");
+  var view = document.getElementById("report-view");
+  var body = document.getElementById("report-body");
+  var cache = {};
+
+  function slug(text) {
+    return text.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
+  }
+
+  function explorerLink(href, text, title) {
+    var link = document.createElement("a");
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    if (title) link.title = title;
+    link.className = "mono";
+    link.textContent = text;
+    return link;
+  }
+
+  // Links a code span that holds a request ID of the docket, a corpus precedent, or an Ethereum address.
+  function linkCode(code) {
+    if (code.closest("a, pre")) return;
+    var text = code.textContent.trim();
+    var m = /^0x([0-9a-fA-F]{8,64})\u2026?$/.exec(text);
+    if (!m) return;
+    var hex = m[1].toLowerCase();
+    var target = null;
+    if (hex.length === 40) {
+      // The fee token lives on Gnosis Chain, whatever the Safe's chain.
+      var ex = hex === "2a22f9c3b484c3629090feed35f17ff8f88f76f0" ? ["https://gnosisscan.io", "Gnosisscan"]
+        : (EXPLORERS[current] || ["https://etherscan.io", "Etherscan"]);
+      target = explorerLink(ex[0] + "/address/0x" + hex, text, ex[1]);
+    } else {
+      var docketHit = ORDER.filter(function (d) { return REPORTS[d].slice(2).indexOf(hex) === 0; });
+      if (docketHit.length === 1 && docketHit[0] !== current) {
+        target = document.createElement("a");
+        target.href = "#r-" + docketHit[0];
+        target.className = "mono";
+        target.textContent = text;
+      } else {
+        var precHits = Object.keys(PRECEDENTS).filter(function (id) { return id.slice(2).toLowerCase().indexOf(hex) === 0; });
+        if (precHits.length === 1) {
+          target = explorerLink("https://gnosisscan.io/tx/" + PRECEDENTS[precHits[0]], text, "Council ruling transaction");
+        }
+      }
+    }
+    if (target) code.replaceWith(target);
+  }
+
+  function enhance() {
+    body.querySelectorAll("h1, h2, h3, h4").forEach(function (h) { h.id = "s-" + slug(h.textContent); });
+    body.querySelectorAll("a[href]").forEach(function (link) {
+      var href = link.getAttribute("href");
+      if (href.charAt(0) === "#") {
+        link.addEventListener("click", function (e) {
+          var heading = document.getElementById("s-" + href.slice(1));
+          if (heading) { e.preventDefault(); heading.scrollIntoView(); }
+        });
+      } else {
+        link.target = "_blank";
+        link.rel = "noopener";
+      }
+    });
+    body.querySelectorAll("table").forEach(function (table) {
+      var wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+    body.querySelectorAll("code").forEach(linkCode);
+    body.querySelectorAll('a[href*="/address/"]').forEach(function (link) {
+      var m = /\/address\/(0x[0-9a-fA-F]{40})/.exec(link.getAttribute("href"));
+      var name = m && SENTINELS[m[1].toLowerCase()];
+      if (!name || (link.nextSibling && link.nextSibling.className === "sentinel-name")) return;
+      var tag = document.createElement("span");
+      tag.className = "sentinel-name";
+      tag.textContent = " " + name;
+      link.parentNode.insertBefore(tag, link.nextSibling);
+    });
+  }
+
+  var current = null;
+
+  function loadReport(id) {
+    if (cache[id]) return Promise.resolve(cache[id]);
+    return fetch("reports/" + id + ".md")
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+      .then(function (md) { cache[id] = md; return md; });
+  }
+
+  var downloads = null;
+
+  function download(button, id) {
+    if (!downloads) return;
+    var label = button.textContent;
+    button.disabled = true;
+    button.textContent = "Preparing\u2026";
+    loadReport(id)
+      .then(function (md) {
+        button.textContent = "Confirm in dialog";
+        return downloads.save({ filename: "safenet-draft-ruling-" + REPORTS[id] + ".md", data: md });
+      })
+      .then(function () { button.textContent = "Saved"; })
+      .catch(function (err) {
+        var code = err && err.code;
+        if (code === "declined") button.textContent = label;
+        else if (code === "rate_limited") button.textContent = "Try again";
+        else if (code === "unavailable" || code === "not_granted" || code === "capability_disabled" || code === "capability_removed") { button.hidden = true; }
+        else button.textContent = "Failed, try again";
+      })
+      .then(function () {
+        button.disabled = false;
+        if (button.textContent === "Saved") setTimeout(function () { button.textContent = label; }, 2500);
+      });
+  }
+
+  document.addEventListener("click", function (e) {
+    var button = e.target.closest("button.dl");
+    if (!button) return;
+    var id = button.id === "report-dl" ? current : button.getAttribute("data-report");
+    if (id) download(button, id);
+  });
+
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("downloads").then(function (ns) {
+      downloads = ns;
+      if (ns) document.querySelectorAll("button.dl").forEach(function (b) { b.hidden = false; });
+    }).catch(function () {});
+  }
+
+  function showReport(id) {
+    current = id;
+    docket.hidden = true;
+    view.hidden = false;
+    var i = ORDER.indexOf(id);
+    var prev = document.getElementById("report-prev");
+    var next = document.getElementById("report-next");
+    prev.href = i > 0 ? "#r-" + ORDER[i - 1] : "#docket";
+    prev.textContent = i > 0 ? "‹ 0x" + ORDER[i - 1] : "‹ Docket";
+    next.href = i < ORDER.length - 1 ? "#r-" + ORDER[i + 1] : "#docket";
+    next.textContent = i < ORDER.length - 1 ? "0x" + ORDER[i + 1] + " ›" : "Docket ›";
+    var pill = document.getElementById("report-pill");
+    pill.className = "pill " + VERDICTS[id][0];
+    pill.textContent = VERDICTS[id][1];
+    document.getElementById("report-rid").textContent = REPORTS[id];
+    window.scrollTo(0, 0);
+    var render = function (md) {
+      if (current !== id) return;
+      body.innerHTML = DOMPurify.sanitize(marked.parse(md));
+      enhance();
+    };
+    if (cache[id]) { render(cache[id]); return; }
+    body.innerHTML = '<p class="status">Loading the draft ruling…</p>';
+    loadReport(id)
+      .then(render)
+      .catch(function () {
+        if (current === id) body.innerHTML = '<p class="status">This draft ruling didn’t load. Go back to the docket and select the request again.</p>';
+      });
+  }
+
+  function route() {
+    var h = location.hash.slice(1);
+    if (h.indexOf("r-") === 0 && REPORTS[h.slice(2)]) {
+      showReport(h.slice(2));
+    } else {
+      current = null;
+      view.hidden = true;
+      docket.hidden = false;
+    }
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+

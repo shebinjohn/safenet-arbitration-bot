@@ -1,0 +1,80 @@
+{
+  "id": "0x9de12d44b816ded0a0d3be9d7893d3aff8a81d96ed45b9b3547ac46fcdd9a283",
+  "oracle": "0x4f61b8832978e83b80d69551aef07557dbe41d03",
+  "charter": "charter.safenet-gov.eth",
+  "feeToken": {
+    "address": "0x2a22f9c3b484c3629090feed35f17ff8f88f76f0",
+    "symbol": "USDC.e",
+    "decimals": 6
+  },
+  "state": "FROZEN",
+  "terms": {
+    "sponsor": "0x1f992a6d25be601af531f6f762afee8cc479c38c",
+    "bond": 800000000,
+    "slashAmount": 400000,
+    "daoFeeShare": 0,
+    "commitDeadline": 49572912,
+    "revealDeadline": 49572918
+  },
+  "fee": 400000,
+  "proposal": {
+    "consensus": "0xc855761d619f6002923507ce68b84d7689c2aa96",
+    "block": 49572906,
+    "time": "2026-12-02T01:19:25Z",
+    "ethereumBlock": 26539101,
+    "ethereumBlockTime": "2026-12-02T01:19:23Z",
+    "safeBlock": 26539101,
+    "safeBlockTime": "2026-12-02T01:19:23Z",
+    "txHash": "0x1fe58949088314a89dd1c85de0c8a8f79be0d95f398a15213dc6e810ac9c2a7b",
+    "epoch": 34425,
+    "oracleData": "0x",
+    "safeTxHash": "0xd52b480b4807ab2a4a01c97075bae98b16b359a48a403d60c0c855ae83730aa8",
+    "transaction": {
+      "chainId": 1,
+      "safe": "0x93a42bdc51bece00a2f31c744fceb4956c4b6f76",
+      "to": "0x4a666f96fc8764181194447a7dfdb7d471b301c8",
+      "value": 634348021318319,
+      "data": "0x",
+      "operation": "CALL",
+      "safeTxGas": 0,
+      "baseGas": 0,
+      "gasPrice": 0,
+      "gasToken": "0x0000000000000000000000000000000000000000",
+      "refundReceiver": "0x0000000000000000000000000000000000000000",
+      "nonce": 8
+    }
+  },
+  "votes": [
+    {
+      "sentinel": "0xc84a0928632382e75c543acced101b9525027362",
+      "bond": 800000000,
+      "vote": "DENIED",
+      "reason": "R-4.3",
+      "rules": [
+        "R-4.3"
+      ]
+    },
+    {
+      "sentinel": "0x101d59dbb8c5e70f45d52634f23800fca4fbe031",
+      "bond": 800000000,
+      "vote": "APPROVED",
+      "reason": "",
+      "rules": []
+    },
+    {
+      "sentinel": "0x6d081448c04d9ef7cf8ecf54207b1931ecc25312",
+      "bond": 800000000,
+      "vote": "APPROVED",
+      "reason": "",
+      "rules": []
+    }
+  ],
+  "disputedRules": [
+    "R-4.3"
+  ],
+  "arbitration": {
+    "frozenBlock": 49572913,
+    "deadline": 50056753,
+    "outcome": "pending"
+  }
+}

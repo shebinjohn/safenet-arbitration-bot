@@ -1,0 +1,715 @@
+{
+  "request": "0xca755c0345b5141657774799a27e03030689f9e2783c34e11a064bc9f88d8ac2",
+  "disputedRules": [
+    "R-4.3"
+  ],
+  "playbooks": [
+    "proposal-status",
+    "value-recipient"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "fact": "The request is FROZEN, for the Safe 0x2b33c1ab1fcd2b5f29bb7306ca5f1919ae06fa39 on chain 1, with safeBlock 26526868 (2026-11-30T08:22:59Z), oracleData 0x (no protocol-recorded purpose), Safe transaction hash 0xb01cc3fe0d37caf0741db60cc41208729b6fea2a4fd2282cdcc952483551f5f4, nonce 53. Only sentinel 0x6d081448c04d9ef7cf8ecf54207b1931ecc25312 denied, citing R-4.3 (a lead).",
+      "rules": [
+        "R-4.3",
+        "§ 2.11",
+        "§ 2.14"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "request.json (arbot info -json)"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F2",
+      "fact": "The Safe is a 1.3.0 proxy with singleton 0x3e5c63644e683549055b9be8653de26e0b4cd36e (1.3.0+L2); 5 owners, threshold 2, nonce 53, no modules, no guard.",
+      "rules": [
+        "R-4.3"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -json -abi -request-file .msgboard/ca755c0345b5/request.json; arbot safe -json -request-file .msgboard/ca755c0345b5/request.json"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F3",
+      "fact": "The transaction is a DELEGATECALL (value 0, gasPrice 0, no refund) to MultiSendCallOnly 1.3.0 at 0x40a2accbd92bca938b02010e17a5b8929b49130d with two batched calls: approve(spender 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae, 1000000000) on 0xdac17f958d2ee523a2206206994597c13d831ec7, then a call with value 0 and selector 0x4c279d6b (1444 bytes of data) to 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae, which arbot calls does not decode.",
+      "rules": [
+        "R-4.3",
+        "§ 2.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -json -abi -request-file .msgboard/ca755c0345b5/request.json"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F4",
+      "fact": "The token 0xdac17f958d2ee523a2206206994597c13d831ec7 claims name Tether USD, symbol USDT, decimals 6, total supply 80284169409652753; the Safe's balance is 37282238265 and its allowance to 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae is 0.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -spender 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae -request-file .msgboard/ca755c0345b5/request.json 0xdac17f958d2ee523a2206206994597c13d831ec7"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F5",
+      "fact": "The approved amount 1000000000 is below the Safe's balance 37282238265 and is not the maximum uint256.",
+      "rules": [
+        "R-4.3"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F3",
+          "F4"
+        ]
+      },
+      "chainId": 1,
+      "block": null,
+      "blockTime": ""
+    },
+    {
+      "id": "F6",
+      "fact": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae has code (hash 0x828f8a0694bfba25c80a406283f149d701cdc944acbbc18b57315cf157db9220, size 5176), is not a § 2.1 contract, and has nonce 1.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file .msgboard/ca755c0345b5/request.json 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F7",
+      "fact": "Sourcify verified 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae as src/LiFiDiamond.sol:LiFiDiamond (exact_match, compiler 0.8.17+commit.8df45f5f, verified 2025-06-20T18:18:15Z); its ABI has no functions, a payable fallback and a payable receive.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot signatures -json -request-file .msgboard/ca755c0345b5/request.json 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-11-30T09:03:45Z",
+        "reliability": "Sourcify's verified runtime code matches the account's code at safeBlock, which arbot signatures checks; the name is Sourcify's record"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F8",
+      "fact": "Etherscan reports 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae created by 0x11f11121df7256c40339393b0fb045321022ce44 in transaction 0x016d94901938295e09d54e0c83782d298b1ad1f08352c0a229a2029ee4407151, block 15788692 (2022-10-20T10:23:47Z), confirmed onchain (receipt, sender, no code before, code at the block).",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer creation -json -request-file .msgboard/ca755c0345b5/request.json 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+        "url": "https://api.etherscan.io/v2/api?action=getcontractcreation&apikey=REDACTED&chainid=1&contractaddresses=0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE&module=contract",
+        "observedAt": "2026-11-30T09:04:35Z",
+        "reliability": "creation confirmed onchain by arbot (confirmedOnchain true)"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F9",
+      "fact": "Etherscan lists 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae as verified, named LiFiDiamond, a proxy with implementation 0x02db8a1c2170aee6cd17715ecd1c567c9b296e2c as of observation, not as of the block; not confirmed onchain.",
+      "rules": [
+        "R-4.3",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer source -json -request-file .msgboard/ca755c0345b5/request.json 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+        "url": "https://api.etherscan.io/v2/api?action=getsourcecode&address=0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE&apikey=REDACTED&chainid=1&module=contract",
+        "observedAt": "2026-11-30T09:04:55Z",
+        "reliability": "a second source next to Sourcify; its record isn't confirmed onchain and is of the observation time"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F10",
+      "fact": "The simulation of the whole transaction at safeBlock succeeds (method simulateAndRevert, top frame reverts by design) with 23 frames and no created contract: the Safe delegate calls MultiSendCallOnly, which calls the token's approve (selector 0x095ea7b3) and 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae (0x4c279d6b); the diamond delegate calls 0x04e051d8e3627a79785f8e210b1d61a877aa737a (0x4c279d6b), which calls transferFrom (0x23b872dd) on the token, then 0xde2b920506ee931a6a2abdf566526220214fbbae (0x332d746b, which calls transferFrom twice), then 0xe226e4825cb215abafad98fdd400583eab6a594f (0xf4371f63, which calls transferFrom once). No frame sends native value. The trace shows no arguments or logs, so not who receives the tokens.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot simulate -json -all -trace -request-file .msgboard/ca755c0345b5/request.json"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F11",
+      "fact": "The facet 0x04e051d8e3627a79785f8e210b1d61a877aa737a (code hash 0xee8199c730a402fcf233e130b0054fbfa02cde30def0da53187f0dd2c4fa36d0, size 9117) is verified by Sourcify as src/Facets/LayerSwapFacet.sol:LayerSwapFacet (compiler 0.8.29+commit.ab55807c, verified 2026-07-15T13:00:10Z); selector 0x4c279d6b is swapAndStartBridgeTokensViaLayerSwap with tuple arguments (bridge data, swap data array, LayerSwap data), 0xee9e98e0 is startBridgeTokensViaLayerSwap, 0xb48fae2f is LAYERSWAP_DEPOSITORY().",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot signatures -json -request-file .msgboard/ca755c0345b5/request.json 0x04e051d8e3627a79785f8e210b1d61a877aa737a",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x04E051D8e3627A79785f8E210B1d61A877AA737A?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-11-30T09:03:48Z",
+        "reliability": "Sourcify's verified runtime code matches the account's code at safeBlock, which arbot signatures checks"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F12",
+      "fact": "Etherscan reports the facet 0x04e051d8e3627a79785f8e210b1d61a877aa737a created by 0xb05e63458a51731aad26bdcd6e12246330e6095f in transaction 0x639bd2d0a31151489610253f8b626274015240f95f0bec5aefc13dbf835b15ac, block 25538213 (2026-07-15T12:59:59Z), confirmed onchain.",
+      "rules": [
+        "R-4.3",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer creation -json -request-file .msgboard/ca755c0345b5/request.json 0x04e051d8e3627a79785f8e210b1d61a877aa737a",
+        "url": "https://api.etherscan.io/v2/api?action=getcontractcreation&apikey=REDACTED&chainid=1&contractaddresses=0x04E051D8e3627A79785f8E210B1d61A877AA737A&module=contract",
+        "observedAt": "2026-11-30T09:04:41Z",
+        "reliability": "creation confirmed onchain by arbot (confirmedOnchain true)"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F13",
+      "fact": "0xde2b920506ee931a6a2abdf566526220214fbbae has code (hash 0x99a76627aece8903612e0246c10f13a46e511a0a074d9a4e68987a28c78ebd52, size 4185) and 0xe226e4825cb215abafad98fdd400583eab6a594f has code (hash 0xe2c5b091f98ff37764289b288afff06c0603e81a35cf4e55af17526838228831, size 3876); neither is a § 2.1 contract or an ERC-20 token. Their code was not examined.",
+      "rules": [
+        "R-4.3"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file .msgboard/ca755c0345b5/request.json <address>"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F14",
+      "fact": "No GitHub reference for the facet's code was searched: no github.token is configured (not adverse).",
+      "rules": [
+        "R-4.3",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot source github -json -request-file .msgboard/ca755c0345b5/request.json 0x04e051d8e3627a79785f8e210b1d61a877aa737a"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F15",
+      "fact": "The Safe executed nonces 0 to 52 up to safeBlock; the history is complete (no missing nonces, no rejected executions). The Safe was created in block 21680218 (2025-01-22T13:06:11Z), transaction 0x1b5d9ee2df117093c23299e0e05de3e8653a82ba4af73f695a72ad20aad89db5, factory 0xa6b71e26c5e0845f74c812102ca7114b6a896ab2.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot executions -all -calls -abi -json -request-file .msgboard/ca755c0345b5/request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-11-30T09:02:31Z",
+        "reliability": "each execution confirmed onchain by its receipt and the Safe's logs"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F16",
+      "fact": "11 earlier executions batch an approve of spender 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae followed by a call to it: nonces 23, 24, 25, 26, 28, 29, 41, 46, 47, 49 and 52 (blocks 24650189 to 26298681); nonces 46 (0x594b29f06f3e6885eef2e0fb25358c10cce9959d429883b1c65e29e65440a514) and 49 (0x183e8ef5f065aeffb4544577868ba0397cfbdd55496a41cf991c6abf16906b20) call selector 0x4c279d6b with 1444 bytes of data and value 0 after approving 500000000 of 0xdac17f958d2ee523a2206206994597c13d831ec7; nonces 47 and 52 call selector 0xee9e98e0 (800000000 of 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 and 1000000000 of 0xdac17f958d2ee523a2206206994597c13d831ec7). All succeeded. Source reported by arbot for these executions: `event`, the Safe's own SafeMultiSigTransaction log, so onchain; the Safe Transaction Service (https://api.safe.global/tx-service/eth, offchain) only names the blocks to read.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot executions -all -calls -abi -json -request-file .msgboard/ca755c0345b5/request.json"
+      },
+      "chainId": 1,
+      "block": 26298681,
+      "blockTime": "2026-10-29T13:25:11Z"
+    },
+    {
+      "id": "F17",
+      "fact": "The Safe's ERC-20 transfers out to 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae are in the same transactions as the 11 executions of F16; the service lists 39 transfers out, in 37 blocks, 0 unmatched.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot transfers -all -json -request-file .msgboard/ca755c0345b5/request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-11-30T09:02:57Z",
+        "reliability": "the service names the blocks; the transfers are read from the logs onchain"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F18",
+      "fact": "None of the 25 transfers into the Safe (service lists 25, 24 blocks, 0 unmatched) is in a transaction of the 11 executions of F16, or from 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot transfers -all -in -json -request-file .msgboard/ca755c0345b5/request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-11-30T09:03:08Z",
+        "reliability": "the service names the blocks; the transfers are read from the logs onchain"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F19",
+      "fact": "In the transactions of nonces 46, 49, 47 and 52, the token logged a transfer from the Safe to 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae of the approved amount, then transfers out of it: in nonces 46 and 49, 175000 to 0xc06ebbefd94032b85424d51906e2a335efae264b, 325000 to 0xa34617a9579ab4f85772c4940f2fcf90555e5e56 and 499500000 to 0x2fc617e933a52713247ce25730f6695920b3befe; in nonce 47, 800000000 to 0x2fc617e933a52713247ce25730f6695920b3befe; in nonce 52 (0x2043e29178d1d49497c5b2e6d8cd5ffe855e24f8967e43130897f3d1157a5cfe), 1000000000 to 0x2fc617e933a52713247ce25730f6695920b3befe. The nonce 52 transaction also has a log from 0x781388759eacb9892f60d77d9a99c9be2f7f4ada (log index 1435), before the Approval, that arbot doesn't decode. No token transfer went to the Safe in any of the four.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot events -json -request-file .msgboard/ca755c0345b5/request.json <transaction hash of nonce 46, 49, 47, 52>"
+      },
+      "chainId": 1,
+      "block": 26298681,
+      "blockTime": "2026-10-29T13:25:11Z"
+    },
+    {
+      "id": "F20",
+      "fact": "0x2fc617e933a52713247ce25730f6695920b3befe has no code, nonce 634884, balance 377364071218027349 wei; 0xc06ebbefd94032b85424d51906e2a335efae264b has no code, nonce 27514; 0xa34617a9579ab4f85772c4940f2fcf90555e5e56 has no code, nonce 411.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file .msgboard/ca755c0345b5/request.json <address>"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F21",
+      "fact": "Over the Safe's complete history, no execution calls or pays 0x2fc617e933a52713247ce25730f6695920b3befe directly and the Safe has no listed transfer to or from it; the Safe's tokens reached it only through 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae in the four executions of F19.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F15",
+          "F17",
+          "F18",
+          "F19"
+        ]
+      },
+      "chainId": 1,
+      "block": null,
+      "blockTime": ""
+    },
+    {
+      "id": "F22",
+      "fact": "The proposal's trace (F10) has two `transferFrom` frames from 0xde2b920506ee931a6a2abdf566526220214fbbae (frames 14, 15) and a last one from 0xe226e4825cb215abafad98fdd400583eab6a594f (frame 22). The nonce 46 and 49 executions have the same top-level selector 0x4c279d6b and data size 1444 (F16), and their logs (F19) show two fee transfers (175000 and 325000, from 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae) and a transfer of 499500000 to 0x2fc617e933a52713247ce25730f6695920b3befe. That is consistent with the structure of the proposal's trace, but no trace of nonces 46 or 49 was collected: `arbot executions -all -calls -abi` lists only their batched calls (an approve, then the call to 0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae), not the inner calls, so the inner calls are known only from the logs. The proposal's trace shows neither the recipients nor the amounts of its `transferFrom` frames. The approved amount of the proposal, 1000000000, equals that of nonce 52.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F10",
+          "F16",
+          "F19"
+        ]
+      },
+      "chainId": 1,
+      "block": null,
+      "blockTime": ""
+    },
+    {
+      "id": "F23",
+      "fact": "Facet 0x04e051d8e3627a79785f8e210b1d61a877aa737a (offchain, Sourcify, `src/Facets/LayerSwapFacet.sol`, exact_match, same contract as F11): `swapAndStartBridgeTokensViaLayerSwap(_bridgeData, _swapData, _layerSwapData)` ends in `_startBridge`, which for a sendingAssetId that is not the native asset calls `LibAsset.maxApproveERC20(IERC20(_bridgeData.sendingAssetId), LAYERSWAP_DEPOSITORY, _bridgeData.minAmount)` and then `ILayerSwapDepository(LAYERSWAP_DEPOSITORY).depositERC20(_layerSwapData.requestId, _bridgeData.sendingAssetId, _layerSwapData.depositoryReceiver, _bridgeData.minAmount)`. The `depositoryReceiver` field of the third tuple (`LayerSwapData`) is therefore the receiver passed to the depository on the source chain. The source's comment says it is a whitelisted address that the depository forwards the deposited funds to on the source chain, supplied by the LI.FI backend per call, and distinct from `bridgeData.receiver`, which it calls the final recipient on the destination chain. In this file `bridgeData.receiver` is only hashed into the signed payload and compared with `NON_EVM_ADDRESS` (for the non-EVM event), and the facet does not transfer tokens to it on the source chain.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -json -request-file .msgboard/ca755c0345b5/request.json 0x04e051d8e3627a79785f8e210b1d61a877aa737a",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x04E051D8e3627A79785f8E210B1d61A877AA737A?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-30T09:10:12Z",
+        "reliability": "Sourcify's verified runtime code matches the account's code at safeBlock (arbot contract-source fails otherwise); the source files are what Sourcify recorded, compiled into that code"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F24",
+      "fact": "Facet 0x04e051d8e3627a79785f8e210b1d61a877aa737a (offchain, Sourcify, `src/Facets/LayerSwapFacet.sol`): the call reverts with `InvalidCallData` if `depositoryReceiver` or `refundRecipient` is the zero address, and with `InvalidSignature` unless the EIP-712 signature in `LayerSwapData.signature` over a payload that includes `transactionId`, `minAmount`, `bridgeData.receiver`, `requestId`, `depositoryReceiver`, `refundRecipient`, `nonEVMReceiver`, `destinationChainId`, `sendingAssetId` and `deadline` recovers to the immutable `BACKEND_SIGNER`, and with `SignatureExpired` after the `deadline`. `refundRecipient` is documented as the address that receives pre-swap leftovers and excess native currency. The parameters that choose a source-chain destination are `depositoryReceiver` (tokens, via the depository) and `refundRecipient` (leftovers); the facet's checks tie both to a backend signature. `BACKEND_SIGNER`'s value is not reported by arbot.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -json -request-file .msgboard/ca755c0345b5/request.json 0x04e051d8e3627a79785f8e210b1d61a877aa737a",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x04E051D8e3627A79785f8E210B1d61A877AA737A?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-30T09:10:12Z",
+        "reliability": "Sourcify's verified runtime code matches the account's code at safeBlock (arbot contract-source fails otherwise); the source files are what Sourcify recorded, compiled into that code"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F25",
+      "fact": "Facet 0x04e051d8e3627a79785f8e210b1d61a877aa737a (offchain, Sourcify, `src/Facets/LayerSwapFacet.sol`): `LAYERSWAP_DEPOSITORY` is `address public immutable`, assigned in the constructor from the argument `_layerSwapDepository` (reverts if zero); it is not set as a literal. The files that `arbot contract-source` prints have no constructor arguments, and neither `arbot signatures`, `arbot explorer source` nor `arbot explorer creation` reports them, so the value of `LAYERSWAP_DEPOSITORY()` at `safeBlock` is not reported by any arbot command (gap G3). Sourcify's ABI of the facet lists `LAYERSWAP_DEPOSITORY()` as `0xb48fae2f`, view (F11).",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -json -request-file .msgboard/ca755c0345b5/request.json 0x04e051d8e3627a79785f8e210b1d61a877aa737a",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x04E051D8e3627A79785f8E210B1d61A877AA737A?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-30T09:10:12Z",
+        "reliability": "Sourcify's verified runtime code matches the account's code at safeBlock (arbot contract-source fails otherwise); the source files are what Sourcify recorded, compiled into that code"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F26",
+      "fact": "0xde2b920506ee931a6a2abdf566526220214fbbae (offchain, Sourcify): verified as `src/Periphery/FeeForwarder.sol:FeeForwarder`, exact_match, compiler 0.8.29+commit.ab55807c, verified 2026-11-02T14:51:53Z, code hash 0x99a76627aece8903612e0246c10f13a46e511a0a074d9a4e68987a28c78ebd52, size 4185 (as F13). Its ABI has `forwardERC20Fees(address,(address,uint256)[])` `0x332d746b` nonpayable (and `forwardERC20FeesShares`, `forwardNativeFees`, `withdrawToken`, ownership functions). In the source, `forwardERC20Fees(_token, _distributions)` loops over the distributions and, for each, calls `LibAsset.transferFromERC20(_token, msg.sender, distribution.recipient, distribution.amount)`: the payer is the caller, and the recipient and amount of each transfer are call arguments, not a fixed address and not storage; it checks neither the length of the array nor any balance. It then emits `FeesForwarded`. `0x332d746b` is the function that frame 13 of F10 calls.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -json -request-file .msgboard/ca755c0345b5/request.json 0xde2b920506ee931a6a2abdf566526220214fbbae; arbot signatures -json -request-file .msgboard/ca755c0345b5/request.json 0xde2b920506ee931a6a2abdf566526220214fbbae",
+        "url": "https://sourcify.dev/server/v2/contract/1/0xDe2b920506EE931a6A2ABDF566526220214FBbAE?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-30T09:10:24Z (contract-source), 2026-11-30T09:10:27Z (signatures)",
+        "reliability": "Sourcify's verified runtime code matches the account's code at safeBlock (arbot contract-source fails otherwise); the source files are what Sourcify recorded, compiled into that code"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F27",
+      "fact": "0xe226e4825cb215abafad98fdd400583eab6a594f (offchain, Sourcify): verified as `src/LayerswapDepository.sol:LayerswapDepository`, exact_match, compiler 0.8.29+commit.ab55807c, verified 2026-03-25T16:15:22Z, code hash 0xe2c5b091f98ff37764289b288afff06c0603e81a35cf4e55af17526838228831, size 3876 (as F13). Its ABI has `depositERC20(bytes32,address,address,uint256)` `0xf4371f63`, `depositNative(bytes32,address)` `0x80a6de92`, `isWhitelisted(address)`, `getWhitelistedAddresses()`, `addToWhitelist(address)`, `removeFromWhitelist(address)`, `updateWhitelistedAddress(address,address)`, `pause()`, `unpause()`, `owner()`, and ownership functions. In the source, `depositERC20(id, token, receiver, amount)` reverts unless `token` is nonzero, `receiver` is in the contract's whitelist and `amount` is nonzero, reads the receiver's token balance, calls `IERC20(token).safeTransferFrom(msg.sender, receiver, amount)`, reads the balance again, and emits `Deposited(id, token, receiver, received)`: the receiver is a call argument that must be whitelisted, and the whitelist is managed by the owner (`onlyOwner` add, remove and update) and set in part by the constructor. The whitelist's contents are not reported by any arbot command (gap G9). `0xf4371f63` is the function that frame 20 of F10 calls.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -json -request-file .msgboard/ca755c0345b5/request.json 0xe226e4825cb215abafad98fdd400583eab6a594f; arbot signatures -json -request-file .msgboard/ca755c0345b5/request.json 0xe226e4825cb215abafad98fdd400583eab6a594f",
+        "url": "https://sourcify.dev/server/v2/contract/1/0xE226E4825CB215aBaFAd98fdd400583eAb6a594f?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-11-30T09:10:30Z (contract-source), 2026-11-30T09:10:34Z (signatures)",
+        "reliability": "Sourcify's verified runtime code matches the account's code at safeBlock (arbot contract-source fails otherwise); the source files are what Sourcify recorded, compiled into that code"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F28",
+      "fact": "The proposal's simulated trace (F10) matches the code of F23, F26 and F27 as follows: frame 13 calls 0xde2b920506ee931a6a2abdf566526220214fbbae with `0x332d746b` (`forwardERC20Fees`), and frames 14 and 15, `transferFrom` on the token from 0xde2b920506ee931a6a2abdf566526220214fbbae, are the two per-distribution transfers its loop makes; frame 20 calls 0xe226e4825cb215abafad98fdd400583eab6a594f with `0xf4371f63` (`depositERC20`), whose frames 21 to 23 are the balance read, the `transferFrom` and the balance read of its source; both calls are made from the diamond while it runs the facet's code (frame 6). The callee of the facet's `depositERC20` call is the immutable `LAYERSWAP_DEPOSITORY`, whose value arbot doesn't report (G3), so that it is 0xe226e4825cb215abafad98fdd400583eab6a594f is not confirmed. The trace doesn't show the receivers or amounts of frames 10, 14, 15 and 22 (G2). No trace of the earlier executions of nonces 46 and 49 was collected (see F22).",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F10",
+          "F23",
+          "F26",
+          "F27"
+        ]
+      },
+      "chainId": 1,
+      "block": null,
+      "blockTime": ""
+    },
+    {
+      "id": "F29",
+      "fact": "`https://docs.layerswap.io` was fetched with `arbot source fetch`: final URL `https://docs.layerswap.io/home` after one redirect from the requested URL, HTTP 200, content type `text/html; charset=utf-8`, 155852 bytes, SHA-256 `bbb32eba21b5a35d48630b3b0d1a7ffeabccf33bce33d1dac289078ee44db3f9`, snapshot `.msgboard/sources/bbb32eba21b5a35d48630b3b0d1a7ffeabccf33bce33d1dac289078ee44db3f9.snapshot`. The page names no Ethereum address verbatim, so it doesn't name 0x2fc617e933a52713247ce25730f6695920b3befe or any other address. `arbot source fetch` doesn't report a page's text, so what the page says about how deposits reach a destination receiver isn't reported (gap G5). It is the documentation's landing page, not a page of the depository or the receiver.",
+      "rules": [
+        "R-4.3",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json -out .msgboard/sources https://docs.layerswap.io",
+        "url": "https://docs.layerswap.io",
+        "observedAt": "2026-11-30T09:10:43Z",
+        "reliability": "an offchain page that anyone who controls the host can write; the host is on the allowlist the orchestrator configured, and arbot doesn't confirm that it is the protocol's official site; no address from it is used"
+      },
+      "chainId": 1,
+      "block": null,
+      "blockTime": ""
+    },
+    {
+      "id": "F30",
+      "fact": "`https://docs.li.fi` was fetched with `arbot source fetch`: final URL `https://docs.li.fi/introduction/introduction` after one redirect, HTTP 200, content type `text/html; charset=utf-8`, 190035 bytes, SHA-256 `62288576a85f8ea597b634f6ed8b537bee178a8a9f85d6d5f8a08b674d6c7182`, snapshot `.msgboard/sources/62288576a85f8ea597b634f6ed8b537bee178a8a9f85d6d5f8a08b674d6c7182.snapshot`. The page names no Ethereum address verbatim. `arbot source fetch` doesn't report a page's text, so whether the page describes the LayerSwapFacet, its receiver and depository parameters or its fee transfers isn't reported (gap G5). It is the documentation's introduction page.",
+      "rules": [
+        "R-4.3",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot source fetch -json -out .msgboard/sources https://docs.li.fi",
+        "url": "https://docs.li.fi",
+        "observedAt": "2026-11-30T09:10:46Z",
+        "reliability": "an offchain page that anyone who controls the host can write; the host is on the allowlist the orchestrator configured, and arbot doesn't confirm that it is the protocol's official site; no address from it is used"
+      },
+      "chainId": 1,
+      "block": null,
+      "blockTime": ""
+    },
+    {
+      "id": "F31",
+      "fact": "Etherscan's listing of the normal transactions of 0x2fc617e933a52713247ce25730f6695920b3befe up to block 26526868 (`arbot explorer txs`): 10000 results, `capped` (Etherscan's limit), listed from the oldest: the first is in block 13314811 (2021-09-28T14:39:15Z) and the last in block 16923545 (2023-03-28T04:43:59Z). The listing ends in 2023 and has none of the recent transactions of the account (nonce 634884 at `safeBlock`, F20). Not confirmed onchain (`confirmedOnchain` false). Internal calls aren't listed.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer txs -json -request-file .msgboard/ca755c0345b5/request.json 0x2fc617e933a52713247ce25730f6695920b3befe",
+        "url": "https://api.etherscan.io/v2/api?action=txlist&address=0x2Fc617E933a52713247CE25730f6695920B3befe&apikey=REDACTED&chainid=1&endblock=26526868&module=account&offset=1000&page=1&sort=asc&startblock=0",
+        "observedAt": "2026-11-30T09:10:55Z",
+        "reliability": "Etherscan's index, not checked onchain by arbot (confirmedOnchain false); any listed transaction could be confirmed with arbot events"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F32",
+      "fact": "Etherscan's listing of the ERC-20 transfers from or to 0x2fc617e933a52713247ce25730f6695920b3befe up to block 26526868 (`arbot explorer tokentx`): 10000 results, `capped`, from the oldest: the first is in block 13314805 (2021-09-28T14:37:28Z), the last in block 17875739 (2023-08-09T07:04:35Z). It has none of the transfers of the four executions of F19 (2025 and 2026). Not confirmed onchain. The token names and symbols are what the contracts claim to Etherscan.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot explorer tokentx -json -request-file .msgboard/ca755c0345b5/request.json 0x2fc617e933a52713247ce25730f6695920b3befe",
+        "url": "https://api.etherscan.io/v2/api?action=tokentx&address=0x2Fc617E933a52713247CE25730f6695920B3befe&apikey=REDACTED&chainid=1&endblock=26526868&module=account&offset=1000&page=1&sort=asc&startblock=0",
+        "observedAt": "2026-11-30T09:11:08Z",
+        "reliability": "Etherscan's index, not checked onchain by arbot (confirmedOnchain false)"
+      },
+      "chainId": 1,
+      "block": 26526868,
+      "blockTime": "2026-11-30T08:22:59Z"
+    },
+    {
+      "id": "F33",
+      "fact": "Counts over the two listings of F31 and F32 (derived by counting the entries as `arbot` printed them, not onchain): in the transactions, 7251 have 0x2fc617e933a52713247ce25730f6695920b3befe as recipient, from 5181 distinct senders, and 2752 have it as sender, to 735 distinct recipients, and 1729 have data; in the transfers, 6652 are to it, from 2626 distinct senders, and 3349 are from it, to 1284 distinct recipients, over 54 distinct token contracts, the most frequent symbols being LRC (4785), USDC (3895), anyETH (666), anyUSDC (191), IMX (188) and USDT (187). Both cover only 2021 to 2023, not the account's recent activity.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F31",
+          "F32"
+        ]
+      },
+      "chainId": 1,
+      "block": null,
+      "blockTime": ""
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "fact": "The values in the proposal's own call data (selector 0x4c279d6b, tuple arguments), in particular the `depositoryReceiver`, `refundRecipient` and `bridgeData.receiver` fields, and the answers to round 1 requests 1 and 2 (whether 0x2fc617e933a52713247ce25730f6695920b3befe or the Safe appears as a word of call 2's data and at which offsets, and which words differ from the data of the nonce 46 and 49 calls), aren't reported by arbot. Confirmed in round 1: no arbot command decodes the tuple arguments (`arbot calls -abi` looks up the ABI of the called diamond, whose ABI has no function with the selector, and `arbot simulate` decodes no tuples), and none looks up a word or compares the data of two calls. The facet's source now says which field the source-chain receiver is (F23): `LayerSwapData.depositoryReceiver`.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "arbot decodes no tuples and reads no words of call data; the evidence rules forbid reading calldata by hand",
+      "decisive": true,
+      "command": "`arbot calls -abi` (and `arbot executions -calls -abi`) extended to resolve a diamond's facet ABI, for example from the trace's delegate call target, and to decode tuple arguments, listing each named address field, so that the proposal's call and the calls of nonces 46, 49, 47 and 52 can be compared field by field"
+    },
+    {
+      "id": "G2",
+      "fact": "Who receives the tokens of the `transferFrom` frames (10, 14, 15, 22) in the simulation. Round 1 added that, by the code, the recipients are call arguments: the fee recipients of `forwardERC20Fees` (F26) and the whitelisted receiver of `depositERC20` (F27); the trace shows no arguments or logs.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "arbot simulate -trace lists no call arguments and no logs",
+      "decisive": true,
+      "command": "`arbot simulate -all -trace` extended with the arguments of each traced call, or the `Transfer` and `Deposited` logs of the simulated transaction (none exists yet)"
+    },
+    {
+      "id": "G3",
+      "fact": "The value of `LAYERSWAP_DEPOSITORY()` of the facet at safeBlock, and the facet's constructor arguments. The constant is an immutable set by the constructor (F25), and no arbot command reports an immutable's value or a constructor argument. Whether it is 0xe226e4825cb215abafad98fdd400583eab6a594f (the callee of frame 20) is not confirmed (F28).",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "no arbot command calls a view function of a contract or reports constructor arguments",
+      "decisive": false,
+      "command": "an arbot command that calls a view function of an account on the Safe's chain at safeBlock, such as `LAYERSWAP_DEPOSITORY()`, or one that reports an account's constructor arguments"
+    },
+    {
+      "id": "G4",
+      "fact": "Who controls 0x2fc617e933a52713247ce25730f6695920b3befe, what it is, and any public label or flag on it (§ 2.7). Round 1: Etherscan's listings of its transactions and ERC-20 transfers are capped at 10,000 results from the oldest and end in 2023 (F31, F32), so they don't show its recent activity or whether it forwards the tokens it receives from the Safe's executions.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "no label source; arbot explorer txs and tokentx list from the oldest and cap at 10,000 results, with no way to start at a later block or list newest first",
+      "decisive": false,
+      "command": "`arbot explorer txs` and `arbot explorer tokentx` with a start block or a descending order (none exists yet)"
+    },
+    {
+      "id": "G5",
+      "fact": "What the protocols' documentation says. `https://docs.layerswap.io` and `https://docs.li.fi` were fetched (F29, F30) and name no address, but `arbot source fetch` doesn't report a page's text, so whether they describe the LayerSwapFacet, its receiver and depository parameters, its fee transfers, or how deposits reach the destination receiver isn't reported. Only the landing pages were fetched.",
+      "rules": [
+        "R-4.3",
+        "§ 3.4"
+      ],
+      "reason": "arbot source fetch reports no text, and only addresses a page names",
+      "decisive": false,
+      "command": "`arbot source fetch -json <url>` extended to report facts about a page's content that can be checked against it, such as whether it contains given terms or a given address, or the URLs of specific documentation pages that the Council names"
+    },
+    {
+      "id": "G6",
+      "fact": "A GitHub source reference for the facet's code.",
+      "rules": [
+        "R-4.3",
+        "§ 3.4"
+      ],
+      "reason": "GitHub not configured",
+      "decisive": false,
+      "command": "arbot source github -json -request-file request.json 0x04e051d8e3627a79785f8e210b1d61a877aa737a"
+    },
+    {
+      "id": "G7",
+      "fact": "Standard user behavior for comparable transactions (§ 2.9); no protocol-recorded purpose (oracleData is 0x).",
+      "rules": [
+        "R-4.3",
+        "§ 2.9",
+        "§ 2.11"
+      ],
+      "reason": "no arbot command reports it",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G8",
+      "fact": "Native currency sent out of the Safe, ERC-721 transfers, executions by modules, and transfers into the Safe before its creation.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "not listed by arbot transfers and arbot executions",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G9",
+      "fact": "Whether 0x2fc617e933a52713247ce25730f6695920b3befe is in the whitelist of the LayerswapDepository 0xe226e4825cb215abafad98fdd400583eab6a594f at safeBlock, and the whitelist's contents and owner (the depository only pays whitelisted receivers, F27).",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "no arbot command calls a view function such as `isWhitelisted(address)` or `getWhitelistedAddresses()`",
+      "decisive": false,
+      "command": "an arbot command that calls a view function of an account on the Safe's chain at safeBlock"
+    }
+  ],
+  "conflicts": [],
+  "uncertainty": "high",
+  "uncertaintyReason": "G1 and G2 are decisive and open: arbot doesn't decode the receiver fields in the proposal's data and doesn't show who receives the tokens in the simulation, and the round 1 requests for word lookups and comparisons of the calldata can't be answered by arbot. The round 1 facts show that, by the verified code, the source-chain receiver of the bridge call is the `depositoryReceiver` field of the call data, which must be signed by a backend signer and whitelisted in the depository (F23, F24, F27), and that the fee recipients are call arguments too (F26), so the earlier executions' recipients (F19) are not shown to carry over to this call. The remaining facts are circumstantial: the same selector, data size and call structure as the executions of nonces 46 and 49 (F22, F28). The documentation pages name no address (F29, F30) and Etherscan's listings of 0x2fc617e933a52713247ce25730f6695920b3befe end in 2023 (F31, F32).",
+  "suggestedRuling": {
+    "suggestion": true,
+    "verdict": null,
+    "rules": [
+      "R-4.3"
+    ],
+    "charter": [
+      "§ 2.4",
+      "§ 3.7",
+      "§ 3.8"
+    ],
+    "reasoning": "The facts neither suggest secure nor insecure. For secure: the Safe has repeatedly approved the same spender and called the same diamond (F16), the approval is bounded and below the Safe's balance (F5), the proposal's trace has the call structure of the nonce 46 and 49 executions, whose tokens ended at 0x2fc617e933a52713247ce25730f6695920b3befe (F19, F22, F28), and the facet's code ties the source-chain receiver and refund recipient to a backend signature and the depository's whitelist (F24, F27). Against: the receiver fields and the fee recipients are call arguments that arbot doesn't decode (G1, G2), so the same structure doesn't show the same recipients, and the facet's depository and the whitelist's contents aren't read (G3, G9). If the receiver in the data is the Safe or an address that the Safe's history places in its pattern, a secure ruling follows (§ 2.4, § 3.8); if it is another address, insecure. The Council should decide by hand after reading the call data."
+  },
+  "humanReview": true,
+  "humanReviewReasons": [
+    "G1 is decisive and open: the receiver fields in the call data are not decoded by arbot, and no arbot command looks up words of the data or compares two calls' data.",
+    "G2 is decisive and open: the simulation shows no recipients of the transferFrom frames.",
+    "The value of LAYERSWAP_DEPOSITORY() and the depository's whitelist are not read (G3, G9); public security flags, the protocols' documentation text and 0x2fc617e933a52713247ce25730f6695920b3befe's recent activity were not checked (G4, G5)."
+  ]
+}

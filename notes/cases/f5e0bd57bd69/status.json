@@ -1,0 +1,75 @@
+{
+  "request": "0xf5e0bd57bd690beb1f5a42bca39274d61dd7967c96adebbf476f59b81040d6ac",
+  "state": "FROZEN",
+  "safe": "0x39a3c202dd07bd3285e7deed94446cf680576b49",
+  "chainId": 1,
+  "safeBlock": 26554635,
+  "safeTxHash": "0xd7d153fb41e1ccd7bb6a89a9d16943c5a7bc7b40a9a160da93e73e83c42aa90b",
+  "nonce": {
+    "transaction": 2,
+    "safeAtSafeBlock": 2,
+    "safeAtLatest": 4,
+    "latestBlock": 26556070,
+    "stale": false,
+    "consumedAfterSafeBlock": true
+  },
+  "execution": {
+    "status": "executed",
+    "txHash": "0x48e76b6fa1580bf443365a766f79c48eacc6262bd4c814881979fdee09a3eb43",
+    "block": 26554644,
+    "blockTime": "2026-12-04T05:16:35Z",
+    "success": true,
+    "safeTxHash": "0xd7d153fb41e1ccd7bb6a89a9d16943c5a7bc7b40a9a160da93e73e83c42aa90b",
+    "source": "logs",
+    "reason": "The Safe logged its ExecutionSuccess of the Safe transaction hash in block 26554644, transaction 0x48e76b6fa1580bf443365a766f79c48eacc6262bd4c814881979fdee09a3eb43, in a scan of blocks 26554636 to 26556070.",
+    "service": {
+      "url": "https://api.safe.global/tx-service/eth",
+      "observedAt": "2026-12-04T10:04:02Z"
+    },
+    "scanned": {
+      "fromBlock": 26554636,
+      "toBlock": 26556070
+    }
+  },
+  "timing": {
+    "value": "after-freeze",
+    "execution": {
+      "block": 26554644,
+      "time": "2026-12-04T05:16:35Z"
+    },
+    "proposal": {
+      "block": 49609647,
+      "time": "2026-12-04T05:14:50Z"
+    },
+    "commitDeadline": {
+      "block": 49609653,
+      "reached": true,
+      "time": "2026-12-04T05:15:20Z"
+    },
+    "revealDeadline": {
+      "block": 49609659,
+      "reached": true,
+      "time": "2026-12-04T05:15:50Z"
+    },
+    "frozen": {
+      "block": 49609656,
+      "time": "2026-12-04T05:15:35Z"
+    },
+    "resolved": null,
+    "now": {
+      "block": 49613060,
+      "time": "2026-12-04T10:04:30Z"
+    }
+  },
+  "queue": {
+    "fromBlock": 49367727,
+    "toBlock": 49613054,
+    "proposals": []
+  },
+  "notes": [
+    "Effects after the Safe block aren't evidence (Charter § 3.6): this status reports facts about the proposal, not evidence of its effects.",
+    "The Safe used the transaction's nonce 2 after the Safe block 26554635: its nonce is 4 at the latest block 26556070.",
+    "The Safe Transaction Service failed, so the chain was read without it: HTTP 429 Too Many Requests: \"{\\\"error_msg\\\":\\\"Monthly quota exceeded\\\"}\".",
+    "The Safe transaction was executed at 2026-12-04T05:16:35Z, after-freeze: the proposal was at 2026-12-04T05:14:50Z, on Gnosis Chain."
+  ]
+}

@@ -404,6 +404,23 @@
       "docketStatus": "on docket",
       "councilOutcome": null,
       "councilContext": null
+    },
+    {
+      "id": "0x230c371217887198ab4122fad0a70b02b95f52d57a392c2606b5e202622fcb8b",
+      "short": "230c37121788",
+      "chainId": 1,
+      "safe": "0x6444b311593b9e976847a66bd07e2648fd7a6481",
+      "nonce": 7,
+      "disputedRules": [
+        "R-4.3"
+      ],
+      "draft": "secure",
+      "decidedBy": "Accepted case, second judgment",
+      "onchainState": "FROZEN",
+      "deadline": 50084048,
+      "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null
     }
   ]
 }

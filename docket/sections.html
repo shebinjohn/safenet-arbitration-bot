@@ -103,6 +103,22 @@
   <div class="callout"><p><strong>For the Council on {{req:c79f18ff218f}}:</strong> <code>arbot</code> can't read the owners of <code>0x70a0…</code>, which runs an older Gnosis Safe singleton. Check by hand: call <code>getOwners()</code> on it at Ethereum block 26549554 and compare with the new payee's three owners. The draft holds that an overlap wouldn't change the verdict, but if the Council treats one as evidence, the balance moves toward <code>secure</code>. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction after the freeze; that is status only.</p></div>
 </section>
 
+<section class="group">
+  <div class="group-head"><h2>USDT to a Safe the founding owner created</h2><span class="pill secure">secure, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}}; {{sentinel:0xc84a0928632382e75c543acced101b9525027362}} approved.</p>
+  <div class="two">
+    <div>
+      <h3>{{req:230c37121788}} (Ethereum, nonce 7)</h3>
+      <ul>
+        <li><strong>Call:</strong> 61650000 USDT, all but 80 units of the balance, from the Safe {{addr:1:0x6444b311593b9e976847a66bd07e2648fd7a6481}} to {{addr:1:0x3aae4bbdab7b385d60569a58618893d5e879c259}}, a Safe it never paid.</li>
+        <li><strong>Link:</strong> the Safe's founding owner {{addr:1:0x4064d147e8e2e0a9da9a2558f3f7d12162f1c700}} created the recipient in the Safe's own creation block, as its only owner. Its two other owners, both owners of the Safe, were added in that owner's transactions. Threshold 1, no module.</li>
+        <li><strong>Draft:</strong> secure, accepted in the second judgment. The creation and owner history are the user's own prior transactions (§ 2.4). It narrows {{prec:0x8b83aa12}}, which gave shared owners no weight.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on {{req:230c37121788}}:</strong> a close case. If the Council declines the narrowing of {{prec:0x8b83aa12}}, or finds the evidence evenly balanced, the transaction is <code>insecure</code> (§ 3.8). Who signed the second owner addition isn't shown, and the recipient needs 1 of 3 signatures where the Safe needs 2 of 4. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction during voting; that is status only.</p></div>
+</section>
+
 <section>
   <h2>Notes</h2>
   <ul>

@@ -377,3 +377,17 @@ Lessons:
 - Lesson: for approve-then-bridge batches, the value recipient (domain and mint recipient) is what
   reviewers care about, even when only R-4.4 is disputed. Surface it, or the gap that hides it, in the
   verdict itself. Adding proxy-implementation ABI decoding to `arbot calls -abi` would close G1.
+
+### `0xc79f18ff218f…` (R-4.3, monthly WETH split with one new payee), accepted insecure in judgment 3, 2026-12-04
+
+- Judges insist that every gap the case itself calls verdict-changing be filled or explained away. Ask the
+  detective for the novel recipient's whole-life history (`executions -all -calls`, `explorer txs/tokentx`
+  on the recipient) before the first prosecutor run.
+- `arbot safe` can't read owners of pre-1.3.0 / non-§ 2.1 singletons (`unknown-singleton`). Record as a gap
+  with a manual check (`getOwners()` at safeBlock). An `add-evidence` candidate.
+- The Safe Transaction Service hit its monthly quota (HTTP 429) on 2026-12-03 and again for some endpoints on
+  12-04; `executions -all` recovered, outgoing `transfers -all` did not.
+- check-report: an outcome parenthesis applies to every abbreviation since the previous parenthesis, so put
+  precedent IDs right before their "(secure)" and keep address abbreviations out of that span.
+- The weekly usage limit stopped a judge mid-run on 2026-12-03; it had already written its judgment file.
+  Check for a written file before re-running an agent.

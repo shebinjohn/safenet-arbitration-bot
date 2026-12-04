@@ -86,6 +86,23 @@
   <div class="callout"><p><strong>For the Council on {{req:9de12d44b816}}:</strong> the only link is the account's own unsolicited inflow, and Etherscan shows it as a high-volume sender. If the Council holds that such an inflow can't place a recipient inside the set, the evidence is evenly balanced and the transaction <code>insecure</code> (§ 3.8). Flagged for SafeDAO (§ 5.1).</p></div>
 </section>
 
+<section class="group">
+  <div class="group-head"><h2>A monthly WETH split with one new payee</h2><span class="pill insecure">insecure, R-4.3</span></div>
+  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}}; {{sentinel:0xc84a0928632382e75c543acced101b9525027362}} approved.</p>
+  <div class="two">
+    <div>
+      <h3>{{req:c79f18ff218f}} (Ethereum, nonce 72)</h3>
+      <ul>
+        <li><strong>Call:</strong> a MultiSendCallOnly batch from the Safe {{addr:1:0xba1951df0c0a52af23857c5ab48b4c43a57e7ed1}} wraps 228526848876894145286 wei into WETH and pays it out in six transfers.</li>
+        <li><strong>Repeat payees:</strong> {{addr:1:0x7bee381d8ea5ae16459bccd06ee5600bd0f1e86f}}, {{addr:1:0x70a0a7be87deb51e1fab16d4f2bf00be1510e476}} and {{addr:1:0xf3a7142e23f58a98058891c39bb79f8fa4069715}} were paid in the Safe's earlier monthly payments, so they are inside the set.</li>
+        <li><strong>New payee:</strong> {{addr:1:0x7750d037011dd06a450ae236432cfc3830d3777d}}, a 2-of-3 Safe created on 2 October, gets 3%. None of the Safe's 71 executions ever paid, called or approved it, and it shares no owner with the Safe. Its 3% plus 1% to <code>0x70a0…</code> equals the 4% line <code>0x70a0…</code> got in earlier months.</li>
+        <li><strong>Draft:</strong> insecure, accepted in the third and last judgment. Nothing about the new address places it inside the set; the split shows how much is sent, not who receives it.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><strong>For the Council on {{req:c79f18ff218f}}:</strong> <code>arbot</code> can't read the owners of <code>0x70a0…</code>, which runs an older Gnosis Safe singleton. Check by hand: call <code>getOwners()</code> on it at Ethereum block 26549554 and compare with the new payee's three owners. The draft holds that an overlap wouldn't change the verdict, but if the Council treats one as evidence, the balance moves toward <code>secure</code>. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction after the freeze; that is status only.</p></div>
+</section>
+
 <section>
   <h2>Notes</h2>
   <ul>

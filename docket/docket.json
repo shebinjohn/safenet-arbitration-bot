@@ -1,5 +1,5 @@
 {
-  "date": "3 December 2026",
+  "date": "4 December 2026",
   "sentinelsObserved": "24 November 2026",
   "sentinels": {
     "0x101d59dbb8c5e70f45d52634f23800fca4fbe031": "OpenCover",
@@ -40,6 +40,13 @@
       "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
       "draft": "secure",
       "decidedBy": "Accepted case, first judgment"
+    },
+    {
+      "id": "0xc79f18ff218f4a12a8144c7ef86e50a964798d27ff17ab114ccbf06c6d10ba2a",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "insecure",
+      "decidedBy": "Accepted case, third judgment",
+      "executed": "after the freeze"
     }
   ]
 }

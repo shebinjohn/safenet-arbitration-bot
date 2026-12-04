@@ -89,7 +89,7 @@ Add each new request to the "Open" table of `STATUS.md`. Arbitrate it end to end
    - don't spend judge rounds;
    - if the gap stays open, report "not accepted" early.
 
-While a request is in progress, save its working files (request, status, disputed rules, evidence, cases, judgments) to `notes/cases/<short>/` at the end of each run, so the next run can continue. When its report is finished and added to the docket, remove it from the "Open" table of `STATUS.md` and add it to the "Docket" table.
+While a request is in progress, save its working files (request, status, disputed rules, evidence, cases, judgments) to `notes/cases/<short>/` at the end of each run, so the next run can continue. When its report is finished and added to the docket, remove it from the "Open" table of `STATUS.md` and add it to the "Docket" table. Link its request ID to `../docket/site/reports/<short>.md`.
 
 ### 6. Persist and publish (only if something changed)
 

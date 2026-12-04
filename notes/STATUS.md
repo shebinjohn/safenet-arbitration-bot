@@ -14,9 +14,9 @@ Last updated: 2026-12-04. The docket page is [docket/site/index.html](../docket/
 
 | Request | Draft | Decided by |
 | --- | --- | --- |
-| `0xc3f9a39d441fff84a1e296ebc6d3bbe26188af4d760829996e489d078b295b73` | insecure (R-4.3) | The user's reviewer decision; the agents' draft was `secure` under R-4.4, the only disputed rule (`notes/cases/c3f9a39d441f/report-agent-r44.md`). Keep the "reviewer decision" note. |
-| `0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2` | secure (R-4.6) | Accepted case, third judgment |
-| `0x230c371217887198ab4122fad0a70b02b95f52d57a392c2606b5e202622fcb8b` | secure (R-4.3) | Accepted case, second judgment |
+| [`0xc3f9a39d441fff84a1e296ebc6d3bbe26188af4d760829996e489d078b295b73`](../docket/site/reports/c3f9a39d441f.md) | insecure (R-4.3) | The user's reviewer decision; the agents' draft was `secure` under R-4.4, the only disputed rule (`notes/cases/c3f9a39d441f/report-agent-r44.md`). Keep the "reviewer decision" note. |
+| [`0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2`](../docket/site/reports/b6a14accebc0.md) | secure (R-4.6) | Accepted case, third judgment |
+| [`0x230c371217887198ab4122fad0a70b02b95f52d57a392c2606b5e202622fcb8b`](../docket/site/reports/230c37121788.md) | secure (R-4.3) | Accepted case, second judgment |
 
 ## Open
 

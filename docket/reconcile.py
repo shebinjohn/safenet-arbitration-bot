@@ -33,7 +33,7 @@ def read_chain(args, *command):
 
 
 def remove_status_rows(text, ids):
-    rows = re.compile(r"^\| \x60(0x[0-9a-f]{64})\x60 \|.*\n", re.M)
+    rows = re.compile(r"^\| \[?\x60(0x[0-9a-f]{64})\x60(?:\]\([^)]+\))? \|.*\n", re.M)
     text = rows.sub(lambda row: "" if row[1] in ids else row[0], text)
 
     def remove_detail(section):

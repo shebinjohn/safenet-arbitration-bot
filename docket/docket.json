@@ -28,6 +28,20 @@
       "draft": "secure",
       "decidedBy": "Accepted case, second judgment",
       "executed": "during voting"
+    },
+    {
+      "id": "0xed8f58300cf691ec1a5a21aa4ce3d877553d8cdc55fd90c1fc4355701f023399",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "secure",
+      "decidedBy": "Accepted case, third judgment; human review required",
+      "executed": "during voting"
+    },
+    {
+      "id": "0xf5e0bd57bd690beb1f5a42bca39274d61dd7967c96adebbf476f59b81040d6ac",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "not accepted",
+      "decidedBy": "Stopped before judgment; bridge receivers undecoded",
+      "executed": "after the freeze"
     }
   ]
 }

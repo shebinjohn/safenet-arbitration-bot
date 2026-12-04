@@ -13,6 +13,7 @@ Open gaps as of research `main` at `9772f28`. Where available, the notes below i
   `swapExactAmountInOnCurveV1`; `calls -abi` and `simulate` don't decode tuples, and
   the simulation trace shows no transfer recipients.
 - **Also mattered in:** `0xca755c0345b5…` (decided the outcome: no case accepted). `swapAndStartBridgeTokensViaLayerSwap`'s `LayerSwapData.depositoryReceiver`, fee recipients and `bridgeData.receiver` are tuple fields. `calls -abi` uses the diamond's ABI, which has no facet functions, so it would also need to resolve a diamond's facet (from the trace's delegatecall) before decoding.
+- **Confirmed again in** `0xf5e0bd57bd69…`. The matched LI.FI diamond ABI did not decode the call or identify the receivers. The snapshot trace attempts were rate-limited, so there was no trace evidence to fill the gap.
 - **Proposed:** decode tuple/struct arguments from a verified ABI in `arbot calls
   -abi` and `arbot simulate`, and have `arbot simulate -json` list the logs the
   simulated call emits, with ERC-20 `Transfer` events decoded (token, from, to,

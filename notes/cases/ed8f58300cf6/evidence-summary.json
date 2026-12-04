@@ -173,7 +173,7 @@
     },
     {
       "id": "F11",
-      "fact": "None of the Safe's 8 executions up to safeBlock calls, pays, or names as an argument or token recipient the address 0x93f96d0775e3d915228bab5e91f5ef09262847aa, and none is an ERC-20 transfer.",
+      "fact": "The address 0x93f96d0775e3d915228bab5e91f5ef09262847aa does not appear among the recorded root targets or decoded arguments of the Safe's 8 executions up to safeBlock. Some selectors remain undecoded. This comparison does not establish what happened in internal calls.",
       "rules": [
         "\u00a7 2.4",
         "R-4.3"
@@ -210,7 +210,7 @@
     },
     {
       "id": "F13",
-      "fact": "The ERC-20 transfers out of the Safe over its whole history up to safeBlock: the service lists none (listed 0, blocks 0, unmatched 0), so no `Transfer` event of any token, real or fake, has the Safe as sender.",
+      "fact": "The Safe Transaction Service listed no outbound ERC-20 transfers up to safeBlock (listed 0, blocks 0, unmatched 0). The service supplied no indexed blocks for arbot to check for transfer logs.",
       "rules": [
         "R-4.3",
         "\u00a7 2.4"
@@ -352,7 +352,7 @@
     },
     {
       "id": "F21",
-      "fact": "Comparing prefixes and suffixes as arbot prints them, none of the Safe's counterparties before safeBlock (0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2, 0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7, 0x183ef7195d443a3da7ec1d7003baca1ff490757d, 0xccae58287955fb468f8a7c8b345a976cf6e12e6e, 0xdca6ab9508d28c0eb7b120b8252041edcb56753f, its owner 0x1578ed833d986c1188d1a998aa5fecd418bef5da, and the token 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48) shares its first 2 or last 2 hex digits with the recipient 0x93f96d0775e3d915228bab5e91f5ef09262847aa (prefix `93f9`, suffix `47aa`); no recipient look-alike appears among the counterparties in Etherscan's token history of the recipient.",
+      "fact": "Comparing prefixes and suffixes as arbot prints them, none of the Safe's counterparties recorded in the sources checked before safeBlock (0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2, 0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7, 0x183ef7195d443a3da7ec1d7003baca1ff490757d, 0xccae58287955fb468f8a7c8b345a976cf6e12e6e, 0xdca6ab9508d28c0eb7b120b8252041edcb56753f, its owner 0x1578ed833d986c1188d1a998aa5fecd418bef5da, and the token 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48) shares its first 2 or last 2 hex digits with the recipient 0x93f96d0775e3d915228bab5e91f5ef09262847aa (prefix `93f9`, suffix `47aa`); no recipient look-alike appears among the counterparties in Etherscan's token history of the recipient.",
       "rules": [
         "R-4.3",
         "\u00a7 2.4"
@@ -638,7 +638,7 @@
       "\u00a7 3.7",
       "\u00a7 3.8"
     ],
-    "reasoning": "The recipient is a 4-year-old Safe 1.3.0 proxy created by the address that is the sole owner of the requesting Safe (F16). That owner's history is not that of a general relayer: its 632 `execTransaction` calls go to 16 Safes, 13 of the 14 readable ones owned by the owner, the recipient, the recipient's three owners, or a Safe so owned (F26, F28), it funded two of the recipient's owners in 2020 (F29, F30), it exchanged tokens with the recipient as recently as 2026-07-30 (F19, F30), and it submitted the transaction that first funded the requesting Safe (F30 d). The recipient is not a look-alike of any prior counterparty of the Safe, and the Safe has no outgoing ERC-20 transfer, fake or real (F13, F21). The Safe has not paid it before (F11), but a new target is not automatically outside the expected target set (\u00a7 2.4), and the evidence does not show an address-poisoning pattern against this Safe. The transaction's execution after safeBlock is not evidence (\u00a7 3.6). Counter-points for the prosecutor: the owner is not an owner of the recipient (F7, F8) and Etherscan shows the owner only submitting its transactions, not signing them; whether the owner is the user's own key is not shown (G5); the Safe is 20 days old with 8 executions (F9, F12); the payment is the Safe's whole balance of a token received 1028 blocks earlier (F4, F15); the owner's Safe 0x25854e2a\u2026 and the owner's other Safes have the recipient's three owners as owners, which ruling 0x8b83aa12\u2026 gave no weight as shared owners of two Safes, but here the shared accounts are also the owner's own payees and co-owners (F28, F29); and G1 to G6 are open."
+    "reasoning": "The recipient is a 4-year-old Safe 1.3.0 proxy created by the address that is the sole owner of the requesting Safe (F16). That owner's history is not that of a general relayer: its 632 `execTransaction` calls go to 16 Safes, 13 of the 14 readable ones owned by the owner, the recipient, the recipient's three owners, or a Safe so owned (F26, F28), it funded two of the recipient's owners in 2020 (F29, F30), it exchanged tokens with the recipient as recently as 2026-07-30 (F19, F30), and it submitted the transaction that first funded the requesting Safe (F30 d). The recipient is not a look-alike of the Safe's recorded counterparties in the sources checked, and the Safe Transaction Service lists no outgoing ERC-20 transfers (F13, F21). The recipient is absent from the recorded root targets, decoded arguments and indexed transfers (F11, F13, F14), but a new target is not automatically outside the expected target set (\u00a7 2.4), and the evidence does not show an address-poisoning pattern against this Safe. The transaction's execution after safeBlock is not evidence (\u00a7 3.6). Counter-points for the prosecutor: the owner is not an owner of the recipient (F7, F8) and Etherscan shows the owner only submitting its transactions, not signing them; whether the owner is the user's own key is not shown (G5); the Safe is 20 days old with 8 executions (F9, F12); the payment is the Safe's whole balance of a token received 1028 blocks earlier (F4, F15); the owner's Safe 0x25854e2a\u2026 and the owner's other Safes have the recipient's three owners as owners, which ruling 0x8b83aa12\u2026 gave no weight as shared owners of two Safes, but here the shared accounts are also the owner's own payees and co-owners (F28, F29); and G1 to G6 are open."
   },
   "humanReview": true,
   "humanReviewReasons": [

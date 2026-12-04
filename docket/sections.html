@@ -49,6 +49,20 @@
   <div class="callout"><p><strong>For the Council on {{req:230c37121788}}:</strong> a close case. If the Council declines the narrowing of {{prec:0x8b83aa12}}, or finds the evidence evenly balanced, the transaction is <code>insecure</code> (§ 3.8). Who signed the second owner addition isn't shown, and the recipient needs 1 of 3 signatures where the Safe needs 2 of 4. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction during voting; that is status only.</p></div>
 </section>
 
+<section class="group">
+  <div class="group-head"><h2>A full USDC transfer to a Safe connected to the sole owner</h2><span class="pill secure">secure, R-4.3</span></div>
+  <h3>{{req:ed8f58300cf6}}</h3>
+  <p>The Safe sends its full USDC balance to a Safe with which its sole owner had prior documented dealings. The accepted case found those dealings consistent with the Safe’s established onchain pattern.</p>
+  <div class="callout"><p><strong>For the Council:</strong> Review the attribution from the sole owner’s observed acts. The identities of the recipient’s signers and controllers remain unverified.</p></div>
+</section>
+
+<section class="group">
+  <div class="group-head"><h2>A USDC approval and LI.FI diamond call</h2><span class="pill open">not accepted, R-4.3</span></div>
+  <h3>{{req:f5e0bd57bd69}}</h3>
+  <p>The Safe approves USDC to the LI.FI diamond and calls it in the same batch. The available ABI and trace evidence did not establish the values of the receiver fields.</p>
+  <div class="callout"><p><strong>For the Council:</strong> Verify the implementation facet and decode the recipient fields at the Safe block, then compare the addresses with the Safe’s established onchain pattern.</p></div>
+</section>
+
 <section>
   <h2>Notes</h2>
   <ul>

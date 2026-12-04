@@ -1,6 +1,6 @@
 {
   "lastChecked": {
-    "time": "2026-12-04T12:09:05Z",
+    "time": "2026-12-04T15:00:58Z",
     "corpusBlock": 49612877,
     "corpusRulings": 81
   },
@@ -450,11 +450,11 @@
       "disputedRules": [
         "R-4.3"
       ],
-      "draft": "in progress",
-      "decidedBy": null,
+      "draft": "secure",
+      "decidedBy": "Accepted case, third judgment; human review required",
       "onchainState": "FROZEN",
       "deadline": 50085528,
-      "docketStatus": "held: in progress (see notes/STATUS.md)",
+      "docketStatus": "on docket",
       "councilOutcome": null,
       "councilContext": null
     },
@@ -467,11 +467,11 @@
       "disputedRules": [
         "R-4.3"
       ],
-      "draft": "in progress",
-      "decidedBy": null,
+      "draft": "not accepted",
+      "decidedBy": "Stopped before judgment; bridge receivers undecoded",
       "onchainState": "FROZEN",
       "deadline": 50093496,
-      "docketStatus": "held: in progress (see notes/STATUS.md)",
+      "docketStatus": "on docket",
       "councilOutcome": null,
       "councilContext": null
     }

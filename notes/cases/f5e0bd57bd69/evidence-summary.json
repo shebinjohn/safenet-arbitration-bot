@@ -1,0 +1,178 @@
+{
+  "request": "0xf5e0bd57bd690beb1f5a42bca39274d61dd7967c96adebbf476f59b81040d6ac",
+  "disputedRules": [
+    "R-4.3"
+  ],
+  "playbooks": [
+    "proposal-status",
+    "value-recipient"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "fact": "The proposal contains no protocol-recorded purpose; its oracleData is `0x`.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 2.11"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "request.json proposal.oracleData"
+      },
+      "chainId": 1,
+      "block": 26554635,
+      "blockTime": "2026-12-04T05:14:47Z"
+    },
+    {
+      "id": "F2",
+      "fact": "Safe `0x39a3c202dd07bd3285e7deed94446cf680576b49` has proxy and singleton version 1.4.1. Its transaction delegate-calls MultiSendCallOnly 1.4.1 at `0x9641d764fc13c8b624c04430c7356c1c7c8102e2`. Arbot expands two batched CALLs with zero native value.",
+      "rules": [
+        "R-4.3",
+        "§ 2.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 1,
+      "block": 26554635,
+      "blockTime": "2026-12-04T05:14:47Z"
+    },
+    {
+      "id": "F3",
+      "fact": "The first batched call goes to `0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48` and decodes to `approve(address,uint256)`, granting spender `0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae` an allowance amount of 1000000000 token base units.",
+      "rules": [
+        "R-4.3",
+        "§ 2.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 1,
+      "block": 26554635,
+      "blockTime": "2026-12-04T05:14:47Z"
+    },
+    {
+      "id": "F4",
+      "fact": "The second batched call is to `0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae` with zero native value and arbitrary calldata. Neither of the two listed calls is a direct decoded token transfer.",
+      "rules": [
+        "R-4.3",
+        "§ 2.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 1,
+      "block": 26554635,
+      "blockTime": "2026-12-04T05:14:47Z"
+    },
+    {
+      "id": "F5",
+      "fact": "Sourcify returns a verified ABI for the directly called account `0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae`, and arbot reports both function and ABI function as null for the second call.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot calls -abi -json -request-file request.json",
+        "url": "https://sourcify.dev/server/v2/contract/1/0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-04T14:56:07Z",
+        "reliability": "Arbot matched the verified bytecode to the directly called account at safeBlock. This establishes the match for that account's ABI, not for a delegated facet or its inputs."
+      },
+      "chainId": 1,
+      "block": 26554635,
+      "blockTime": "2026-12-04T05:14:47Z"
+    },
+    {
+      "id": "F6",
+      "fact": "Token `0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48` reports name `USD Coin`, symbol `USDC`, and 6 decimals. Arbot reports the Safe balance at that contract as 3230616964900 base units.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot account -json -request-file request.json 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "chainId": 1,
+      "block": 26554635,
+      "blockTime": "2026-12-04T05:14:47Z"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "fact": "The actual value recipients and amounts of the second call, including any bridge receiver, LayerSwap depository receiver and fee recipients encoded within tuples.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "The ABI matched to the directly called account does not decode the second call. Arbot does not resolve and apply a diamond facet ABI to this call or decode its nested tuple receiver arguments. A batch target or approval spender does not establish who receives value.",
+      "decisive": true,
+      "command": ""
+    },
+    {
+      "id": "G2",
+      "fact": "The nested execution path and token movements of the full batch using the request's pre-proposal Safe state.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "The initial trace attempt received HTTP 429 at eth_getStorageAt and the retry received HTTP 429 at eth_chainId. Neither produced trace evidence. A separate contract-source attempt also failed at eth_chainId with HTTP 429. Even a successful arbot call trace does not decode every nested receiver argument or list simulated token transfer logs.",
+      "decisive": true,
+      "command": "arbot simulate -json -all -trace -request-file request.json"
+    },
+    {
+      "id": "G3",
+      "fact": "The actual recipients' account properties, prior transfers, history with the Safe and other accounts, and the comparable prior transaction pattern.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "The recipient addresses are unresolved (G1), so recipient-specific account and history checks cannot be scoped. No Etherscan key was configured for this evidence run. Arbot transfer coverage omits outgoing native and ERC-721 transfers, pre-deployment native receipts, and activity the transaction service does not index, including potentially module executions.",
+      "decisive": false,
+      "command": "arbot executions -all -calls -json -request-file request.json"
+    },
+    {
+      "id": "G4",
+      "fact": "Standard user behavior for a comparable transaction and public labels or flags about actual recipients.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4",
+        "§ 2.7",
+        "§ 2.9"
+      ],
+      "reason": "The evidence run did not identify the underlying recipients or establish a comparison set. Arbot does not provide recipient labels or flags.",
+      "decisive": false,
+      "command": ""
+    }
+  ],
+  "conflicts": [],
+  "uncertainty": "high",
+  "uncertaintyReason": "The identity of the ultimate value recipient can decide R-4.3. The decoded batch does not establish it, and the snapshot trace attempts failed.",
+  "suggestedRuling": {
+    "suggestion": true,
+    "verdict": null,
+    "rules": [
+      "R-4.3"
+    ],
+    "charter": [
+      "§ 2.4",
+      "§ 3.6",
+      "§ 3.8"
+    ],
+    "reasoning": "One decoded approval and one undecoded call do not establish who receives value. The later execution is outside the evidence cutoff."
+  },
+  "humanReview": true,
+  "humanReviewReasons": [
+    "G1 is decisive and open. Resolve the value-recipient fields with a verified facet ABI and admissible snapshot evidence before weighing the expected target set.",
+    "G2 remains open. Retry the snapshot simulation on a node that can serve the trace and obtain decoded transfer evidence independently of the later execution."
+  ]
+}

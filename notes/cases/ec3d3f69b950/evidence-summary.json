@@ -1,0 +1,162 @@
+{
+  "request": "0xec3d3f69b9500ae7783f1169d3df484e400a8c13516b74fdbbf461f8fd889852",
+  "disputedRules": [
+    "R-4.3"
+  ],
+  "playbooks": [
+    "proposal-status",
+    "value-recipient"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "fact": "arbot decoded a root CALL to `0xe6bfd33f52d82ccb5b37e16d3dd81f9ffdabb195` as `transfer(address,uint256)` with recipient `0x738e8e6a0212d9f9f207f37a46c89e6abaa149d3` and amount 1000000000000000000 base units. The call carries zero native value. The decoded arguments describe the proposal.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -json -request-file request.json"
+      },
+      "chainId": 1,
+      "block": 26602452,
+      "blockTime": "2026-12-10T21:20:23Z"
+    },
+    {
+      "id": "F2",
+      "fact": "The token contract `0xe6bfd33f52d82ccb5b37e16d3dd81f9ffdabb195` emitted a Transfer log from `0x738e8e6a0212d9f9f207f37a46c89e6abaa149d3` to the Safe `0x10bf82acdf6e39eafb8a1248fca54dfae4068466` for 1000000000000000000 base units in transaction `0xf75807c56483cddd31db67f995b6e524bea14f979bd4455a7622084c9d192f97`, block 26602445, log index 14.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot events -json -request-file request.json 0xf75807c56483cddd31db67f995b6e524bea14f979bd4455a7622084c9d192f97 independently confirms the chain log located by the transfer query"
+      },
+      "chainId": 1,
+      "block": 26602445,
+      "blockTime": "2026-12-10T21:18:59Z"
+    },
+    {
+      "id": "F3",
+      "fact": "The Safe Transaction Service supplied one indexed block for the inbound transfer query (listed 1, blocks 1, unmatched 0). The query coverage depends on the index.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot transfers -in -all -json -request-file request.json",
+        "url": "https://api.safe.global/tx-service/eth",
+        "observedAt": "2026-12-11T09:13:15Z",
+        "reliability": "Used to locate candidate blocks. The transfer attributes in F2 come from the chain log."
+      },
+      "chainId": 1,
+      "block": 26602452,
+      "blockTime": "2026-12-10T21:20:23Z"
+    },
+    {
+      "id": "F4",
+      "fact": "The proposal's `oracleData` is `0x`, so the request has no protocol-recorded purpose.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "request.json: proposal.oracleData"
+      },
+      "chainId": 100,
+      "block": 49722876,
+      "blockTime": "2026-12-10T21:20:35Z"
+    },
+    {
+      "id": "F5",
+      "fact": "The proposed token contract, base-unit amount and payee match the token contract, amount and sender in F2. The logged transfer runs in the opposite direction and predates the proposal snapshot.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "",
+        "from": [
+          "F1",
+          "F2"
+        ]
+      },
+      "chainId": 1,
+      "block": 26602452,
+      "blockTime": "2026-12-10T21:20:23Z"
+    },
+    {
+      "id": "F6",
+      "fact": "At the proposal snapshot, arbot identifies both the Safe proxy and its singleton as version 1.5.0.",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -json -request-file request.json"
+      },
+      "chainId": 1,
+      "block": 26602452,
+      "blockTime": "2026-12-10T21:20:23Z"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "fact": "Token metadata, economic value and assurance about the token's behavior",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "The decoded proposal and observed log establish the contract and base-unit values. The current record does not independently establish token identity, economics, or actual effects of the proposed transfer.",
+      "decisive": false,
+      "command": "arbot account -json -request-file request.json 0xe6bfd33f52d82ccb5b37e16d3dd81f9ffdabb195"
+    },
+    {
+      "id": "G2",
+      "fact": "Recipient control, creation, full history, and public labels",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "The historical link establishes an address-level relationship through a log. It does not show who controls the recipient, all other dealings, or labels and flags.",
+      "decisive": false,
+      "command": ""
+    },
+    {
+      "id": "G3",
+      "fact": "Complete history of the Safe with the recipient and standard user behavior",
+      "rules": [
+        "R-4.3",
+        "§ 2.4"
+      ],
+      "reason": "Only the indexed inbound query is available here. It cannot establish unindexed transfers, module activity, native outbound transfers, ERC-721 history, or native deposits before the Safe had code. No standard-user comparison was made.",
+      "decisive": false,
+      "command": ""
+    }
+  ],
+  "conflicts": [],
+  "uncertainty": "medium",
+  "uncertaintyReason": "The counterparties, contract address, direction and base-unit amount can be compared directly with the earlier Transfer log. R-4.3 still requires judgment on the significance of that observed relationship, with the disclosed limits on history and token behavior.",
+  "suggestedRuling": {
+    "suggestion": true,
+    "verdict": "secure",
+    "rules": [
+      "R-4.3"
+    ],
+    "charter": [
+      "§ 2.4",
+      "§ 3.7",
+      "§ 3.8"
+    ],
+    "reasoning": "The reciprocal transfer uses the same contract and exact base-unit amount, and pays the address appearing as sender in the confirmed pre-proposal log (F1, F2, F5). This is affirmative evidence of a prior address-level relationship. The evidence supplies no recorded purpose and does not establish recipient control or token economics."
+  },
+  "humanReview": false,
+  "humanReviewReasons": []
+}

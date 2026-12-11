@@ -1,55 +1,4 @@
 <section class="group">
-  <div class="group-head"><h2>A first-time USDC bridge to Solana</h2><span class="pill insecure">insecure, R-4.3</span></div>
-  <p>One <code>DENIED</code> vote cites <code>R-4.4</code>, from sentinel {{sentinel:0xc84a0928632382e75c543acced101b9525027362}}; {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}} approved. Reopened on 30 November to weigh Circle's official documentation. Verdict changed by the reviewer on 3 December.</p>
-  <div class="two">
-    <div>
-      <h3>{{req:c3f9a39d441f}} (Ethereum, nonce 22)</h3>
-      <ul>
-        <li><strong>Call:</strong> a MultiSendCallOnly batch from the Safe {{addr:1:0x659e3d25240731415b3f3ceb89d27f1169a66022}}: <code>approve</code> of 788250000 of {{addr:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48}} (claims <code>USDC</code>) to Circle's CCTP <code>TokenMessengerV2</code> {{addr:1:0x28b5a0e9c621a5badaa536219b3a228c8168cf5d}}, then <code>depositForBurn</code>, which burns the USDC and mints it to a recipient on destination domain 5, Solana. The domain is the reviewer's decoding; <code>arbot</code> leaves the call's arguments undecoded.</li>
-        <li><strong>Recipient:</strong> new. None of the Safe's 22 executions calls the spender or USDC, so it has never bridged or paid a Solana address. Its only USDC is the 788259610 it received in block 26488691, and the batch sends all but 9610 base units of it.</li>
-        <li><strong>No test transfer, no purpose:</strong> no smaller send first, and <code>oracleData</code> is empty.</li>
-        <li><strong>Decision:</strong> insecure under R-4.3. Nothing places the value's recipient inside the expected target set, and at best the evidence is evenly balanced (§ 3.8).</li>
-        <li><strong>Agents' draft (superseded):</strong> secure under R-4.4. Case 12 was accepted in a fourth judgment: the spender itself is inside the set, through a simulation-derived link to Circle's minter, earlier use by others, and Circle's documentation. The full analysis is in the report.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout"><p><strong>For the Council on {{req:c3f9a39d441f}}:</strong> only R-4.4 was cited, and no sentinel cited R-4.3. Adopting this verdict means reading R-4.4's "equivalent permissions" as reaching where the approved funds go, or treating R-4.3 as in play. Case 12 flagged that question for SafeDAO (§ 5.1). Under R-4.4 alone, as the agents read it, the transaction is <code>secure</code>. The mint recipient's history on Solana wasn't examined. The Safe executed the transaction after the freeze; that is status only.</p></div>
-</section>
-
-<section class="group">
-  <div class="group-head"><h2>A batch that calls an unverified third-party contract</h2><span class="pill secure">secure, R-4.6</span></div>
-  <p>One <code>DENIED</code> vote cites <code>R-4.6</code>, with no other reason, from sentinel {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}}; {{sentinel:0xc84a0928632382e75c543acced101b9525027362}} approved.</p>
-  <div class="two">
-    <div>
-      <h3>{{req:b6a14accebc0}} (Ethereum, nonce 309)</h3>
-      <ul>
-        <li><strong>Call:</strong> a MultiSendCallOnly 1.4.1 batch from the Safe {{addr:1:0x25854e2a49a6cdaec7f0505b4179834509038549}}. Call 1 goes to {{addr:1:0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0}}, an unverified contract created on 29 November, passing it the vault, WETH and a silo. Call 2 is <code>updateNewTotalAssets(0)</code> on the vault {{addr:1:0xccae58287955fb468f8a7c8b345a976cf6e12e6e}} (<code>CCM Hedged ETH</code>), which the Safe called before at nonce 307.</li>
-        <li><strong>Trace:</strong> the contract makes two read-only calls, to the vault and WETH. Nothing moves value or creates a contract.</li>
-        <li><strong>Permissions:</strong> the Safe's allowances to it are 0, and no execution since its creation approves or calls it. Its creator also created the vault and the silo.</li>
-        <li><strong>Draft:</strong> secure, accepted in the third and last judgment, after two cases were thrown out until the traces were in evidence.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout"><p><strong>For the Council on {{req:b6a14accebc0}}:</strong> public security flags weren't checked (§ 2.7); check them by hand before ruling. The contract's code is unknown, and the trace shows its behavior only on the state at the Safe block. If the Council reads the unverified, recent, unexplained target as evenly balanced, the transaction is <code>insecure</code> (§ 3.8). Flagged for SafeDAO (§ 5.1). The Safe executed the transaction during voting; that is status only.</p></div>
-</section>
-
-<section class="group">
-  <div class="group-head"><h2>USDT to a Safe the founding owner created</h2><span class="pill secure">secure, R-4.3</span></div>
-  <p>One <code>DENIED</code> vote cites <code>R-4.3</code>, from sentinel {{sentinel:0x6d081448c04d9ef7cf8ecf54207b1931ecc25312}}; {{sentinel:0xc84a0928632382e75c543acced101b9525027362}} approved.</p>
-  <div class="two">
-    <div>
-      <h3>{{req:230c37121788}} (Ethereum, nonce 7)</h3>
-      <ul>
-        <li><strong>Call:</strong> 61650000 USDT, all but 80 units of the balance, from the Safe {{addr:1:0x6444b311593b9e976847a66bd07e2648fd7a6481}} to {{addr:1:0x3aae4bbdab7b385d60569a58618893d5e879c259}}, a Safe it never paid.</li>
-        <li><strong>Link:</strong> the Safe's founding owner {{addr:1:0x4064d147e8e2e0a9da9a2558f3f7d12162f1c700}} created the recipient in the Safe's own creation block, as its only owner. Its two other owners, both owners of the Safe, were added in that owner's transactions. Threshold 1, no module.</li>
-        <li><strong>Draft:</strong> secure, accepted in the second judgment. The creation and owner history are the user's own prior transactions (§ 2.4). It narrows {{prec:0x8b83aa12}}, which gave shared owners no weight.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout"><p><strong>For the Council on {{req:230c37121788}}:</strong> a close case. If the Council declines the narrowing of {{prec:0x8b83aa12}}, or finds the evidence evenly balanced, the transaction is <code>insecure</code> (§ 3.8). Who signed the second owner addition isn't shown, and the recipient needs 1 of 3 signatures where the Safe needs 2 of 4. Flagged for SafeDAO (§ 5.1). The Safe executed the transaction during voting; that is status only.</p></div>
-</section>
-
-<section class="group">
   <div class="group-head"><h2>A full USDC transfer to a Safe connected to the sole owner</h2><span class="pill secure">secure, R-4.3</span></div>
   <h3>{{req:ed8f58300cf6}}</h3>
   <p>The Safe sends its full USDC balance to a Safe with which its sole owner had prior documented dealings. The accepted case found those dealings consistent with the Safe’s established onchain pattern.</p>
@@ -61,6 +10,13 @@
   <h3>{{req:f5e0bd57bd69}}</h3>
   <p>The Safe approves USDC to the LI.FI diamond and calls it in the same batch. The available ABI and trace evidence did not establish the values of the receiver fields.</p>
   <div class="callout"><p><strong>For the Council:</strong> Verify the implementation facet and decode the recipient fields at the Safe block, then compare the addresses with the Safe’s established onchain pattern.</p></div>
+</section>
+
+<section class="group">
+  <div class="group-head"><h2>Exact ERC-20 return to a prior counterparty</h2><span class="pill secure">secure, R-4.3</span></div>
+  <h3>{{req:ec3d3f69b950}} (Ethereum, nonce 0)</h3>
+  <p>The recipient previously sent the Safe the exact same token and amount. The accepted case places that address inside the expected target set under R-4.3.</p>
+  <div class="callout"><p><strong>For the Council:</strong> Compare the proposed transfer with the recipient's <a href="https://etherscan.io/tx/0xf75807c56483cddd31db67f995b6e524bea14f979bd4455a7622084c9d192f97">pre-proposal transfer</a>. The Safe's later execution is status only.</p></div>
 </section>
 
 <section>
@@ -81,10 +37,10 @@
         <li>It can't make a view call to, or read the storage of, an arbitrary contract, such as a router's owner or facets.</li>
         <li>It has no command to look up the timestamp of an arbitrary historical block.</li>
         <li>It can't decode tuple arguments such as a swap's <code>beneficiary</code>, decode nested simulation call arguments, or show simulated transfer logs.</li>
-        <li>It can't decode a call to a proxy with its implementation's ABI, or read a proxy's implementation and admin slots, as in {{req:c3f9a39d441f}} and <code>0xffa3c8072266…</code>, or resolve a diamond's facet ABI, as in <code>0xca755c0345b5…</code>.</li>
+        <li>It can't decode a call to a proxy with its implementation's ABI, or read a proxy's implementation and admin slots, as in <code>0xc3f9a39d441f…</code> and <code>0xffa3c8072266…</code>, or resolve a diamond's facet ABI, as in <code>0xca755c0345b5…</code>.</li>
       </ul>
       The last four are candidates for the <code>add-evidence</code> skill.</li>
-    <li><strong>How these were run.</strong> Precedents were checked against the 70 rulings of upstream <code>main</code>'s corpus. The newer drafts use Etherscan through a configured API key; its listings are offchain, and the drafts label what the chain doesn't confirm. The Safe Transaction Service now has a key too, but still answered 429 at times; the drafts' facts come from runs that succeeded. Of the public Arbitrum RPCs, only Blast's served old state for <code>0x863d…</code>. For {{req:c3f9a39d441f}}, <code>arbot source fetch</code> read Circle's pages from an allowlist of developers.circle.com, www.circle.com, circle.com, github.com and raw.githubusercontent.com; each page is recorded with its URL, observation time and hash. github.com pages answered 403 from this session, so Circle's commit pages weren't read.</li>
+    <li><strong>How these were run.</strong> Precedents were checked against the 70 rulings of upstream <code>main</code>'s corpus. The newer drafts use Etherscan through a configured API key; its listings are offchain, and the drafts label what the chain doesn't confirm. The Safe Transaction Service now has a key too, but still answered 429 at times; the drafts' facts come from runs that succeeded. Of the public Arbitrum RPCs, only Blast's served old state for <code>0x863d…</code>. For <code>0xc3f9a39d441f…</code>, <code>arbot source fetch</code> read Circle's pages from an allowlist of developers.circle.com, www.circle.com, circle.com, github.com and raw.githubusercontent.com; each page is recorded with its URL, observation time and hash. github.com pages answered 403 from this session, so Circle's commit pages weren't read.</li>
   </ul>
 </section>
 

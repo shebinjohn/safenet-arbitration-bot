@@ -1,0 +1,50 @@
+{
+  "chainId": 1,
+  "safeBlock": 26602452,
+  "safe": {
+    "address": "0x10bf82acdf6e39eafb8a1248fca54dfae4068466",
+    "codeHash": "0x4e381985ca68b3e5d27b4425fa581c19cf33146d3f887a3cfca96f55528ea46f",
+    "codeSize": 123,
+    "proxyVersion": "1.5.0",
+    "singleton": "0xff51a5898e281db6dfc7855790607438df2ca44b",
+    "singletonVersion": "1.5.0"
+  },
+  "target": {
+    "address": "0xe6bfd33f52d82ccb5b37e16d3dd81f9ffdabb195",
+    "codeHash": "0xb9d4fb00c8d70dd8b5d3e01401e734f86b2686ff0f31bb4e884e23c9c1ef893b",
+    "codeSize": 10754,
+    "self": false,
+    "contract": null
+  },
+  "calls": [
+    {
+      "kind": "root",
+      "to": {
+        "address": "0xe6bfd33f52d82ccb5b37e16d3dd81f9ffdabb195",
+        "codeHash": "0xb9d4fb00c8d70dd8b5d3e01401e734f86b2686ff0f31bb4e884e23c9c1ef893b",
+        "codeSize": 10754,
+        "self": false,
+        "contract": null
+      },
+      "value": 0,
+      "operation": "CALL",
+      "data": "0xa9059cbb000000000000000000000000738e8e6a0212d9f9f207f37a46c89e6abaa149d30000000000000000000000000000000000000000000000000de0b6b3a7640000",
+      "function": {
+        "name": "transfer",
+        "signature": "transfer(address,uint256)",
+        "args": [
+          {
+            "name": "to",
+            "type": "address",
+            "value": "0x738e8e6a0212d9f9f207f37a46c89e6abaa149d3"
+          },
+          {
+            "name": "value",
+            "type": "uint256",
+            "value": 1000000000000000000
+          }
+        ]
+      }
+    }
+  ]
+}

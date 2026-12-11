@@ -1,0 +1,78 @@
+{
+  "chainId": 1,
+  "safeBlock": 26602452,
+  "txHash": "0xf75807c56483cddd31db67f995b6e524bea14f979bd4455a7622084c9d192f97",
+  "block": 26602445,
+  "blockTime": "2026-12-10T21:18:59Z",
+  "status": "success",
+  "from": "0x46565eedb0bb948ae787dd105cce300f736da28e",
+  "to": "0x781388759eacb9892f60d77d9a99c9be2f7f4ada",
+  "events": [
+    {
+      "logIndex": 13,
+      "emitter": "0x781388759eacb9892f60d77d9a99c9be2f7f4ada",
+      "topics": [
+        "0x668e8979c199762c9466f312f060a297691ce035f6a99ac73a803ba7c5821875",
+        "0x0002787b681456dfa67e48277086603da115df2738039fa2f3c165fbb7e32454"
+      ],
+      "data": "0x8e94e78386c1e5f9b4f61976be5f1db4db2e7d4a3b23462bda4932248e9b829b",
+      "event": null
+    },
+    {
+      "logIndex": 14,
+      "emitter": "0xe6bfd33f52d82ccb5b37e16d3dd81f9ffdabb195",
+      "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x000000000000000000000000738e8e6a0212d9f9f207f37a46c89e6abaa149d3",
+        "0x00000000000000000000000010bf82acdf6e39eafb8a1248fca54dfae4068466"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000",
+      "event": {
+        "name": "Transfer",
+        "signature": "Transfer(address,address,uint256)",
+        "args": [
+          {
+            "name": "from",
+            "type": "address",
+            "value": "0x738e8e6a0212d9f9f207f37a46c89e6abaa149d3"
+          },
+          {
+            "name": "to",
+            "type": "address",
+            "value": "0x10bf82acdf6e39eafb8a1248fca54dfae4068466"
+          },
+          {
+            "name": "value",
+            "type": "uint256",
+            "value": 1000000000000000000
+          }
+        ]
+      }
+    },
+    {
+      "logIndex": 15,
+      "emitter": "0x738e8e6a0212d9f9f207f37a46c89e6abaa149d3",
+      "topics": [
+        "0x442e715f626346e8c54381002da614f62bee8d27386535b2521ec8540898556e",
+        "0xc5cf38d79887f79e128b6eca8b430bac70f25564fca2f3c165fbb7e32454e5ab"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "event": {
+        "name": "ExecutionSuccess",
+        "signature": "ExecutionSuccess(bytes32,uint256)",
+        "args": [
+          {
+            "name": "txHash",
+            "type": "bytes32",
+            "value": "0xc5cf38d79887f79e128b6eca8b430bac70f25564fca2f3c165fbb7e32454e5ab"
+          },
+          {
+            "name": "payment",
+            "type": "uint256",
+            "value": 0
+          }
+        ]
+      }
+    }
+  ]
+}

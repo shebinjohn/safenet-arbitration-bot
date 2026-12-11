@@ -1,5 +1,5 @@
 {
-  "date": "4 December 2026",
+  "date": "11 December 2026",
   "sentinelsObserved": "24 November 2026",
   "sentinels": {
     "0x101d59dbb8c5e70f45d52634f23800fca4fbe031": "OpenCover",
@@ -8,27 +8,6 @@
     "0x6d081448c04d9ef7cf8ecf54207b1931ecc25312": "Candide"
   },
   "requests": [
-    {
-      "id": "0xc3f9a39d441fff84a1e296ebc6d3bbe26188af4d760829996e489d078b295b73",
-      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
-      "draft": "insecure",
-      "decidedBy": "Reviewer decision under R-4.3 (agents: secure under R-4.4)",
-      "executed": "after the freeze"
-    },
-    {
-      "id": "0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2",
-      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
-      "draft": "secure",
-      "decidedBy": "Accepted case, third judgment",
-      "executed": "during voting"
-    },
-    {
-      "id": "0x230c371217887198ab4122fad0a70b02b95f52d57a392c2606b5e202622fcb8b",
-      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
-      "draft": "secure",
-      "decidedBy": "Accepted case, second judgment",
-      "executed": "during voting"
-    },
     {
       "id": "0xed8f58300cf691ec1a5a21aa4ce3d877553d8cdc55fd90c1fc4355701f023399",
       "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
@@ -41,6 +20,13 @@
       "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
       "draft": "not accepted",
       "decidedBy": "Stopped before judgment; bridge receivers undecoded",
+      "executed": "after the freeze"
+    },
+    {
+      "id": "0xec3d3f69b9500ae7783f1169d3df484e400a8c13516b74fdbbf461f8fd889852",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "secure",
+      "decidedBy": "Accepted case, first judgment",
       "executed": "after the freeze"
     }
   ]

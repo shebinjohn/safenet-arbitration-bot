@@ -1,0 +1,71 @@
+{
+  "request": "0xec3d3f69b9500ae7783f1169d3df484e400a8c13516b74fdbbf461f8fd889852",
+  "state": "FROZEN",
+  "safe": "0x10bf82acdf6e39eafb8a1248fca54dfae4068466",
+  "chainId": 1,
+  "safeBlock": 26602452,
+  "safeTxHash": "0xbfc5e464a5bec8f155b8c4a3589d8706758807b2fe9c5c932234d135de9c1054",
+  "nonce": {
+    "transaction": 0,
+    "safeAtSafeBlock": 0,
+    "safeAtLatest": 1,
+    "latestBlock": 26606003,
+    "stale": false,
+    "consumedAfterSafeBlock": true
+  },
+  "execution": {
+    "status": "executed",
+    "txHash": "0x7ade11933fad0cbb44a3b4c1a2180f6b2901238986e52abe02b6b49e809430f1",
+    "block": 26602575,
+    "blockTime": "2026-12-10T21:44:59Z",
+    "success": true,
+    "safeTxHash": "0xbfc5e464a5bec8f155b8c4a3589d8706758807b2fe9c5c932234d135de9c1054",
+    "source": "service",
+    "reason": "The Safe Transaction Service names transaction 0x7ade11933fad0cbb44a3b4c1a2180f6b2901238986e52abe02b6b49e809430f1, whose receipt has the Safe's ExecutionSuccess log of the Safe transaction hash, in block 26602575.",
+    "service": {
+      "url": "https://api.safe.global/tx-service/eth",
+      "observedAt": "2026-12-11T09:14:31Z"
+    },
+    "scanned": null
+  },
+  "timing": {
+    "value": "after-freeze",
+    "execution": {
+      "block": 26602575,
+      "time": "2026-12-10T21:44:59Z"
+    },
+    "proposal": {
+      "block": 49722876,
+      "time": "2026-12-10T21:20:35Z"
+    },
+    "commitDeadline": {
+      "block": 49722882,
+      "reached": true,
+      "time": "2026-12-10T21:21:05Z"
+    },
+    "revealDeadline": {
+      "block": 49722888,
+      "reached": true,
+      "time": "2026-12-10T21:21:35Z"
+    },
+    "frozen": {
+      "block": 49722883,
+      "time": "2026-12-10T21:21:10Z"
+    },
+    "resolved": null,
+    "now": {
+      "block": 49731313,
+      "time": "2026-12-11T09:14:30Z"
+    }
+  },
+  "queue": {
+    "fromBlock": 49480956,
+    "toBlock": 49731312,
+    "proposals": []
+  },
+  "notes": [
+    "Effects after the Safe block aren't evidence (Charter § 3.6): this status reports facts about the proposal, not evidence of its effects.",
+    "The Safe used the transaction's nonce 0 after the Safe block 26602452: its nonce is 1 at the latest block 26606003.",
+    "The Safe transaction was executed at 2026-12-10T21:44:59Z, after-freeze: the proposal was at 2026-12-10T21:20:35Z, on Gnosis Chain."
+  ]
+}

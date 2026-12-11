@@ -1,0 +1,27 @@
+{
+  "safe": "0x10bf82acdf6e39eafb8a1248fca54dfae4068466",
+  "chainId": 1,
+  "fromBlock": 0,
+  "toBlock": 26602452,
+  "direction": "in",
+  "transfers": [
+    {
+      "type": "erc20",
+      "block": 26602445,
+      "blockTime": "2026-12-10T21:18:59Z",
+      "txHash": "0xf75807c56483cddd31db67f995b6e524bea14f979bd4455a7622084c9d192f97",
+      "logIndex": 14,
+      "token": "0xe6bfd33f52d82ccb5b37e16d3dd81f9ffdabb195",
+      "from": "0x738e8e6a0212d9f9f207f37a46c89e6abaa149d3",
+      "to": "0x10bf82acdf6e39eafb8a1248fca54dfae4068466",
+      "value": 1000000000000000000
+    }
+  ],
+  "service": {
+    "url": "https://api.safe.global/tx-service/eth",
+    "observedAt": "2026-12-11T09:13:15Z",
+    "listed": 1,
+    "blocks": 1,
+    "unmatched": 0
+  }
+}

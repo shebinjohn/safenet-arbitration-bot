@@ -1,5 +1,5 @@
 {
-  "id": "0x230c371217887198ab4122fad0a70b02b95f52d57a392c2606b5e202622fcb8b",
+  "id": "0xec3d3f69b9500ae7783f1169d3df484e400a8c13516b74fdbbf461f8fd889852",
   "oracle": "0x4f61b8832978e83b80d69551aef07557dbe41d03",
   "charter": "charter.safenet-gov.eth",
   "feeToken": {
@@ -13,61 +13,61 @@
     "bond": 800000000,
     "slashAmount": 400000,
     "daoFeeShare": 0,
-    "commitDeadline": 49600207,
-    "revealDeadline": 49600213
+    "commitDeadline": 49722882,
+    "revealDeadline": 49722888
   },
   "fee": 400000,
   "proposal": {
     "consensus": "0xc855761d619f6002923507ce68b84d7689c2aa96",
-    "block": 49600201,
-    "time": "2026-12-03T15:56:55Z",
-    "ethereumBlock": 26550652,
-    "ethereumBlockTime": "2026-12-03T15:56:47Z",
-    "safeBlock": 26550652,
-    "safeBlockTime": "2026-12-03T15:56:47Z",
-    "txHash": "0xdd46c24e4443714046cf166c29b77276f49819e772646eec7b55971df3ba5909",
-    "epoch": 34444,
+    "block": 49722876,
+    "time": "2026-12-10T21:20:35Z",
+    "ethereumBlock": 26602452,
+    "ethereumBlockTime": "2026-12-10T21:20:23Z",
+    "safeBlock": 26602452,
+    "safeBlockTime": "2026-12-10T21:20:23Z",
+    "txHash": "0x7ef9e99b1f7529f518b50a3edc1af2ba633f1cb42552f381149f91c2757ffa8c",
+    "epoch": 34529,
     "oracleData": "0x",
-    "safeTxHash": "0xffb3257c233a5ea9fa22b215495991189674b5aa166b576f9f713c34a5b8b047",
+    "safeTxHash": "0xbfc5e464a5bec8f155b8c4a3589d8706758807b2fe9c5c932234d135de9c1054",
     "transaction": {
       "chainId": 1,
-      "safe": "0x6444b311593b9e976847a66bd07e2648fd7a6481",
-      "to": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "safe": "0x10bf82acdf6e39eafb8a1248fca54dfae4068466",
+      "to": "0xe6bfd33f52d82ccb5b37e16d3dd81f9ffdabb195",
       "value": 0,
-      "data": "0xa9059cbb0000000000000000000000003aae4bbdab7b385d60569a58618893d5e879c2590000000000000000000000000000000000000000000000000000000003acb450",
+      "data": "0xa9059cbb000000000000000000000000738e8e6a0212d9f9f207f37a46c89e6abaa149d30000000000000000000000000000000000000000000000000de0b6b3a7640000",
       "operation": "CALL",
       "safeTxGas": 0,
       "baseGas": 0,
       "gasPrice": 0,
       "gasToken": "0x0000000000000000000000000000000000000000",
       "refundReceiver": "0x0000000000000000000000000000000000000000",
-      "nonce": 7
+      "nonce": 0
     }
   },
   "votes": [
     {
       "sentinel": "0xc84a0928632382e75c543acced101b9525027362",
       "bond": 800000000,
-      "vote": "APPROVED",
-      "reason": "",
-      "rules": []
-    },
-    {
-      "sentinel": "0x6d081448c04d9ef7cf8ecf54207b1931ecc25312",
-      "bond": 800000000,
       "vote": "DENIED",
       "reason": "R-4.3",
       "rules": [
         "R-4.3"
       ]
+    },
+    {
+      "sentinel": "0x6d081448c04d9ef7cf8ecf54207b1931ecc25312",
+      "bond": 800000000,
+      "vote": "APPROVED",
+      "reason": "",
+      "rules": []
     }
   ],
   "disputedRules": [
     "R-4.3"
   ],
   "arbitration": {
-    "frozenBlock": 49600208,
-    "deadline": 50084048,
+    "frozenBlock": 49722883,
+    "deadline": 50206723,
     "outcome": "pending"
   }
 }

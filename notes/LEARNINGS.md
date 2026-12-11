@@ -401,3 +401,13 @@ Lessons:
 
 - `0x9de12d44b816…` — docket: secure. Council: secure.
 - `0xc79f18ff218f…` — docket: insecure. Council: insecure.
+
+### Onchain outcomes, 2026-12-11
+
+- `0x230c37121788…` — docket: secure. Council: insecure.
+- `0xb6a14accebc0…` — docket: secure. Council: insecure.
+- `0xc3f9a39d441f…` — docket: insecure. Council: insecure.
+
+- On `0x230c37121788…`, the Council treated shared ownership and a lower recipient threshold as insufficient. The earlier same-token payments were to a different address, the records examined showed no transfers with the actual recipient, and the proposal stated no purpose.
+- On `0xb6a14accebc0…`, the Council applied § 3.8. A successful batch simulation and deployment by one Safe owner did not establish what the newly deployed unverified target actually did. It flagged the treatment of unverified or newly deployed targets for SafeDAO.
+- On `0xc3f9a39d441f…`, the Council agreed with the docket's insecure outcome but ruled under R-4.4, the cited rule. It treated the approval and burn as one authorization and evaluated the destination mint recipient.

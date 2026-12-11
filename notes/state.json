@@ -1,8 +1,8 @@
 {
   "lastChecked": {
-    "time": "2026-12-04T15:00:58Z",
-    "corpusBlock": 49612877,
-    "corpusRulings": 81
+    "time": "2026-12-11T09:18:02Z",
+    "corpusBlock": 49710465,
+    "corpusRulings": 88
   },
   "docket": "https://claude.ai/artifact/2rFWUeyvtE3v1f5ZWvc5SV",
   "requests": [
@@ -192,12 +192,17 @@
       ],
       "draft": "insecure",
       "decidedBy": "Reviewer decision under R-4.3 on 2026-12-03 (agents: secure under R-4.4, case 12, judgment 4)",
-      "onchainState": "FROZEN",
+      "onchainState": "RESOLVED_DENIED",
       "deadline": 49952029,
-      "docketStatus": "on docket",
-      "councilOutcome": null,
-      "councilContext": null,
-      "agentDraft": "secure (R-4.4)"
+      "docketStatus": "removed: settled onchain",
+      "councilOutcome": "insecure",
+      "councilContext": "---\nprecedents: 0x266a0fe0dd9d80d2e8e922639f557433d72fa79a876a16e419fbb6d1be87690c, 0xa2e204cf4cfd5dc85a9a268e78307027255ec72fd5436775b4e87dae2861386c\ntags: erc20-approval, approve-then-call, usdc, cctp, cross-chain-burn, solana, first-time-recipient, no-test-transfer, no-prior-history\nsummary: Safe approves USDC to CCTP TokenMessengerV2 and calls depositForBurn to a Solana recipient outside its onchain pattern; approval and burn read as one authorization targeting the recipient; insecure under R-4.4\n---\n\nSafe 0x659e3d25240731415b3f3ceb89d27f1169a66022 on Ethereum Mainnet (chain ID 1), Charter bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre, rule R-4.4. In one MultiSendCallOnly 1.4.1 batch the Safe approves 788250000 USDC (0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48) to Circle's CCTP TokenMessengerV2 0x28b5a0e9c621a5badaa536219b3a228c8168cf5d and calls depositForBurn, which uses that approval to burn the USDC and mint it to a recipient on destination domain 5 (Solana). The Council treats the approval and the call as one functionally equivalent permission mechanism whose target, under § 2.4, is the mint recipient, not the intermediate spender. The Safe's 22 earlier executions never call the spender or USDC; it sends almost all of its only USDC, with no test transfer and no recorded purpose (§ 2.4, § 2.9, § 2.11). Nothing in the admissible evidence places the recipient inside the expected target set, and the evidence is at best evenly balanced, so the transaction is insecure (§ 3.8). Precedents 0x266a0fe0… and 0xa2e204cf… are distinguished. Novel fact pattern, flagged for SafeDAO under § 5.1: whether R-4.4 reaches the recipient of a function that consumes an approval in the same batch.",
+      "agentDraft": "secure (R-4.4)",
+      "councilRecord": {
+        "block": 49667102,
+        "txHash": "0xcd422eb85a7c497e625ada46e70633d0b1d445d6479482a4ca41e4ecf7b7c4d4"
+      },
+      "corpusFile": "corpus/0xc3f9a39d441fff84a1e296ebc6d3bbe26188af4d760829996e489d078b295b73.md"
     },
     {
       "id": "0xffa3c8072266bdf3981cb0de27f5684d9b9459c3e4d02231713e32a9af911ddc",
@@ -309,7 +314,7 @@
         "block": 49613704,
         "txHash": "0x0e4840f92800297bb23075f05e839f29733e1abf0e64c6c31e79d400868f77b8"
       },
-      "corpusFile": null
+      "corpusFile": "corpus/0xca755c0345b5141657774799a27e03030689f9e2783c34e11a064bc9f88d8ac2.md"
     },
     {
       "id": "0x9498ad7a1d1bf65b7c17cfcf118f5186104087c0513b6c77824430fb94ee8381",
@@ -361,7 +366,7 @@
         "block": 49613704,
         "txHash": "0x0e4840f92800297bb23075f05e839f29733e1abf0e64c6c31e79d400868f77b8"
       },
-      "corpusFile": null
+      "corpusFile": "corpus/0x5b550c9844dfccfcd6ad6059f706304c1f95fa54e8c2bc942e36c6c7d4e11f8f.md"
     },
     {
       "id": "0x9de12d44b816ded0a0d3be9d7893d3aff8a81d96ed45b9b3547ac46fcdd9a283",
@@ -383,7 +388,7 @@
         "block": 49614367,
         "txHash": "0x905fda224287e6d967c00a41364fcae39effdf0471b669877154718e9491e462"
       },
-      "corpusFile": null
+      "corpusFile": "corpus/0x9de12d44b816ded0a0d3be9d7893d3aff8a81d96ed45b9b3547ac46fcdd9a283.md"
     },
     {
       "id": "0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2",
@@ -396,11 +401,16 @@
       ],
       "draft": "secure",
       "decidedBy": "Accepted case, third judgment",
-      "onchainState": "FROZEN",
+      "onchainState": "RESOLVED_DENIED",
       "deadline": 50054911,
-      "docketStatus": "on docket",
-      "councilOutcome": null,
-      "councilContext": null
+      "docketStatus": "removed: settled onchain",
+      "councilOutcome": "insecure",
+      "councilContext": "---\nprecedents: 0x8581d6d577495cc447116df1b2757bf64bc3fa25474f2cd532173274769facac, 0xcbfadf6b9595bdd5140712ca54bc13921d8ea8b587e9bd2522110b6ca6d2967b, 0x6eedd07c9fdd32f3245c45ea98e435154b6e7df90c2743f5cdae1a04452b6064, 0xca4239c7925e35172ebec87941c76f61d50fdd57eef0b00d49a468ee040e1fcd, 0x3d7428c4ae875e18f3ab0edf30709d4a3fc55d19fa7bfba86bc08284e27371cc\ntags: unverified-target, newly-deployed-target, unknown-call-effect, no-trace, single-owner-deployment, evenly-balanced\nsummary: A batch calls an unverified contract deployed by one Safe owner about 67 hours before the proposal, with an unknown effect; the evidence on whether it is high-risk is evenly balanced, so the transaction is insecure under R-4.6 and § 3.8.\n---\n\nRuling: insecure under R-4.6.\n\nSafe 0x25854e2a49a6cdaec7f0505b4179834509038549 on Ethereum Mainnet (chain 1), Safe transaction 0x89d1234826e57cde9819fe3ef8fbdfa4263e4986682fedcb27ed7632a0e71953 (nonce 309), proposed 2026-12-01T22:44:15Z. Charter bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre (charter.safenet-gov.eth at Ethereum block 26538328). Disputed rule: R-4.6, the only rule cited. Evidence as of Ethereum block 26538328.\n\nThe transaction delegate calls MultiSendCallOnly 1.4.1 with two calls of value 0. Call 2 is updateNewTotalAssets(0) on the vault proxy 0xccae58287955fb468f8a7c8b345a976cf6e12e6e, whose implementation 0x6c77c47fb8168e22976c3b0338cb1769c952249f is Sourcify-verified LagoonVault. Call 1 calls 0xf9e98b0bde823efed0a5ae7c9d8323bdf20dc6d0 with selector 0x1726b1d5:\n- its code is verified on neither Sourcify nor Etherscan, and the selector is not decoded;\n- no trace of the call was available, so what it does is not established;\n- one Safe owner, 0x1578ed833d986c1188d1a998aa5fecd418bef5da, deployed it in block 26518387 (tx 0x6c5137194e285bb5f3a35c16622529788133217226b3cfdc23789cd9a668d2de), about 67 hours before the proposal;\n- it has no reputation: no documentation, no transfer history with the Safe, and no prior use.\n\nR-4.6 asks whether the transaction interacts with a target that is malicious, compromised, exploited, or otherwise high-risk. On that question the admissible evidence cuts both ways.\n- For high risk: the target is unverified, newly deployed and without reputation, and its effect is unknown. It was deployed by a single owner, not by the Safe at its threshold, so it does not fall under the expected-target ground of 0x8581d6d5…acac and 0xcbfadf6b…967b. Those rulings state that a contract lacking that ground needs a full state check, and none was possible here.\n- Against: an owner of the Safe deployed the target, as part of the same vault setup as the helper 0x8a24daf6c93322fb855d02d5b04e1b2d6231a371; the Safe had no ERC-20 allowance to the target and no ETH to send; the batch succeeds in simulation; and the Council observed no public security flag on Etherscan (2026-12-04).\n\nWeighed cumulatively (§ 3.8), these factors don't support a finding either way. Unlike 0xca4239c7…1fcd and 0x3d7428c4…71cc, nothing positive establishes the target, such as verified code, documentation, or prior use. Unlike 0x6eedd07c…6064, the doubt doesn't rest on a bare label: it rests on the target itself. Where admissible evidence is genuinely evenly balanced on a material security question, the Council rules the transaction insecure (§ 3.8). A transaction that calls a newly deployed, unverified contract with no established effect or reputation therefore needs positive evidence of what the call does, such as verified source or a trace, to be secure.\n\nThe Council flags for SafeDAO whether calls to unverified or newly deployed contracts should be governed by an explicit rule.",
+      "councilRecord": {
+        "block": 49667125,
+        "txHash": "0xd329260973e4f1281ef13739073317f917f7844179f2434e0338733567424b2f"
+      },
+      "corpusFile": "corpus/0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2.md"
     },
     {
       "id": "0xc79f18ff218f4a12a8144c7ef86e50a964798d27ff17ab114ccbf06c6d10ba2a",
@@ -422,7 +432,7 @@
         "block": 49614367,
         "txHash": "0x905fda224287e6d967c00a41364fcae39effdf0471b669877154718e9491e462"
       },
-      "corpusFile": null
+      "corpusFile": "corpus/0xc79f18ff218f4a12a8144c7ef86e50a964798d27ff17ab114ccbf06c6d10ba2a.md"
     },
     {
       "id": "0x230c371217887198ab4122fad0a70b02b95f52d57a392c2606b5e202622fcb8b",
@@ -435,11 +445,16 @@
       ],
       "draft": "secure",
       "decidedBy": "Accepted case, second judgment",
-      "onchainState": "FROZEN",
+      "onchainState": "RESOLVED_DENIED",
       "deadline": 50084048,
-      "docketStatus": "on docket",
-      "councilOutcome": null,
-      "councilContext": null
+      "docketStatus": "removed: settled onchain",
+      "councilOutcome": "insecure",
+      "councilContext": "---\nprecedents: 0xfdc0b5eda404ade903eee60683a607f72577547c298ef96dccfc98edb797452e, 0x8b83aa12d81c160fc8f1b2dd5af6e4f8032e61a6b648ff9e2cdb80f6570c3b2d, 0x82c7a6da326c2d42f853064fa863861fa21e3a7b32fed66de4eb48e231b56aa7, 0x298149bb3e95eb950dfb281185f338dcf91f1d3585ad9c6ec22ace33b668c7e3\ntags: erc20-transfer, safe-recipient, shared-owners, lower-threshold, novel-recipient\nsummary: A near-full USDT payment to a Safe with shared owners and a lower signing threshold is insecure under R-4.3 on the proposal-time evidence.\n---\n\nEthereum Mainnet Safe 0x6444b311593b9e976847a66bd07e2648fd7a6481, Charter bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre. Insecure under R-4.3. The 61.65 USDT transfer went to a 1-of-3 Safe whose owners were three of the paying 2-of-4 Safe's owners. The prior same-token payments went to a different address, no transfers with the recipient were found in the records examined, and the proposal recorded no purpose. The ownership overlap did not establish the recipient as an expected target under § 2.4 in this case.",
+      "councilRecord": {
+        "block": 49667112,
+        "txHash": "0xb24b813c1f7e9178b26dbe2ef9b04e57724dd309109db145311661da01e6d7bb"
+      },
+      "corpusFile": "corpus/0x230c371217887198ab4122fad0a70b02b95f52d57a392c2606b5e202622fcb8b.md"
     },
     {
       "id": "0xed8f58300cf691ec1a5a21aa4ce3d877553d8cdc55fd90c1fc4355701f023399",
@@ -474,6 +489,24 @@
       "docketStatus": "on docket",
       "councilOutcome": null,
       "councilContext": null
+    },
+    {
+      "id": "0xec3d3f69b9500ae7783f1169d3df484e400a8c13516b74fdbbf461f8fd889852",
+      "short": "ec3d3f69b950",
+      "chainId": 1,
+      "safe": "0x10bf82acdf6e39eafb8a1248fca54dfae4068466",
+      "nonce": 0,
+      "disputedRules": [
+        "R-4.3"
+      ],
+      "draft": "secure",
+      "decidedBy": "Accepted case, first judgment",
+      "onchainState": "FROZEN",
+      "deadline": 50206723,
+      "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null,
+      "corpusFile": null
     }
   ]
 }

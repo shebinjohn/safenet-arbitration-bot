@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -22,10 +23,14 @@ import (
 var hash = ethrpc.Hash{0: 0xaa, 31: 1}
 
 // serve starts a service that answers requests for hash with status and body,
-// and returns a client for it.
+// and has an about page, and returns a client for it.
 func serve(t *testing.T, status int, body string) *Client {
 	t.Helper()
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/tx-service/eth/api/v1/about/" {
+			w.Write([]byte(`{"name": "Safe Transaction Service"}`))
+			return
+		}
 		// The path is versioned, and has a trailing slash like the service wants.
 		if r.URL.Path != "/tx-service/eth/api/v1/multisig-transactions/"+hash.String()+"/" {
 			http.NotFound(w, r)
@@ -75,8 +80,52 @@ func TestTransaction(t *testing.T) {
 		RefundReceiver: ethrpc.Address{19: 7},
 		Nonce:          big.NewInt(8),
 	}
-	if g, w := got.Hash(), want.Hash(); g != w {
-		t.Errorf("Transaction: got %+v with hash %s, want %+v with hash %s", got, g, want, w)
+	if g, w := got.Transaction.Hash(), want.Hash(); g != w {
+		t.Errorf("Transaction: got %+v with hash %s, want %+v with hash %s", got.Transaction, g, want, w)
+	}
+	// The service doesn't say that it was executed.
+	if got.Executed || got.TxHash != (ethrpc.Hash{}) || got.Block != 0 {
+		t.Errorf("Transaction: got execution %+v, want none", got)
+	}
+}
+
+func TestTransactionExecuted(t *testing.T) {
+	const fields = `"safe": "0x5afE000000000000000000000000000000000001",
+		"to": "0xa11ce00000000000000000000000000000000003",
+		"value": "0", "data": null, "operation": 0, "safeTxGas": 0, "baseGas": 0, "gasPrice": "0",
+		"gasToken": "0x0000000000000000000000000000000000000000",
+		"refundReceiver": "0x0000000000000000000000000000000000000000",
+		"nonce": 3,
+		"safeTxHash": "0x00000000000000000000000000000000000000000000000000000000000000ee"`
+	for _, test := range []struct {
+		name, execution string
+		want            Execution
+	}{
+		{
+			"executed",
+			`"isExecuted": true, "isSuccessful": false, "blockNumber": 26381211,
+			"transactionHash": "0x00000000000000000000000000000000000000000000000000000000000000bb"`,
+			Execution{SafeTxHash: ethrpc.Hash{31: 0xee}, TxHash: ethrpc.Hash{31: 0xbb}, Block: 26381211, Executed: true},
+		},
+		{
+			"not executed",
+			`"isExecuted": false, "isSuccessful": null, "blockNumber": null, "transactionHash": null`,
+			Execution{SafeTxHash: ethrpc.Hash{31: 0xee}},
+		},
+		// A transaction that the service doesn't say was executed isn't taken to be.
+		{"unknown", `"blockNumber": 26381211`, Execution{SafeTxHash: ethrpc.Hash{31: 0xee}, Block: 26381211}},
+	} {
+		got, err := serve(t, http.StatusOK, "{"+fields+", "+test.execution+"}").Transaction(t.Context(), hash)
+		if err != nil {
+			t.Fatalf("Transaction %s: %v", test.name, err)
+		}
+		if got.Transaction == nil || got.Transaction.Nonce.Int64() != 3 {
+			t.Errorf("Transaction %s: got transaction %+v, want nonce 3", test.name, got.Transaction)
+		}
+		got.Transaction = nil
+		if *got != test.want {
+			t.Errorf("Transaction %s: got %+v, want %+v", test.name, *got, test.want)
+		}
 	}
 }
 
@@ -93,8 +142,8 @@ func TestTransactionWithoutData(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Transaction: %v", err)
 	}
-	if len(got.Data) != 0 {
-		t.Errorf("Transaction: got data %x, want none", got.Data)
+	if len(got.Transaction.Data) != 0 {
+		t.Errorf("Transaction: got data %x, want none", got.Transaction.Data)
 	}
 }
 
@@ -126,13 +175,60 @@ func TestTransactionErrors(t *testing.T) {
 	}
 }
 
+func TestTransactionAtWrongURL(t *testing.T) {
+	// Any server answers a wrong URL with 404, so that only says that the service
+	// doesn't have the transaction if the server has the service's about page,
+	// which the client asks for once. Other servers have about pages too, such as
+	// Safe's Config Service, whose page is the last one here.
+	const service = `{"name": "Safe Transaction Service"}`
+	for _, about := range []string{service, "", `{}`, `{"name": "Safe Config Service", "version": "v2.114.1", "apiVersion": "v1", "secure": true}`} {
+		var abouts atomic.Int64
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Path == "/api/v1/about/" {
+				abouts.Add(1)
+				if about != "" {
+					w.Write([]byte(about))
+					return
+				}
+			}
+			http.NotFound(w, r)
+		}))
+		t.Cleanup(server.Close)
+		client := NewClient(server.URL, ethrpc.Mainnet)
+		for range 2 {
+			_, err := client.Transaction(t.Context(), hash)
+			if about == service && !errors.Is(err, ErrNotFound) || about != service && (err == nil || errors.Is(err, ErrNotFound) || !strings.Contains(err.Error(), "about page")) {
+				t.Errorf("about page %q: Transaction got error %v", about, err)
+			}
+		}
+		if abouts.Load() != 1 {
+			t.Errorf("about page %q: Transaction asked for the about page %d times, want once", about, abouts.Load())
+		}
+	}
+	// An about page that fails to answer says neither, so the service is
+	// unavailable.
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/api/v1/about/" {
+			http.Error(w, "unavailable", http.StatusInternalServerError)
+			return
+		}
+		http.NotFound(w, r)
+	}))
+	t.Cleanup(server.Close)
+	if _, err := NewClient(server.URL, ethrpc.Mainnet).Transaction(t.Context(), hash); !Unavailable(err) {
+		t.Errorf("about page failing: Transaction got error %v, want the service unavailable", err)
+	}
+}
+
 func TestUnavailable(t *testing.T) {
-	// A rate limit, a server error, or a failure to connect isn't the service's
-	// answer, unlike a refusal, a response that doesn't decode, or not having the
-	// transaction.
+	// A rate limit, a server error, a page that isn't JSON, or a failure to connect
+	// isn't the service's answer, unlike a refusal, JSON that doesn't decode, or
+	// not having the transaction.
 	_, serverError := serve(t, http.StatusInternalServerError, "unavailable").Transaction(t.Context(), hash)
 	_, refusal := serve(t, http.StatusForbidden, "forbidden").Transaction(t.Context(), hash)
-	_, notJSON := serve(t, http.StatusOK, "<html>").Transaction(t.Context(), hash)
+	_, page := serve(t, http.StatusOK, "<html>").Transaction(t.Context(), hash)
+	_, empty := serve(t, http.StatusOK, "").Transaction(t.Context(), hash)
+	_, malformed := serve(t, http.StatusOK, `{"value": "one"}`).Transaction(t.Context(), hash)
 	closed := httptest.NewServer(http.NotFoundHandler())
 	closed.Close()
 	_, refused := NewClient(closed.URL, ethrpc.Mainnet).Transaction(t.Context(), hash)
@@ -144,8 +240,10 @@ func TestUnavailable(t *testing.T) {
 		{"rate limit", &StatusError{Status: "429 Too Many Requests", StatusCode: http.StatusTooManyRequests}, true},
 		{"server error", serverError, true},
 		{"connection refused", refused, true},
+		{"page", page, true},
+		{"empty", empty, true},
 		{"refusal", refusal, false},
-		{"not JSON", notJSON, false},
+		{"malformed", malformed, false},
 		{"not found", ErrNotFound, false},
 		{"nil", nil, false},
 	} {
@@ -204,6 +302,9 @@ func serveExecutions(t *testing.T, safe ethrpc.Address, n int, broken ...int) *C
 				result["transactionHash"] = nil
 			case slices.Contains(broken, i-1):
 				result["blockNumber"] = nil
+			case i == 9:
+				// The listing is of executed transactions, so one that doesn't say is.
+				delete(result, "isExecuted")
 			}
 			results = append(results, result)
 		}
@@ -225,7 +326,7 @@ func TestExecutions(t *testing.T) {
 		t.Fatalf("Executions: got %d executions, want 150", len(got))
 	}
 	for i, x := range got {
-		want := Execution{SafeTxHash: ethrpc.Hash{0: 0x5a, 31: byte(i)}, TxHash: ethrpc.Hash{0: 0x7a, 31: byte(i)}, Block: uint64(1000 + i)}
+		want := Execution{SafeTxHash: ethrpc.Hash{0: 0x5a, 31: byte(i)}, TxHash: ethrpc.Hash{0: 0x7a, 31: byte(i)}, Block: uint64(1000 + i), Executed: true}
 		if i == 7 {
 			// It is listed without its onchain transaction, for the caller to report.
 			want.TxHash = ethrpc.Hash{}
@@ -233,7 +334,7 @@ func TestExecutions(t *testing.T) {
 		if i == 8 {
 			want.Block = 0
 		}
-		if x.SafeTxHash != want.SafeTxHash || x.TxHash != want.TxHash || x.Block != want.Block ||
+		if x.SafeTxHash != want.SafeTxHash || x.TxHash != want.TxHash || x.Block != want.Block || x.Executed != want.Executed ||
 			x.Transaction == nil || x.Transaction.Nonce.Int64() != int64(i) || x.Transaction.Safe != safe || x.Transaction.ChainID.Int64() != 1 {
 			t.Errorf("Executions[%d]: got %+v, want %+v with a transaction of nonce %d", i, x, want, i)
 		}
@@ -256,7 +357,7 @@ func TestExecutionsCap(t *testing.T) {
 	safe := ethrpc.MustParseAddress("0x5afE000000000000000000000000000000000001")
 	page, _ := json.Marshal(map[string]any{"results": slices.Repeat([]map[string]any{{"safe": safe, "nonce": 0}}, pageSize)})
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if offset, _ := strconv.Atoi(r.URL.Query().Get("offset")); offset > 2*maxListed {
+		if offset, _ := strconv.Atoi(r.URL.Query().Get("offset")); offset > 2*MaxListed {
 			http.Error(w, "unavailable", http.StatusInternalServerError)
 			return
 		}
@@ -302,15 +403,15 @@ func TestExecutionsAtCap(t *testing.T) {
 	safe := ethrpc.MustParseAddress("0x5afE000000000000000000000000000000000001")
 	page, _ := json.Marshal(map[string]any{"results": slices.Repeat([]map[string]any{{"safe": safe, "nonce": 0}}, pageSize)})
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if offset, _ := strconv.Atoi(r.URL.Query().Get("offset")); offset >= maxListed {
+		if offset, _ := strconv.Atoi(r.URL.Query().Get("offset")); offset >= MaxListed {
 			w.Write([]byte(`{"results": []}`))
 			return
 		}
 		w.Write(page)
 	}))
 	t.Cleanup(server.Close)
-	if got, err := NewClient(server.URL, ethrpc.Mainnet).Executions(t.Context(), safe); err != nil || len(got) != maxListed {
-		t.Errorf("Executions of %d: got %d and error %v", maxListed, len(got), err)
+	if got, err := NewClient(server.URL, ethrpc.Mainnet).Executions(t.Context(), safe); err != nil || len(got) != MaxListed {
+		t.Errorf("Executions of %d: got %d and error %v", MaxListed, len(got), err)
 	}
 }
 
@@ -552,6 +653,29 @@ func TestTransfersErrors(t *testing.T) {
 		errors.Is(err, ErrNotFound) || !strings.Contains(err.Error(), "500") {
 		t.Errorf("Transfers from a failing service: got error %v, want one with the status", err)
 	}
+	// A page without transfers but with a next link, first or after a full page,
+	// has nothing to list the next page from. After a full page, one without a next
+	// link leaves out the transfers at the oldest time of the full page, which the
+	// request asks for again.
+	for _, next := range []any{"https://example.invalid/next", nil} {
+		server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			results := []map[string]any{}
+			if !r.URL.Query().Has("execution_date__lte") && r.URL.Query().Has("_from") {
+				results = page
+			}
+			json.NewEncoder(w).Encode(map[string]any{"next": next, "results": results})
+		}))
+		t.Cleanup(server.Close)
+		filters := []TransferFilter{{Kind: "erc20", ToBlock: 5000}, {Kind: "erc20", From: &safe, ToBlock: 5000}}
+		if next == nil {
+			filters = filters[1:]
+		}
+		for _, filter := range filters {
+			if _, err := NewClient(server.URL, ethrpc.Mainnet).Transfers(t.Context(), safe, filter); err == nil || !strings.Contains(err.Error(), "the service lists no transfers") {
+				t.Errorf("Transfers of an empty page, next link %v: got error %v, want one about the page", next, err)
+			}
+		}
+	}
 	// The service lists nothing for a Safe that it doesn't know, so a listing that
 	// isn't found is at a wrong URL.
 	server = httptest.NewServer(http.NotFoundHandler())
@@ -559,6 +683,34 @@ func TestTransfersErrors(t *testing.T) {
 	if _, err := NewClient(server.URL, ethrpc.Mainnet).Transfers(t.Context(), safe, TransferFilter{Kind: "erc20", From: &safe, ToBlock: 2000}); err == nil ||
 		errors.Is(err, ErrNotFound) || !strings.Contains(err.Error(), "404") {
 		t.Errorf("Transfers at a wrong URL: got error %v, want one with the status", err)
+	}
+}
+
+func TestTransfersCap(t *testing.T) {
+	// A listing that doesn't end, as spam would make it, fails at the cap, rather
+	// than when the server stops, at twice as many transfers. It has a transfer
+	// each second, back from the time asked for.
+	safe := ethrpc.MustParseAddress("0x5afE000000000000000000000000000000000001")
+	start := time.Unix(1<<32, 0)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		latest := start
+		if q := r.URL.Query(); q.Has("execution_date__lte") {
+			latest, _ = time.Parse(time.RFC3339, q.Get("execution_date__lte"))
+		}
+		if start.Sub(latest) > 2*MaxListed*time.Second {
+			http.Error(w, "unavailable", http.StatusInternalServerError)
+			return
+		}
+		results := make([]map[string]any, transferPage)
+		for i := range results {
+			results[i] = map[string]any{"type": "ERC20_TRANSFER", "blockNumber": 1, "executionDate": latest.Add(-time.Duration(i) * time.Second).UTC().Format(time.RFC3339)}
+		}
+		json.NewEncoder(w).Encode(map[string]any{"results": results})
+	}))
+	t.Cleanup(server.Close)
+	if _, err := NewClient(server.URL, ethrpc.Mainnet).Transfers(t.Context(), safe, TransferFilter{Kind: "erc20", From: &safe, ToBlock: 2}); err == nil ||
+		!strings.Contains(err.Error(), "lists more than 100000 transfers") {
+		t.Errorf("Transfers of an endless listing: got error %v, want one about the cap", err)
 	}
 }
 

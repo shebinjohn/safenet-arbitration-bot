@@ -19,6 +19,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/safe-research/safenet-arbitration-bot/internal/ethrpc"
@@ -54,12 +55,22 @@ func (e *StatusError) Error() string {
 	return fmt.Sprintf("HTTP %s: %q", e.Status, e.Body)
 }
 
+// notJSON is a response with HTTP status 200 whose body isn't JSON, such as an
+// empty body or a proxy's HTML page, which isn't the service's answer.
+type notJSON struct{ error }
+
+func (e notJSON) Unwrap() error { return e.error }
+
 // Unavailable reports whether err is a failure to get an answer from the
-// service, such as a rate limit, a server error, or a dropped connection, as
-// ethrpc.Transient is for a node, rather than its answer.
+// service, such as a rate limit, a server error, a page that isn't JSON, or a
+// dropped connection, as ethrpc.Transient is for a node, rather than its
+// answer.
 func Unavailable(err error) bool {
 	if statusErr, ok := errors.AsType[*StatusError](err); ok {
 		return statusErr.StatusCode == http.StatusTooManyRequests || statusErr.StatusCode >= 500
+	}
+	if _, ok := errors.AsType[notJSON](err); ok {
+		return true
 	}
 	return ethrpc.Transient(err)
 }
@@ -69,6 +80,10 @@ type Client struct {
 	http    *http.Client
 	baseURL string
 	chainID *big.Int
+	// confirming asks for the about page of the server at baseURL once, and
+	// confirmErr is its error if it didn't answer as a service.
+	confirming sync.Once
+	confirmErr error
 }
 
 // NewClient returns a client for the service at the base URL baseURL, such as
@@ -84,23 +99,64 @@ func (c *Client) URL() string {
 }
 
 // Transaction returns the Safe transaction that the service has with the Safe
-// transaction hash safeTxHash, or ErrNotFound. The transaction's fields are as
-// the service reports them, so it may not have the hash it was asked for.
-func (c *Client) Transaction(ctx context.Context, safeTxHash ethrpc.Hash) (*safenet.SafeTransaction, error) {
+// transaction hash safeTxHash, with its execution, if the service says that it
+// was executed, or ErrNotFound. The transaction's fields and its execution are
+// as the service reports them, so it may not have the hash it was asked for.
+func (c *Client) Transaction(ctx context.Context, safeTxHash ethrpc.Hash) (*Execution, error) {
 	u, err := url.JoinPath(c.baseURL, "api", "v1", "multisig-transactions", safeTxHash.String())
 	if err != nil {
 		return nil, err
 	}
 	// The service redirects paths without a trailing slash.
-	var t transaction
-	if err := c.get(ctx, u+"/", &t); err != nil {
+	var l listing
+	err = c.get(ctx, u+"/", &l)
+	// The service answers 404 for a transaction that it doesn't have, but so does
+	// any server for a wrong URL.
+	if errors.Is(err, ErrNotFound) {
+		if err := c.confirm(ctx); err != nil {
+			return nil, err
+		}
+	}
+	if err != nil {
 		return nil, err
 	}
-	return t.safeTransaction(c.chainID), nil
+	x := l.execution(c.chainID)
+	return &x, nil
 }
 
-// Execution is a Safe transaction that the service lists as executed, with the
-// onchain transaction and block that it says executed it.
+// confirm returns an error unless the server at the base URL is a service,
+// which answers its about page. It asks once, and remembers the answer.
+func (c *Client) confirm(ctx context.Context) error {
+	c.confirming.Do(func() { c.confirmErr = c.about(ctx) })
+	return c.confirmErr
+}
+
+// about returns an error unless the server at the base URL answers the about
+// page of a service, which has the service's name. Other servers have about
+// pages too, such as Safe's Config Service.
+func (c *Client) about(ctx context.Context) error {
+	u, err := url.JoinPath(c.baseURL, "api", "v1", "about")
+	if err != nil {
+		return err
+	}
+	var about struct {
+		Name string `json:"name"`
+	}
+	err = c.get(ctx, u+"/", &about)
+	if errors.Is(err, ErrNotFound) {
+		return fmt.Errorf("HTTP 404 Not Found: the service at %q has no about page, so it isn't a Safe Transaction Service", c.baseURL)
+	}
+	if err != nil {
+		return fmt.Errorf("getting the about page of the service at %q: %w", c.baseURL, err)
+	}
+	if about.Name != "Safe Transaction Service" {
+		return fmt.Errorf("the about page of the service at %q names %q, so it isn't a Safe Transaction Service", c.baseURL, snippet([]byte(about.Name)))
+	}
+	return nil
+}
+
+// Execution is a Safe transaction that the service has, with the onchain
+// transaction and block that it says executed it.
 type Execution struct {
 	// Transaction is the Safe transaction, with its fields as the service reports
 	// them.
@@ -111,14 +167,41 @@ type Execution struct {
 	SafeTxHash ethrpc.Hash
 	TxHash     ethrpc.Hash
 	Block      uint64
+	// Executed is whether the service says that the transaction was executed, as it
+	// says of every transaction that Executions lists.
+	Executed bool
+}
+
+// listing is a Safe transaction as the service lists it, with its execution.
+type listing struct {
+	transaction
+	SafeTxHash      ethrpc.Hash  `json:"safeTxHash"`
+	TransactionHash *ethrpc.Hash `json:"transactionHash"`
+	BlockNumber     *uint64      `json:"blockNumber"`
+	IsExecuted      *bool        `json:"isExecuted"`
+}
+
+// execution returns l as an execution of a Safe transaction on the chain with
+// the ID chainID.
+func (l *listing) execution(chainID *big.Int) Execution {
+	x := Execution{SafeTxHash: l.SafeTxHash, Transaction: l.safeTransaction(chainID), Executed: l.IsExecuted != nil && *l.IsExecuted}
+	// An execution without its onchain transaction or block is still listed, so
+	// that the caller reports it rather than drop it.
+	if l.TransactionHash != nil {
+		x.TxHash = *l.TransactionHash
+	}
+	if l.BlockNumber != nil {
+		x.Block = *l.BlockNumber
+	}
+	return x
 }
 
 // pageSize is the number of results that the client asks for in each request of
-// a listing, and maxListed bounds the number of results of a listing.
-const (
-	pageSize  = 100
-	maxListed = 100_000
-)
+// a listing.
+const pageSize = 100
+
+// MaxListed bounds the number of results of a listing.
+const MaxListed = 100_000
 
 // Executions returns the Safe transactions of safe that the service lists as
 // executed, in the order of their nonces, as it reports them: none of their
@@ -126,13 +209,7 @@ const (
 // that owners signed, so executions by modules aren't included. It returns
 // ErrNotFound if the service doesn't know the Safe.
 func (c *Client) Executions(ctx context.Context, safe ethrpc.Address) ([]Execution, error) {
-	results, err := list[struct {
-		transaction
-		SafeTxHash      ethrpc.Hash  `json:"safeTxHash"`
-		TransactionHash *ethrpc.Hash `json:"transactionHash"`
-		BlockNumber     *uint64      `json:"blockNumber"`
-		IsExecuted      *bool        `json:"isExecuted"`
-	}](ctx, c, safe, "multisig-transactions", url.Values{"executed": {"true"}, "ordering": {"nonce"}})
+	results, err := list[listing](ctx, c, safe, "multisig-transactions", url.Values{"executed": {"true"}, "ordering": {"nonce"}})
 	if err != nil {
 		return nil, err
 	}
@@ -146,15 +223,9 @@ func (c *Client) Executions(ctx context.Context, safe ethrpc.Address) ([]Executi
 		if r.IsExecuted != nil && !*r.IsExecuted {
 			continue
 		}
-		x := Execution{SafeTxHash: r.SafeTxHash, Transaction: r.safeTransaction(c.chainID)}
-		// An execution without its onchain transaction or block is still listed, so
-		// that the caller reports it rather than drop it.
-		if r.TransactionHash != nil {
-			x.TxHash = *r.TransactionHash
-		}
-		if r.BlockNumber != nil {
-			x.Block = *r.BlockNumber
-		}
+		// The listing is of executed transactions, so one that doesn't say is.
+		x := r.execution(c.chainID)
+		x.Executed = true
 		executions = append(executions, x)
 	}
 	return executions, nil
@@ -198,7 +269,7 @@ const transferPage = 200
 // Transfers returns the transfers of safe that filter selects and the service
 // lists, from the newest, as it reports them: none of them are checked. The
 // service filters them, so the transfers of other kinds and directions don't
-// count towards maxListed. It returns ErrNotFound if the service doesn't know
+// count towards MaxListed. It returns ErrNotFound if the service doesn't know
 // the Safe.
 func (c *Client) Transfers(ctx context.Context, safe ethrpc.Address, filter TransferFilter) ([]Transfer, error) {
 	// The service rejects addresses without their EIP-55 checksum.
@@ -245,6 +316,14 @@ func (c *Client) Transfers(ctx context.Context, safe ethrpc.Address, filter Tran
 		if err := c.getListing(ctx, base+"/?"+query.Encode(), &page); err != nil {
 			return nil, err
 		}
+		// A request after the first is for the transfers up to the oldest time of the
+		// page before, so it lists those at that time again.
+		if len(page.Results) == 0 && before != nil {
+			return nil, fmt.Errorf("the service lists no transfers up to %s, though it listed some at that time", before.Format(time.RFC3339))
+		}
+		if len(page.Results) == 0 && page.Next != nil {
+			return nil, errors.New("the service lists no transfers, but has a next page")
+		}
 		var oldest time.Time
 		for i, r := range page.Results {
 			if before != nil && r.ExecutionDate.After(*before) {
@@ -278,8 +357,8 @@ func (c *Client) Transfers(ctx context.Context, safe ethrpc.Address, filter Tran
 		if full && len(transfers) == listed {
 			return nil, fmt.Errorf("the service lists %d transfers or more at %s, more than it lists at once", len(page.Results), oldest.Format(time.RFC3339))
 		}
-		if len(transfers) > maxListed {
-			return nil, fmt.Errorf("the service lists more than %d transfers", maxListed)
+		if len(transfers) > MaxListed {
+			return nil, fmt.Errorf("the service lists more than %d transfers", MaxListed)
 		}
 		if !full {
 			break
@@ -296,7 +375,7 @@ func (c *Client) Transfers(ctx context.Context, safe ethrpc.Address, filter Tran
 
 // list returns the results of the listing of safe at endpoint, such as
 // "multisig-transactions", with the query, in pages of pageSize, up to
-// maxListed.
+// MaxListed.
 func list[T any](ctx context.Context, c *Client, safe ethrpc.Address, endpoint string, query url.Values) ([]T, error) {
 	// The service rejects addresses without their EIP-55 checksum.
 	base, err := url.JoinPath(c.baseURL, "api", "v1", "safes", safe.String(), endpoint)
@@ -317,8 +396,8 @@ func list[T any](ctx context.Context, c *Client, safe ethrpc.Address, endpoint s
 			return nil, err
 		}
 		results = append(results, page.Results...)
-		if len(results) > maxListed {
-			return nil, fmt.Errorf("the service lists more than %d %s", maxListed, endpoint)
+		if len(results) > MaxListed {
+			return nil, fmt.Errorf("the service lists more than %d %s", MaxListed, endpoint)
 		}
 		// A service can list fewer results than it is asked for, and then has a next
 		// page.
@@ -401,6 +480,11 @@ func (c *Client) get(ctx context.Context, u string, v any) error {
 		return fmt.Errorf("response exceeds %d bytes", maxResponseSize)
 	}
 	if err := json.Unmarshal(body, v); err != nil {
+		// JSON that doesn't decode is the service's answer, if a malformed one, but a
+		// body that isn't JSON, such as an error page, isn't an answer.
+		if !json.Valid(body) {
+			err = notJSON{err}
+		}
 		return fmt.Errorf("decoding response: %w", err)
 	}
 	return nil

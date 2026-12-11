@@ -8,6 +8,7 @@ import (
 	"maps"
 	"math/big"
 	"slices"
+	"time"
 
 	"github.com/safe-research/safenet-arbitration-bot/internal/checks"
 	"github.com/safe-research/safenet-arbitration-bot/internal/ethrpc"
@@ -37,16 +38,24 @@ type History struct {
 	// Creation is the creation of the Safe's account, if the service has it and the
 	// chain confirms its block, or nil.
 	Creation *Creation
-	// setBack is whether the nonces of the executions found show that a delegate
-	// call set the Safe's nonce back.
-	setBack bool
+	// uncounted is whether the Safe's nonce may not count the executions: their
+	// nonces show that a delegate call set it back, or a delegate call or a module
+	// left it other than one above the highest nonce of the executions up to its
+	// block, or at the last block, or it couldn't be read there, or an execution is
+	// unknown, which may be a delegate call.
+	uncounted bool
 }
 
 // Complete reports whether the executions found account for every nonce below
-// the Safe's nonce, and the nonce counts the executions: none of them shows
-// that a delegate call set it back.
+// the Safe's nonce, and nothing shows that the nonce doesn't count the
+// executions: none of them shows that a delegate call set it back, the nonce at
+// the end of each block with a delegate call or an execution by a module that
+// FindAll reads, and at the last block, is one above the highest nonce of the
+// executions up to it, which the node can read, with an official singleton, and
+// no execution is unknown. A module can still change the nonce in a block that
+// FindAll doesn't read without any of them showing it.
 func (h *History) Complete() bool {
-	return h.Missing != nil && len(h.Missing) == 0 && !h.setBack
+	return h.Missing != nil && len(h.Missing) == 0 && !h.uncounted
 }
 
 // NonceRange is a range of nonces, From to To, including both.
@@ -104,13 +113,19 @@ type Rejected struct {
 // executions.
 //
 // Executions by modules don't use nonces, and the service doesn't list them, so
-// they aren't found. Any other request to the node that fails, such as for a
-// rate limit, fails FindAll, since it says nothing about the history.
+// they aren't found, but a module can change the nonce, so the scans note the
+// blocks with one to check the nonce at. Any other request to the node that
+// fails, such as for a rate limit, fails FindAll, since it says nothing about
+// the history, unless it reads the Safe's nonce at an execution's block and
+// another source has the transaction (see Finder.Eth). A nonce at a block with
+// a delegate call or a module's execution that the node has no answer for, such
+// as at a block whose state it doesn't keep, only leaves the history
+// incomplete.
 func (f *Finder) FindAll(ctx context.Context, safe ethrpc.Address, to ethrpc.BlockNumber) (*History, error) {
 	if f.Service == nil {
 		return nil, errors.New("finding every execution needs the Safe Transaction Service")
 	}
-	nonce, err := f.readNonce(ctx, safe, to)
+	nonce, err := f.ReadNonce(ctx, safe, to)
 	if err != nil {
 		return nil, err
 	}
@@ -141,6 +156,7 @@ func (f *Finder) FindAll(ctx context.Context, safe ethrpc.Address, to ethrpc.Blo
 	}
 	slices.Sort(blocks)
 	c := newCollector(f, safe)
+	c.modules = true
 	for _, block := range slices.Compact(blocks) {
 		read, err := c.scan(ctx, ethrpc.BlockNumber(block), ethrpc.BlockNumber(block))
 		if err == nil && read == 0 {
@@ -192,33 +208,182 @@ func (f *Finder) FindAll(ctx context.Context, safe ethrpc.Address, to ethrpc.Blo
 	} else {
 		f.warn(fmt.Errorf("the Safe's nonce %s is too large to list the nonces that no execution used", nonce))
 	}
-	if h.setBack = setBack(h.Executions); h.setBack {
+	if h.uncounted = setBack(h.Executions); h.uncounted {
 		f.warn(errors.New("the nonces of the executions found show that a delegate call set the Safe's nonce back, so the nonce doesn't count the executions"))
+	} else if h.Missing != nil && len(h.Missing) == 0 {
+		counted, err := d.counted(ctx, c.moduleBlocks)
+		if err != nil {
+			return nil, err
+		}
+		h.uncounted = !counted
 	}
 	return h, nil
+}
+
+// counted reports whether the Safe's nonce counts the executions found at the
+// end of each block where something else may have changed it: each block with
+// an execution found that is a delegate call, or that Safe 1.1.1 or 1.2.0
+// executed, each of moduleBlocks, which have an execution by a module, and to.
+// There it must be one above the highest nonce of the executions found up to
+// the block, as executions leave it, or 0 if there are none, and, other than at
+// to, whose nonce is the history's, the Safe's singleton must be an official
+// Safe singleton, whose nonce() is the Safe's nonce. A delegate call or a
+// module can set the nonce to anything, which the nonces of the executions only
+// show if both executions of a reused nonce are found, and at to, after the
+// last execution, not even then. From Safe 1.3.0 on, a delegate call to
+// MultiSendCallOnly only makes calls, which, like an execution that is a call,
+// can only change the nonce through a module, whose executions are only found
+// in the blocks that FindAll reads. Before 1.3.0, a call to the Safe itself can
+// also run changeMasterCopy, which replaces the singleton, so any execution
+// whose hash is that of 1.1.1 and 1.2.0 is checked. An unknown execution may be
+// any delegate call. It warns about each block where the nonce or the singleton
+// isn't, once about those where it can't be read, such as at a block whose
+// state the node doesn't keep, and once about unknown executions. A read that
+// fails transiently, such as for a rate limit, returns its error instead, since
+// it says nothing about the nonce.
+func (d *decoder) counted(ctx context.Context, moduleBlocks []uint64) (bool, error) {
+	delegateCalls := make(map[uint64]bool)
+	older := make(map[uint64]bool)
+	unknown := false
+	for _, e := range d.executions {
+		tx := e.Transaction
+		if tx == nil {
+			unknown = true
+			continue
+		}
+		if tx.Operation == safenet.OperationDelegateCall && !checks.MultiSendCallOnly(tx.To) {
+			delegateCalls[e.Block] = true
+		} else if tx.Hash() != e.SafeTxHash {
+			// It matched the older hash of Safe 1.1.1 and 1.2.0.
+			older[e.Block] = true
+		}
+	}
+	modules := make(map[uint64]bool)
+	for _, block := range moduleBlocks {
+		modules[block] = true
+	}
+	// which names what may have changed the nonce in block.
+	which := func(block uint64) string {
+		switch {
+		case delegateCalls[block] && modules[block]:
+			return "a delegate call and an execution by a module"
+		case delegateCalls[block]:
+			return "a delegate call"
+		case older[block] && modules[block]:
+			return "an execution by Safe 1.1.1 or 1.2.0 and an execution by a module"
+		case older[block]:
+			return "an execution by Safe 1.1.1 or 1.2.0"
+		}
+		return "an execution by a module"
+	}
+	// nonceAfter returns the nonce that the executions found up to block leave, one
+	// above the highest of theirs, for blocks in order, as the executions are.
+	var highest *big.Int
+	done := 0
+	nonceAfter := func(block uint64) *big.Int {
+		for ; done < len(d.executions) && d.executions[done].Block <= block; done++ {
+			if tx := d.executions[done].Transaction; tx != nil && (highest == nil || tx.Nonce.Cmp(highest) > 0) {
+				highest = tx.Nonce
+			}
+		}
+		if highest == nil {
+			return new(big.Int)
+		}
+		return new(big.Int).Add(highest, big.NewInt(1))
+	}
+
+	blocks := slices.Concat(slices.Collect(maps.Keys(delegateCalls)), slices.Collect(maps.Keys(older)), moduleBlocks)
+	slices.Sort(blocks)
+	blocks = slices.Compact(blocks)
+	counted, unread := true, 0
+	for _, block := range blocks {
+		want := nonceAfter(block)
+		next, err := d.nonceAt(ctx, block)
+		if ethrpc.Transient(err) {
+			return false, err
+		}
+		// A delegate call can also have replaced the singleton, whose nonce() is then
+		// no evidence of the Safe's nonce.
+		var account checks.SafeAccount
+		if next != nil {
+			account, err = checks.NewCallReader(d.Eth, d.safe, ethrpc.BlockNumber(block)).Safe(ctx)
+			if ethrpc.Transient(err) {
+				return false, err
+			}
+		}
+		switch {
+		case next == nil || err != nil:
+			unread++
+		case account.SingletonVersion == nil && !olderSingleton(account.Singleton, d.Eth.ChainID()):
+			d.warn(fmt.Errorf("the Safe's singleton at the end of block %d, which has %s, is %s rather than an official Safe singleton, so its nonce() may not be the Safe's nonce", block, which(block), account.Singleton))
+			counted = false
+		case next.Cmp(want) != 0:
+			d.warn(fmt.Errorf("the Safe's nonce at the end of block %d, which has %s, is %s rather than %s, one above the highest nonce of the executions found up to it, so the nonce doesn't count the executions", block, which(block), next, want))
+			counted = false
+		}
+	}
+	if unread > 0 {
+		d.warn(fmt.Errorf("the Safe's nonce at the end of %d blocks with a delegate call, an execution by Safe 1.1.1 or 1.2.0, or an execution by a module is unknown, so it may not count the executions", unread))
+		counted = false
+	}
+	// The nonce at to is the history's, so it needs no read. A set-back after the
+	// last execution found leaves no other trace.
+	if to := uint64(d.to); !slices.Contains(blocks, to) {
+		if next, want := d.nexts[to], nonceAfter(to); next != nil && next.Cmp(want) != 0 {
+			d.warn(fmt.Errorf("the Safe's nonce at block %d is %s rather than %s, one above the highest nonce of the executions found, so the nonce doesn't count the executions", to, next, want))
+			counted = false
+		}
+	}
+	if unknown {
+		d.warn(errors.New("an execution found is unknown, so it may be a delegate call that changed the Safe's nonce"))
+		counted = false
+	}
+	return counted, nil
+}
+
+// olderSingletons are the official singletons of the Safe versions before
+// 1.3.0, which § 2.1 doesn't list, but which Safes with the proxies of 1.0.0
+// and 1.1.1 that it lists ran on before they upgraded. Their nonce() is the
+// Safe's nonce too. The safe-deployments repository lists them, at
+// https://github.com/safe-global/safe-deployments/tree/v1.37.67/src/assets in
+// v1.0.0, v1.1.1, and v1.2.0/gnosis_safe.json, and of the networks that the
+// Charter covers, only on Ethereum Mainnet and Gnosis Chain.
+var olderSingletons = map[ethrpc.Address]string{
+	ethrpc.MustParseAddress("0xb6029EA3B2c51D09a50B53CA8012FeEB05bDa35A"): "1.0.0",
+	ethrpc.MustParseAddress("0x34CfAC646f301356fAa8B21e94227e3583Fe3F5F"): "1.1.1",
+	ethrpc.MustParseAddress("0x6851D6fDFAfD08c0295C392436245E5bc78B0185"): "1.2.0",
+}
+
+// olderSingleton reports whether address is one of olderSingletons on the
+// network with chainID.
+func olderSingleton(address ethrpc.Address, chainID uint64) bool {
+	return olderSingletons[address] != "" && (chainID == ethrpc.Mainnet || chainID == ethrpc.Gnosis)
 }
 
 // setBack reports whether the nonces of the known transactions of executions,
 // in the order of their logs, show that a delegate call set the Safe's nonce
 // back: an onchain transaction uses a nonce that isn't above those of the
-// earlier ones. The executions of one onchain transaction can log in another
-// order, since an execution nested in another logs first.
+// earlier ones, or uses one twice. The executions of one onchain transaction
+// can log in another order, since an execution nested in another logs first.
 func setBack(executions []Execution) bool {
-	// earlier is the highest nonce of the onchain transactions before tx, and
-	// highest that of all of them so far.
+	// earlier is the highest nonce of the onchain transactions before tx, highest
+	// that of all of them so far, and used the nonces of tx so far.
 	var earlier, highest *big.Int
 	var tx ethrpc.Hash
+	var used map[string]bool
 	for _, e := range executions {
 		if e.Transaction == nil {
 			continue
 		}
 		n := e.Transaction.Nonce
 		if e.TxHash != tx {
-			tx, earlier = e.TxHash, highest
+			tx, earlier, used = e.TxHash, highest, make(map[string]bool)
 		}
-		if earlier != nil && n.Cmp(earlier) <= 0 {
+		key := n.String()
+		if earlier != nil && n.Cmp(earlier) <= 0 || used[key] {
 			return true
 		}
+		used[key] = true
 		if highest == nil || n.Cmp(highest) > 0 {
 			highest = n
 		}
@@ -386,6 +551,9 @@ type Creation struct {
 	// Block is the block whose transaction gave the account its code: it has no
 	// code at the block before, and has code at Block.
 	Block uint64 `json:"block"`
+	// BlockTime is the timestamp of Block. FindAll leaves it zero, for the caller
+	// to set.
+	BlockTime time.Time `json:"blockTime,omitzero"`
 	// TxHash is the transaction that the service says created the account, if the
 	// chain binds it to the account: its receipt names the account as the contract
 	// that it created, or has the account's ProxyCreation event from an official
@@ -461,7 +629,7 @@ func (f *Finder) CreationFromService(ctx context.Context, safe ethrpc.Address, t
 		c.TxHash = &hash
 	}
 	for _, log := range receipt.Logs {
-		if log.Removed || checks.ProxyFactoryVersion(log.Address) == "" {
+		if log.Removed || checks.ProxyFactoryVersion(log.Address, f.Eth.ChainID()) == "" {
 			continue
 		}
 		if e := events.Decode(log); e != nil && e.Name == "ProxyCreation" && e.Args[0].Value == safe {
@@ -471,7 +639,7 @@ func (f *Finder) CreationFromService(ctx context.Context, safe ethrpc.Address, t
 		}
 	}
 	if c.TxHash == nil {
-		f.warn(fmt.Errorf("the Safe Transaction Service names %s as the creation of %s, but it neither creates the account nor logs a ProxyCreation event of it from an official 1.3.0, 1.4.1, or 1.5.0 proxy factory, so only its block %d is reported", hash, safe, block))
+		f.warn(fmt.Errorf("the Safe Transaction Service names %s as the creation of %s, but it neither creates the account nor logs a ProxyCreation event of it from an official proxy factory, so only its block %d is reported", hash, safe, block))
 	}
 	return c, nil
 }

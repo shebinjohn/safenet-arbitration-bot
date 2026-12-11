@@ -2,6 +2,9 @@ package ethrpc
 
 import (
 	"bytes"
+	"encoding/json"
+	"math/big"
+	"strings"
 	"testing"
 )
 
@@ -128,6 +131,60 @@ func TestBlockNumberText(t *testing.T) {
 		var n BlockNumber
 		if err := n.UnmarshalText([]byte(invalid)); err == nil {
 			t.Errorf("UnmarshalText(%q): expected an error", invalid)
+		}
+	}
+}
+
+func TestBigQuantityText(t *testing.T) {
+	huge, _ := new(big.Int).SetString("10000000000000000000000000000000000", 16)
+	for _, tc := range []struct {
+		text  string
+		value *big.Int
+	}{
+		{"0x0", new(big.Int)},
+		{"0x1a", big.NewInt(26)},
+		{"0x10000000000000000000000000000000000", huge},
+	} {
+		text, _ := (*BigQuantity)(tc.value).MarshalText()
+		if string(text) != tc.text {
+			t.Errorf("MarshalText(%s): got %s, want %s", tc.value, text, tc.text)
+		}
+		var q BigQuantity
+		if err := q.UnmarshalText([]byte(tc.text)); err != nil || (*big.Int)(&q).Cmp(tc.value) != 0 {
+			t.Errorf("UnmarshalText(%q): got %s, %v; want %s", tc.text, (*big.Int)(&q), err, tc.value)
+		}
+	}
+
+	// A uint256 has at most 64 digits.
+	word := "0x" + strings.Repeat("f", 64)
+	var q BigQuantity
+	if err := q.UnmarshalText([]byte(word)); err != nil || (*big.Int)(&q).BitLen() != 256 {
+		t.Errorf("UnmarshalText(%q): got %s, %v; want 2^256-1", word, (*big.Int)(&q), err)
+	}
+	for _, invalid := range []string{"", "0x", "1a", "0xg", "0x-1", "0x+1", "0x1" + strings.Repeat("0", 64)} {
+		var q BigQuantity
+		if err := q.UnmarshalText([]byte(invalid)); err == nil {
+			t.Errorf("UnmarshalText(%q): expected an error", invalid)
+		}
+	}
+}
+
+func TestCallFrameCheck(t *testing.T) {
+	for _, test := range []struct {
+		raw   string
+		valid bool
+	}{
+		{`{"type": "CALL", "calls": [{"type": "CREATE"}]}`, true},
+		{`{}`, false},
+		{`{"gas": 21000, "failed": false, "returnValue": "", "structLogs": []}`, false},
+		{`{"type": "CALL", "calls": [{"type": "CALL", "calls": [{}]}]}`, false},
+	} {
+		var f CallFrame
+		if err := json.Unmarshal([]byte(test.raw), &f); err != nil {
+			t.Fatal(err)
+		}
+		if err := f.Check(); (err == nil) != test.valid {
+			t.Errorf("Check of %s: got %v, want valid %t", test.raw, err, test.valid)
 		}
 	}
 }

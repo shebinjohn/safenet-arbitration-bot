@@ -1,24 +1,3 @@
-<section class="group">
-  <div class="group-head"><h2>A full USDC transfer to a Safe connected to the sole owner</h2><span class="pill secure">secure, R-4.3</span></div>
-  <h3>{{req:ed8f58300cf6}}</h3>
-  <p>The Safe sends its full USDC balance to a Safe with which its sole owner had prior documented dealings. The accepted case found those dealings consistent with the Safe’s established onchain pattern.</p>
-  <div class="callout"><p><strong>For the Council:</strong> Review the attribution from the sole owner’s observed acts. The identities of the recipient’s signers and controllers remain unverified.</p></div>
-</section>
-
-<section class="group">
-  <div class="group-head"><h2>A USDC approval and LI.FI diamond call</h2><span class="pill open">not accepted, R-4.3</span></div>
-  <h3>{{req:f5e0bd57bd69}}</h3>
-  <p>The Safe approves USDC to the LI.FI diamond and calls it in the same batch. The available ABI and trace evidence did not establish the values of the receiver fields.</p>
-  <div class="callout"><p><strong>For the Council:</strong> Verify the implementation facet and decode the recipient fields at the Safe block, then compare the addresses with the Safe’s established onchain pattern.</p></div>
-</section>
-
-<section class="group">
-  <div class="group-head"><h2>Exact ERC-20 return to a prior counterparty</h2><span class="pill secure">secure, R-4.3</span></div>
-  <h3>{{req:ec3d3f69b950}} (Ethereum, nonce 0)</h3>
-  <p>The recipient previously sent the Safe the exact same token and amount. The accepted case places that address inside the expected target set under R-4.3.</p>
-  <div class="callout"><p><strong>For the Council:</strong> Compare the proposed transfer with the recipient's <a href="https://etherscan.io/tx/0xf75807c56483cddd31db67f995b6e524bea14f979bd4455a7622084c9d192f97">pre-proposal transfer</a>. The Safe's later execution is status only.</p></div>
-</section>
-
 <section>
   <h2>Notes</h2>
   <ul>

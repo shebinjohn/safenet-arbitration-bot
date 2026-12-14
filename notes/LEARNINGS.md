@@ -411,3 +411,13 @@ Lessons:
 - On `0x230c37121788…`, the Council treated shared ownership and a lower recipient threshold as insufficient. The earlier same-token payments were to a different address, the records examined showed no transfers with the actual recipient, and the proposal stated no purpose.
 - On `0xb6a14accebc0…`, the Council applied § 3.8. A successful batch simulation and deployment by one Safe owner did not establish what the newly deployed unverified target actually did. It flagged the treatment of unverified or newly deployed targets for SafeDAO.
 - On `0xc3f9a39d441f…`, the Council agreed with the docket's insecure outcome but ruled under R-4.4, the cited rule. It treated the approval and burn as one authorization and evaluated the destination mint recipient.
+
+### Onchain outcomes, 2026-12-14
+
+- `0xec3d3f69b950…` — docket: secure. Council: secure.
+- `0xed8f58300cf6…` — docket: secure. Council: insecure.
+- `0xf5e0bd57bd69…` — docket: not accepted. Council: secure.
+
+- For `0xec3d3f69b950…`, the Council agreed that the exact return to the sender of the prior transfer placed the recipient inside the expected target set under R-4.3.
+- For `0xed8f58300cf6…`, the Council found the proposal-time recipient evidence insufficient under R-4.3 and § 3.8. It did not treat prior dealings by the Safe's sole owner as enough to establish the recipient's role in this withdrawal.
+- For `0xf5e0bd57bd69…`, the Council filled the recipient gap in the draft using verified facet source and proposal-time evidence. It identified a bridge to the Safe's counterpart on Arbitrum and a fee split that other Safes had used on the same route.

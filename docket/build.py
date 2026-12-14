@@ -152,6 +152,8 @@ def main():
     executed = "; ".join(f'{a_req(s)} {e["executed"]}' for e, s, _ in reqs if e.get("executed"))
     intro = ('Every request is <code>FROZEN</code>, and none has a ruling in the corpus yet. The proposal time links to the '
              'proposal transaction on Gnosis Chain. The deadline is the Gnosis Chain block after which the arbitration can time out.')
+    if not reqs:
+        intro = 'Completed drafts appear here while their requests are frozen.'
     if executed:
         intro += (f' Each Safe has already executed its transaction: {executed}. Executions after the proposal aren\'t '
                   'evidence (§ 3.6), and no draft relies on them.')

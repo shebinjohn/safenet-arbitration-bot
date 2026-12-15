@@ -1,0 +1,56 @@
+{
+  "request": "0x85117b365b56fb02a5925efa58ec3ec071937b72c98e2979e75fbca84b1e5900",
+  "state": "FROZEN",
+  "safe": "0x49fa954b6c2cd14b4b3604ef1cc17ced20a9e42c",
+  "chainId": 42161,
+  "safeBlock": 533335721,
+  "safeTxHash": "0x5a98053da01788eb55c154bb14b0d0a09afc034aa6e13e5d478cf42bd9360322",
+  "nonce": {
+    "transaction": 5,
+    "safeAtSafeBlock": 5,
+    "safeAtLatest": 6,
+    "latestBlock": 533487175,
+    "stale": false,
+    "consumedAfterSafeBlock": true
+  },
+  "execution": {
+    "status": "unknown",
+    "txHash": null,
+    "block": null,
+    "blockTime": null,
+    "success": null,
+    "safeTxHash": null,
+    "source": "",
+    "reason": "Scanning the Safe's execution logs in blocks 533335722 to 533435721 failed: listing Safe transactions of 0x49fa954B6C2Cd14B4b3604EF1Cc17cED20a9E42C: eth_getLogs: HTTP 400 Bad Request: JSON-RPC error -32600: You can make eth_getLogs requests with up to a 10 block range. Based on your parameters, this block range should work: [0x1fca0eaa, 0x1fca0eb3].",
+    "service": {
+      "url": "https://api.safe.global/tx-service/arb1",
+      "observedAt": "2026-12-15T08:38:52Z"
+    },
+    "scanned": {
+      "fromBlock": 533335722,
+      "toBlock": 533435721
+    }
+  },
+  "timing": null,
+  "queue": {
+    "fromBlock": 49548391,
+    "toBlock": 49798817,
+    "proposals": [
+      {
+        "request": "0x920f809b38283620adfec8ab9f2fadbc9cf74cf8a1644243cfac258e16fdcc1f",
+        "block": 49790357,
+        "txHash": "0x00c0533725da8d8783536bf40ba85d94ea83a5485fe9f6f93229e67f22763c50",
+        "safeTxHash": "0x5abf0077c066e7632cd9aff0e3a29eec3a1a04829056dbc38ee19bc8da0fa033",
+        "chainId": 42161,
+        "nonce": 5,
+        "sameNonce": true
+      }
+    ]
+  },
+  "notes": [
+    "Effects after the Safe block aren't evidence (Charter § 3.6): this status reports facts about the proposal, not evidence of its effects.",
+    "The Safe used the transaction's nonce 5 after the Safe block 533335721: its nonce is 6 at the latest block 533487175.",
+    "The Safe Transaction Service doesn't list the Safe transaction as executed.",
+    "Request 0x920f809b38283620adfec8ab9f2fadbc9cf74cf8a1644243cfac258e16fdcc1f, proposed in Gnosis Chain block 49790357, is for another Safe transaction 0x5abf0077c066e7632cd9aff0e3a29eec3a1a04829056dbc38ee19bc8da0fa033 with the same nonce, so at most one of them can be executed."
+  ]
+}

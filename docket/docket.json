@@ -1,5 +1,5 @@
 {
-  "date": "14 December 2026",
+  "date": "15 December 2026",
   "sentinelsObserved": "24 November 2026",
   "sentinels": {
     "0x101d59dbb8c5e70f45d52634f23800fca4fbe031": "OpenCover",
@@ -7,5 +7,19 @@
     "0xc84a0928632382e75c543acced101b9525027362": "BlockSec",
     "0x6d081448c04d9ef7cf8ecf54207b1931ecc25312": "Candide"
   },
-  "requests": []
+  "requests": [
+    {
+      "id": "0x85117b365b56fb02a5925efa58ec3ec071937b72c98e2979e75fbca84b1e5900",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "not accepted",
+      "decidedBy": "Stopped before judgment; LI.FI recipient fields unresolved"
+    },
+    {
+      "id": "0x920f809b38283620adfec8ab9f2fadbc9cf74cf8a1644243cfac258e16fdcc1f",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "not accepted",
+      "decidedBy": "Stopped before judgment; LI.FI recipient fields unresolved",
+      "executed": "after freeze"
+    }
+  ]
 }

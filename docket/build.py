@@ -155,7 +155,7 @@ def main():
     if not reqs:
         intro = 'Completed drafts appear here while their requests are frozen.'
     if executed:
-        intro += (f' Each Safe has already executed its transaction: {executed}. Executions after the proposal aren\'t '
+        intro += (f' The following Safe transactions have already executed: {executed}. Executions after the proposal aren\'t '
                   'evidence (§ 3.6), and no draft relies on them.')
 
     shorts = [s for _, s, _ in reqs]

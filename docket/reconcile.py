@@ -82,7 +82,7 @@ def apply(stage, corpus, docket, state, settled, opened, archived):
 
     docket["requests"] = [row for row in docket["requests"] if row["id"] not in settled]
     status = remove_status_rows(status, settled)
-    table_header = "| --- | --- | --- | --- |\n"
+    open_rows = []
     for request_id, info in opened.items():
         short = request_id[2:14]
         tx = info["proposal"]["transaction"]
@@ -97,13 +97,22 @@ def apply(stage, corpus, docket, state, settled, opened, archived):
             "councilOutcome": None, "councilContext": None, "corpusFile": None,
         })
         case = notes / "cases" / short
-        case.mkdir()
+        case.mkdir(parents=True)
         write_json(case / "request.json", info)
+        open_rows.append(f"| \x60{request_id}\x60 | {', '.join(rules) or '—'} | Newly frozen | Gather evidence. |\n")
+
+    if open_rows:
         before, marker, after = status.partition("## Open\n")
-        if not marker or table_header not in after:
-            raise ValueError("Open table missing from STATUS.md")
-        row = f"| \x60{request_id}\x60 | {', '.join(rules) or '—'} | Newly frozen | Gather evidence. |\n"
-        status = before + marker + after.replace(table_header, table_header + row, 1)
+        empty = "No cases are awaiting a draft.\n"
+        header = "| Request | Rule | Where it stands | Next step |\n| --- | --- | --- | --- |\n"
+        rows = "".join(open_rows)
+        if marker and header in after:
+            after = after.replace(empty + "\n", "", 1).replace(header, header + rows, 1)
+        elif marker and empty in after:
+            after = after.replace(empty, header + rows, 1)
+        else:
+            raise ValueError("Open section missing from STATUS.md")
+        status = before + marker + after
 
     now = datetime.now(timezone.utc)
     local_date = now.astimezone(ZoneInfo("Asia/Kolkata")).date()

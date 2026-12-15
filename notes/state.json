@@ -1,6 +1,6 @@
 {
   "lastChecked": {
-    "time": "2026-12-14T16:51:01Z",
+    "time": "2026-12-15T08:34:35Z",
     "corpusBlock": 49710465,
     "corpusRulings": 88
   },
@@ -521,6 +521,42 @@
         "block": 49782225,
         "txHash": "0xaaf01c60241acb55f73d0f0dd420e83baa4f55912d1b2198725f0b80f4c7bac7"
       }
+    },
+    {
+      "id": "0x85117b365b56fb02a5925efa58ec3ec071937b72c98e2979e75fbca84b1e5900",
+      "short": "85117b365b56",
+      "chainId": 42161,
+      "safe": "0x49fa954b6c2cd14b4b3604ef1cc17ced20a9e42c",
+      "nonce": 5,
+      "disputedRules": [
+        "R-4.3"
+      ],
+      "draft": "not accepted",
+      "decidedBy": "Stopped before judgment; LI.FI recipient fields unresolved",
+      "onchainState": "FROZEN",
+      "deadline": 50274158,
+      "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null,
+      "corpusFile": null
+    },
+    {
+      "id": "0x920f809b38283620adfec8ab9f2fadbc9cf74cf8a1644243cfac258e16fdcc1f",
+      "short": "920f809b3828",
+      "chainId": 42161,
+      "safe": "0x49fa954b6c2cd14b4b3604ef1cc17ced20a9e42c",
+      "nonce": 5,
+      "disputedRules": [
+        "R-4.3"
+      ],
+      "draft": "not accepted",
+      "decidedBy": "Stopped before judgment; LI.FI recipient fields unresolved",
+      "onchainState": "FROZEN",
+      "deadline": 50274204,
+      "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null,
+      "corpusFile": null
     }
   ]
 }

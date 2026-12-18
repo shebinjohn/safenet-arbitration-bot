@@ -1,0 +1,14 @@
+{
+  "chainId": 42161,
+  "safeBlock": 533996923,
+  "block": 533996923,
+  "safe": "0xd08edab229756aa26fc6ba458cc4feb64e8ff549",
+  "address": "0xed127ec2569fa7a1d7e4708898061c9c41f5ed27",
+  "codeHash": "0x21f31e1d25acf6ba4d154adea09922d9f8d3562971cfa315c782402d714f0e98",
+  "codeSize": 9373,
+  "self": false,
+  "contract": null,
+  "balance": 0,
+  "nonce": 1,
+  "erc20": null
+}

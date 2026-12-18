@@ -1,0 +1,213 @@
+{
+  "chainId": 42161,
+  "safeBlock": 534301226,
+  "safe": {
+    "address": "0xd08edab229756aa26fc6ba458cc4feb64e8ff549",
+    "codeHash": "0xd7d408ebcd99b2b70be43e20253d6d92a8ea8fab29bd3be7f55b10032331fb4c",
+    "codeSize": 171,
+    "proxyVersion": "1.4.1",
+    "singleton": "0x29fcb43b46531bca003ddc8fcb67ffe91900c762",
+    "singletonVersion": "1.4.1+L2"
+  },
+  "target": {
+    "address": "0x9641d764fc13c8b624c04430c7356c1c7c8102e2",
+    "codeHash": "0xecd5bd14a08c5d2122379900b2f272bdf107a7e92423c10dd5fe3254386c9939",
+    "codeSize": 410,
+    "self": false,
+    "contract": {
+      "name": "MultiSendCallOnly",
+      "version": "1.4.1"
+    }
+  },
+  "calls": [
+    {
+      "kind": "batched",
+      "to": {
+        "address": "0x820fc04d9c5da3041b7a6ffecfc82ee6f4b37b21",
+        "codeHash": "0xa94b3dcf341d5f5fff9422d91d78a17911f311aec085f1fd5aaf1fc20f825b89",
+        "codeSize": 15021,
+        "self": false,
+        "contract": null
+      },
+      "value": 0,
+      "operation": "CALL",
+      "data": "0x558a7297000000000000000000000000e6b2b990ed096a6903f3f489749b4a835b9862b30000000000000000000000000000000000000000000000000000000000000001",
+      "function": null,
+      "abi": {
+        "status": "unverified",
+        "source": "sourcify",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0x820fC04d9C5dA3041b7A6FFEcfC82ee6F4b37b21?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:57Z",
+        "function": null
+      }
+    },
+    {
+      "kind": "batched",
+      "to": {
+        "address": "0xfd8267ab87b4af3551ff626b1db097289f59c522",
+        "codeHash": "0x79b82566a0900587a281d5b3e502795570bc32ee348e81590da4dcfa3cea3efc",
+        "codeSize": 7794,
+        "self": false,
+        "contract": null
+      },
+      "value": 0,
+      "operation": "CALL",
+      "data": "0x2f2ff15d97667070c54ef182b0f5858b034beac1b6f3089aa2d3188bb1e8929f4fa9b929000000000000000000000000e6b2b990ed096a6903f3f489749b4a835b9862b3",
+      "function": null,
+      "abi": {
+        "status": "unverified",
+        "source": "sourcify",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xfd8267AB87b4Af3551fF626B1dB097289f59c522?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:57Z",
+        "function": null
+      }
+    },
+    {
+      "kind": "batched",
+      "to": {
+        "address": "0xfd8267ab87b4af3551ff626b1db097289f59c522",
+        "codeHash": "0x79b82566a0900587a281d5b3e502795570bc32ee348e81590da4dcfa3cea3efc",
+        "codeSize": 7794,
+        "self": false,
+        "contract": null
+      },
+      "value": 0,
+      "operation": "CALL",
+      "data": "0x2f2ff15dfc8737ab85eb45125971625a9ebdb75cc78e01d5c1fa80c4c6e5203f47bc4fab000000000000000000000000e6b2b990ed096a6903f3f489749b4a835b9862b3",
+      "function": null,
+      "abi": {
+        "status": "unverified",
+        "source": "sourcify",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xfd8267AB87b4Af3551fF626B1dB097289f59c522?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:57Z",
+        "function": null
+      }
+    },
+    {
+      "kind": "batched",
+      "to": {
+        "address": "0xc46b4a09de7471c8242bb72aa2da43b86ba65b74",
+        "codeHash": "0xa9226e31d93aa84a17c55a4517211d281aaa550b768132bd6fe686cc112ff33f",
+        "codeSize": 5247,
+        "self": false,
+        "contract": null
+      },
+      "value": 0,
+      "operation": "CALL",
+      "data": "0x2f2ff15dfc8737ab85eb45125971625a9ebdb75cc78e01d5c1fa80c4c6e5203f47bc4fab000000000000000000000000e6b2b990ed096a6903f3f489749b4a835b9862b3",
+      "function": null,
+      "abi": {
+        "status": "unverified",
+        "source": "sourcify",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xc46b4a09DE7471C8242bb72aA2da43B86bA65B74?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:57Z",
+        "function": null
+      }
+    },
+    {
+      "kind": "batched",
+      "to": {
+        "address": "0x78d809e713062ea2710efb42b0caa8ecec1468c9",
+        "codeHash": "0xd9d95910f2086d9e26e3503ba085d09b8530106b12bd2fd53b577270749c54e5",
+        "codeSize": 3882,
+        "self": false,
+        "contract": null
+      },
+      "value": 0,
+      "operation": "CALL",
+      "data": "0x2f2ff15d73e573f9566d61418a34d5de3ff49360f9c51fec37f7486551670290f6285dab000000000000000000000000e6b2b990ed096a6903f3f489749b4a835b9862b3",
+      "function": null,
+      "abi": {
+        "status": "unverified",
+        "source": "sourcify",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0x78D809E713062eA2710Efb42b0caa8ECeC1468c9?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:58Z",
+        "function": null
+      }
+    },
+    {
+      "kind": "batched",
+      "to": {
+        "address": "0xd4c52ff5923063bba0bd9de1d93bd19b429b637b",
+        "codeHash": "0x65b61685f2a953a34075889748fc057f59de51ff99f47f176f3de215c7959abf",
+        "codeSize": 7053,
+        "self": false,
+        "contract": null
+      },
+      "value": 0,
+      "operation": "CALL",
+      "data": "0x2f2ff15d661bd4db8aa00699b17f7dd69609b0535ad7a2c05a8ae6dd2b28e5e6023d3cf6000000000000000000000000e6b2b990ed096a6903f3f489749b4a835b9862b3",
+      "function": null,
+      "abi": {
+        "status": "unverified",
+        "source": "sourcify",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xD4c52fF5923063bBa0BD9de1D93bd19b429B637b?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:58Z",
+        "function": null
+      }
+    },
+    {
+      "kind": "batched",
+      "to": {
+        "address": "0xa50aeff969794064ded7dad27906dc84dacefd44",
+        "codeHash": "0xa2af5ffb9289e3387fc54ec85577f2048439d91ac5772ecfdffdaab252b80c37",
+        "codeSize": 4142,
+        "self": false,
+        "contract": null
+      },
+      "value": 0,
+      "operation": "CALL",
+      "data": "0x2f2ff15df996da754c790e95d5c7ca3330cfcad529487fe9d1d8edb7afc65076fdf9adb4000000000000000000000000e6b2b990ed096a6903f3f489749b4a835b9862b3",
+      "function": null,
+      "abi": {
+        "status": "unverified",
+        "source": "sourcify",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xA50aEFF969794064DeD7daD27906dc84daCeFD44?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:58Z",
+        "function": null
+      }
+    },
+    {
+      "kind": "batched",
+      "to": {
+        "address": "0x67c3f47d9c4e55415afe02104ced34f151e7009b",
+        "codeHash": "0x606725d78d1d1cf72f4ce81a3e403a953dd056b7e3d7454af4a0405891da52cc",
+        "codeSize": 4444,
+        "self": false,
+        "contract": null
+      },
+      "value": 0,
+      "operation": "CALL",
+      "data": "0x2f2ff15dedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c309238000000000000000000000000e6b2b990ed096a6903f3f489749b4a835b9862b3",
+      "function": null,
+      "abi": {
+        "status": "unverified",
+        "source": "sourcify",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0x67c3F47D9C4e55415aFe02104CeD34f151E7009b?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:58Z",
+        "function": null
+      }
+    },
+    {
+      "kind": "batched",
+      "to": {
+        "address": "0x648b5611315fd34c15d4567bf2aa2acb0a169d13",
+        "codeHash": "0xefd936d01945641511ef463db253f18407d9f9743c29855978ad044c17069858",
+        "codeSize": 15177,
+        "self": false,
+        "contract": null
+      },
+      "value": 0,
+      "operation": "CALL",
+      "data": "0x2f2ff15d68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef1000000000000000000000000e6b2b990ed096a6903f3f489749b4a835b9862b3",
+      "function": null,
+      "abi": {
+        "status": "unverified",
+        "source": "sourcify",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0x648B5611315Fd34C15D4567bF2aa2acB0A169d13?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:59Z",
+        "function": null
+      }
+    }
+  ]
+}

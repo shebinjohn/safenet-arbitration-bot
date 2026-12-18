@@ -1,6 +1,6 @@
 {
   "lastChecked": {
-    "time": "2026-12-15T08:34:35Z",
+    "time": "2026-12-18T07:35:09Z",
     "corpusBlock": 49710465,
     "corpusRulings": 88
   },
@@ -553,6 +553,60 @@
       "decidedBy": "Stopped before judgment; LI.FI recipient fields unresolved",
       "onchainState": "FROZEN",
       "deadline": 50274204,
+      "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null,
+      "corpusFile": null
+    },
+    {
+      "id": "0xa0e12a280c6752745dbcb684d35386332bc73ca9dce38f1c2b7039dee94ed5db",
+      "short": "a0e12a280c67",
+      "chainId": 42161,
+      "safe": "0xd08edab229756aa26fc6ba458cc4feb64e8ff549",
+      "nonce": 22,
+      "disputedRules": [
+        "R-4.6"
+      ],
+      "draft": "not accepted",
+      "decidedBy": "No verdict accepted; human review required",
+      "onchainState": "FROZEN",
+      "deadline": 50311114,
+      "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null,
+      "corpusFile": null
+    },
+    {
+      "id": "0xb167373ccbe5cb6b5ccc4aa0bbdb23a3048a1fac66526f5c4f62ea1698997b78",
+      "short": "b167373ccbe5",
+      "chainId": 42161,
+      "safe": "0xd08edab229756aa26fc6ba458cc4feb64e8ff549",
+      "nonce": 23,
+      "disputedRules": [
+        "R-4.6"
+      ],
+      "draft": "not accepted",
+      "decidedBy": "No verdict accepted; human review required",
+      "onchainState": "FROZEN",
+      "deadline": 50327246,
+      "docketStatus": "on docket",
+      "councilOutcome": null,
+      "councilContext": null,
+      "corpusFile": null
+    },
+    {
+      "id": "0xb3931d2807874200388a0bb9055a4c3ca9899229d3deb53edf27e8943367c2c0",
+      "short": "b3931d280787",
+      "chainId": 42161,
+      "safe": "0xd08edab229756aa26fc6ba458cc4feb64e8ff549",
+      "nonce": 21,
+      "disputedRules": [
+        "R-4.6"
+      ],
+      "draft": "not accepted",
+      "decidedBy": "No verdict accepted; human review required",
+      "onchainState": "FROZEN",
+      "deadline": 50310795,
       "docketStatus": "on docket",
       "councilOutcome": null,
       "councilContext": null,

@@ -1,0 +1,99 @@
+{
+  "request": "0xb167373ccbe5cb6b5ccc4aa0bbdb23a3048a1fac66526f5c4f62ea1698997b78",
+  "state": "FROZEN",
+  "safe": "0xd08edab229756aa26fc6ba458cc4feb64e8ff549",
+  "chainId": 42161,
+  "safeBlock": 534301226,
+  "safeTxHash": "0x130dccbc9025854c8f3ef256983887433a135de4747ca0181fe6b2f6e7de7087",
+  "nonce": {
+    "transaction": 23,
+    "safeAtSafeBlock": 23,
+    "safeAtLatest": 24,
+    "latestBlock": 534403990,
+    "stale": false,
+    "consumedAfterSafeBlock": true
+  },
+  "execution": {
+    "status": "executed",
+    "txHash": "0x311e855bb6ffd17967c0cd39b8ae3787f9d61f296907d5ce6603165d47f85ac1",
+    "block": 534301735,
+    "blockTime": "2026-12-17T23:41:49Z",
+    "success": true,
+    "safeTxHash": "0x130dccbc9025854c8f3ef256983887433a135de4747ca0181fe6b2f6e7de7087",
+    "source": "service",
+    "reason": "The Safe Transaction Service names transaction 0x311e855bb6ffd17967c0cd39b8ae3787f9d61f296907d5ce6603165d47f85ac1, whose receipt has the Safe's ExecutionSuccess log of the Safe transaction hash, in block 534301735.",
+    "service": {
+      "url": "https://api.safe.global/tx-service/arb1",
+      "observedAt": "2026-12-18T07:41:09Z"
+    },
+    "scanned": null
+  },
+  "timing": {
+    "value": "after-freeze",
+    "execution": {
+      "block": 534301735,
+      "time": "2026-12-17T23:41:49Z"
+    },
+    "proposal": {
+      "block": 49843399,
+      "time": "2026-12-17T23:39:40Z"
+    },
+    "commitDeadline": {
+      "block": 49843405,
+      "reached": true,
+      "time": "2026-12-17T23:40:10Z"
+    },
+    "revealDeadline": {
+      "block": 49843411,
+      "reached": true,
+      "time": "2026-12-17T23:40:40Z"
+    },
+    "frozen": {
+      "block": 49843406,
+      "time": "2026-12-17T23:40:15Z"
+    },
+    "resolved": null,
+    "now": {
+      "block": 49849077,
+      "time": "2026-12-18T07:41:10Z"
+    }
+  },
+  "queue": {
+    "fromBlock": 49601479,
+    "toBlock": 49849076,
+    "proposals": [
+      {
+        "request": "0xca8185aae309d4dbb5c703a99da99ff82264f88158f14bcef1f6f03c6bcd1b4a",
+        "block": 49811015,
+        "txHash": "0x0c9d4617d3224b44b1968c0b07250c7a11474e34c0c59cc3637242dc551b7551",
+        "safeTxHash": "0xf2e2336630d8ca1def7580c8183df3717b8bdf036dc26a79ee2065d2c03834ca",
+        "chainId": 42161,
+        "nonce": 20,
+        "sameNonce": false
+      },
+      {
+        "request": "0xb3931d2807874200388a0bb9055a4c3ca9899229d3deb53edf27e8943367c2c0",
+        "block": 49826948,
+        "txHash": "0xc4c899d65fff0a4f5d9d1366398bd0300b5a990fb5aadc47bae841bf2e6e19c4",
+        "safeTxHash": "0xdf3cf7386f85df9867e36016a0b4328ab30c723e1b3a2641ff7beb44c8c3484c",
+        "chainId": 42161,
+        "nonce": 21,
+        "sameNonce": false
+      },
+      {
+        "request": "0xa0e12a280c6752745dbcb684d35386332bc73ca9dce38f1c2b7039dee94ed5db",
+        "block": 49827267,
+        "txHash": "0x2e0fc44899dbd613ce6f555c50782fb9caf82be57fc0582bbf2516a6fe9ac225",
+        "safeTxHash": "0xaababd64e9b03abc6180040401cb57bd9f8fc3a035c276ad8e7e46622c548919",
+        "chainId": 42161,
+        "nonce": 22,
+        "sameNonce": false
+      }
+    ]
+  },
+  "notes": [
+    "Effects after the Safe block aren't evidence (Charter § 3.6): this status reports facts about the proposal, not evidence of its effects.",
+    "The Safe used the transaction's nonce 23 after the Safe block 534301226: its nonce is 24 at the latest block 534403990.",
+    "The Safe transaction was executed at 2026-12-17T23:41:49Z, after-freeze: the proposal was at 2026-12-17T23:39:40Z, on Gnosis Chain."
+  ]
+}

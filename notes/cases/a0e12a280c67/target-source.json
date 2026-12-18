@@ -1,0 +1,14 @@
+{
+  "chainId": 42161,
+  "safeBlock": 534002783,
+  "address": "0xc46b4a09de7471c8242bb72aa2da43b86ba65b74",
+  "codeHash": "0xa9226e31d93aa84a17c55a4517211d281aaa550b768132bd6fe686cc112ff33f",
+  "codeSize": 5247,
+  "status": "unverified",
+  "source": {
+    "name": "sourcify",
+    "url": "https://sourcify.dev/server/v2/contract/42161/0xc46b4a09DE7471C8242bb72aA2da43B86bA65B74?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+    "observedAt": "2026-12-18T07:39:17Z"
+  },
+  "files": null
+}

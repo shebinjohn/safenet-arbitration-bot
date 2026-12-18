@@ -1,0 +1,185 @@
+{
+  "request": "0xa0e12a280c6752745dbcb684d35386332bc73ca9dce38f1c2b7039dee94ed5db",
+  "disputedRules": [
+    "R-4.6"
+  ],
+  "playbooks": [
+    "proposal-status",
+    "target-risk"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "fact": "The proposal contains no protocol-recorded purpose. The value of oracleData is `0x`.",
+      "rules": [
+        "R-4.6",
+        "§ 2.11"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "request.json proposal.oracleData"
+      },
+      "chainId": 42161,
+      "block": 534002783,
+      "blockTime": "2026-12-17T00:51:19Z"
+    },
+    {
+      "id": "F2",
+      "fact": "The Safe `0xd08edab229756aa26fc6ba458cc4feb64e8ff549` uses proxy `1.4.1` and singleton `1.4.1+L2`.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534002783,
+      "blockTime": "2026-12-17T00:51:19Z"
+    },
+    {
+      "id": "F3",
+      "fact": "Arbot lists call 1, a root `CALL` to `0xc46b4a09de7471c8242bb72aa2da43b86ba65b74` with 0 wei. Code size is 5247 bytes and code hash is `0xa9226e31d93aa84a17c55a4517211d281aaa550b768132bd6fe686cc112ff33f`. Arbot did not identify a built-in function.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534002783,
+      "blockTime": "2026-12-17T00:51:19Z"
+    },
+    {
+      "id": "F4",
+      "fact": "Sourcify lookup for `0xc46b4a09de7471c8242bb72aa2da43b86ba65b74` returned `unverified`. It supplied no function decode for this call.",
+      "rules": [
+        "R-4.6",
+        "§ 2.6",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot calls -abi -json -request-file request.json",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xc46b4a09DE7471C8242bb72aA2da43B86bA65B74?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:24Z",
+        "reliability": "Arbot reports the lookup against the code of the directly called account at the proposal snapshot. Source coverage alone does not establish the target's risk."
+      },
+      "chainId": 42161,
+      "block": 534002783,
+      "blockTime": "2026-12-17T00:51:19Z"
+    },
+    {
+      "id": "F5",
+      "fact": "A separate Sourcify source lookup for `0xc46b4a09de7471c8242bb72aa2da43b86ba65b74` reported `unverified` and returned no verified source files.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot contract-source -json -request-file request.json 0xc46b4a09de7471c8242bb72aa2da43b86ba65b74",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xc46b4a09DE7471C8242bb72aA2da43B86bA65B74?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,sources",
+        "observedAt": "2026-12-18T07:39:17Z",
+        "reliability": "This lookup was performed against the code at the request snapshot. It establishes missing verification from this provider only."
+      },
+      "chainId": 42161,
+      "block": 534002783,
+      "blockTime": "2026-12-17T00:51:19Z"
+    },
+    {
+      "id": "F6",
+      "fact": "The Safe's indexed nonce history contains 22 decoded execution entries at or before this request's cutoff. The later b167 snapshot was queried once and execution blocks strictly filtered to this request's cutoff.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot executions -all -calls -json -request-file .msgboard/b167373ccbe5/request.json",
+        "url": "https://api.safe.global/tx-service/arb1",
+        "observedAt": "2026-12-18T07:38:49Z",
+        "reliability": "Arbot validates service results using the Safe's onchain events and reconstructed transaction hashes. Module executions are outside this index."
+      },
+      "chainId": 42161,
+      "block": 534002783,
+      "blockTime": "2026-12-17T00:51:19Z"
+    },
+    {
+      "id": "F7",
+      "fact": "The bounded set has no successful prior decoded listed call to this request's direct target. This comparison does not cover nested calls or module transactions.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "derived",
+        "command": "arbot executions -all -calls -json -request-file .msgboard/b167373ccbe5/request.json",
+        "from": [
+          "F6"
+        ]
+      },
+      "chainId": 42161,
+      "block": 534002783,
+      "blockTime": "2026-12-17T00:51:19Z"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "fact": "Public security flags for known target accounts and address arguments `0xc46b4a09de7471c8242bb72aa2da43b86ba65b74`, and for any nested targets not yet identifiable.",
+      "rules": [
+        "R-4.6",
+        "§ 2.7"
+      ],
+      "reason": "No trusted provider is integrated. The presence or absence of a reliable warning has not been established.",
+      "decisive": true,
+      "command": ""
+    },
+    {
+      "id": "G2",
+      "fact": "Verified behavior, access-control context and complete nested target or created-contract inventory at the request snapshot.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "reason": "The top-level target and ABI lookup do not establish effects or resolve all delegated or nested calls. Any created runtime bytecode requires separate evidence.",
+      "decisive": true,
+      "command": ""
+    },
+    {
+      "id": "G3",
+      "fact": "Complete prior Safe interactions with the targets and independently confirmed deployment provenance and age.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "reason": "The nonce history was reported complete, but module transactions remain outside it. No separate verified creator or deployment provenance was obtained.",
+      "decisive": false,
+      "command": "arbot executions -all -calls -json -request-file request.json"
+    }
+  ],
+  "conflicts": [],
+  "uncertainty": "high",
+  "uncertaintyReason": "Public security flags are unresolved. Available onchain target data and ABI observations do not establish a supported target-risk finding.",
+  "suggestedRuling": {
+    "suggestion": true,
+    "verdict": null,
+    "rules": [
+      "R-4.6"
+    ],
+    "charter": [
+      "§ 2.7",
+      "§ 2.8",
+      "§ 3.7"
+    ],
+    "reasoning": "The recorded calls, code and source lookup identify the available targets but supply no supported R-4.6 verdict."
+  },
+  "humanReview": true,
+  "humanReviewReasons": [
+    "Check public security flags and their provenance for each target. Verify decoded behavior and any nested or created target before deciding R-4.6."
+  ]
+}

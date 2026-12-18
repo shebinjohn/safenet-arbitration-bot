@@ -1,0 +1,432 @@
+{
+  "request": "0xb167373ccbe5cb6b5ccc4aa0bbdb23a3048a1fac66526f5c4f62ea1698997b78",
+  "disputedRules": [
+    "R-4.6"
+  ],
+  "playbooks": [
+    "proposal-status",
+    "target-risk"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "fact": "The proposal contains no protocol-recorded purpose. The value of oracleData is `0x`.",
+      "rules": [
+        "R-4.6",
+        "§ 2.11"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "request.json proposal.oracleData"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F2",
+      "fact": "The Safe `0xd08edab229756aa26fc6ba458cc4feb64e8ff549` uses proxy `1.4.1` and singleton `1.4.1+L2`.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F3",
+      "fact": "The root delegatecall goes to `0x9641d764fc13c8b624c04430c7356c1c7c8102e2`, identified as `MultiSendCallOnly` `1.4.1`.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F4",
+      "fact": "Arbot lists call 1, a batched `CALL` to `0x820fc04d9c5da3041b7a6ffecfc82ee6f4b37b21` with 0 wei. Code size is 15021 bytes and code hash is `0xa94b3dcf341d5f5fff9422d91d78a17911f311aec085f1fd5aaf1fc20f825b89`. Arbot did not identify a built-in function.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F5",
+      "fact": "Sourcify lookup for `0x820fc04d9c5da3041b7a6ffecfc82ee6f4b37b21` returned `unverified`. It supplied no function decode for this call.",
+      "rules": [
+        "R-4.6",
+        "§ 2.6",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot calls -abi -json -request-file request.json",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0x820fC04d9C5dA3041b7A6FFEcfC82ee6F4b37b21?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:57Z",
+        "reliability": "Arbot reports the lookup against the code of the directly called account at the proposal snapshot. Source coverage alone does not establish the target's risk."
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F6",
+      "fact": "Arbot lists call 2, a batched `CALL` to `0xfd8267ab87b4af3551ff626b1db097289f59c522` with 0 wei. Code size is 7794 bytes and code hash is `0x79b82566a0900587a281d5b3e502795570bc32ee348e81590da4dcfa3cea3efc`. Arbot did not identify a built-in function.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F7",
+      "fact": "Sourcify lookup for `0xfd8267ab87b4af3551ff626b1db097289f59c522` returned `unverified`. It supplied no function decode for this call.",
+      "rules": [
+        "R-4.6",
+        "§ 2.6",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot calls -abi -json -request-file request.json",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xfd8267AB87b4Af3551fF626B1dB097289f59c522?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:57Z",
+        "reliability": "Arbot reports the lookup against the code of the directly called account at the proposal snapshot. Source coverage alone does not establish the target's risk."
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F8",
+      "fact": "Arbot lists call 3, a batched `CALL` to `0xfd8267ab87b4af3551ff626b1db097289f59c522` with 0 wei. Code size is 7794 bytes and code hash is `0x79b82566a0900587a281d5b3e502795570bc32ee348e81590da4dcfa3cea3efc`. Arbot did not identify a built-in function.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F9",
+      "fact": "Arbot lists call 4, a batched `CALL` to `0xc46b4a09de7471c8242bb72aa2da43b86ba65b74` with 0 wei. Code size is 5247 bytes and code hash is `0xa9226e31d93aa84a17c55a4517211d281aaa550b768132bd6fe686cc112ff33f`. Arbot did not identify a built-in function.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F10",
+      "fact": "Sourcify lookup for `0xc46b4a09de7471c8242bb72aa2da43b86ba65b74` returned `unverified`. It supplied no function decode for this call.",
+      "rules": [
+        "R-4.6",
+        "§ 2.6",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot calls -abi -json -request-file request.json",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xc46b4a09DE7471C8242bb72aA2da43B86bA65B74?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:57Z",
+        "reliability": "Arbot reports the lookup against the code of the directly called account at the proposal snapshot. Source coverage alone does not establish the target's risk."
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F11",
+      "fact": "Arbot lists call 5, a batched `CALL` to `0x78d809e713062ea2710efb42b0caa8ecec1468c9` with 0 wei. Code size is 3882 bytes and code hash is `0xd9d95910f2086d9e26e3503ba085d09b8530106b12bd2fd53b577270749c54e5`. Arbot did not identify a built-in function.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F12",
+      "fact": "Sourcify lookup for `0x78d809e713062ea2710efb42b0caa8ecec1468c9` returned `unverified`. It supplied no function decode for this call.",
+      "rules": [
+        "R-4.6",
+        "§ 2.6",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot calls -abi -json -request-file request.json",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0x78D809E713062eA2710Efb42b0caa8ECeC1468c9?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:58Z",
+        "reliability": "Arbot reports the lookup against the code of the directly called account at the proposal snapshot. Source coverage alone does not establish the target's risk."
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F13",
+      "fact": "Arbot lists call 6, a batched `CALL` to `0xd4c52ff5923063bba0bd9de1d93bd19b429b637b` with 0 wei. Code size is 7053 bytes and code hash is `0x65b61685f2a953a34075889748fc057f59de51ff99f47f176f3de215c7959abf`. Arbot did not identify a built-in function.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F14",
+      "fact": "Sourcify lookup for `0xd4c52ff5923063bba0bd9de1d93bd19b429b637b` returned `unverified`. It supplied no function decode for this call.",
+      "rules": [
+        "R-4.6",
+        "§ 2.6",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot calls -abi -json -request-file request.json",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xD4c52fF5923063bBa0BD9de1D93bd19b429B637b?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:58Z",
+        "reliability": "Arbot reports the lookup against the code of the directly called account at the proposal snapshot. Source coverage alone does not establish the target's risk."
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F15",
+      "fact": "Arbot lists call 7, a batched `CALL` to `0xa50aeff969794064ded7dad27906dc84dacefd44` with 0 wei. Code size is 4142 bytes and code hash is `0xa2af5ffb9289e3387fc54ec85577f2048439d91ac5772ecfdffdaab252b80c37`. Arbot did not identify a built-in function.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F16",
+      "fact": "Sourcify lookup for `0xa50aeff969794064ded7dad27906dc84dacefd44` returned `unverified`. It supplied no function decode for this call.",
+      "rules": [
+        "R-4.6",
+        "§ 2.6",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot calls -abi -json -request-file request.json",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xA50aEFF969794064DeD7daD27906dc84daCeFD44?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:58Z",
+        "reliability": "Arbot reports the lookup against the code of the directly called account at the proposal snapshot. Source coverage alone does not establish the target's risk."
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F17",
+      "fact": "Arbot lists call 8, a batched `CALL` to `0x67c3f47d9c4e55415afe02104ced34f151e7009b` with 0 wei. Code size is 4444 bytes and code hash is `0x606725d78d1d1cf72f4ce81a3e403a953dd056b7e3d7454af4a0405891da52cc`. Arbot did not identify a built-in function.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F18",
+      "fact": "Sourcify lookup for `0x67c3f47d9c4e55415afe02104ced34f151e7009b` returned `unverified`. It supplied no function decode for this call.",
+      "rules": [
+        "R-4.6",
+        "§ 2.6",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot calls -abi -json -request-file request.json",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0x67c3F47D9C4e55415aFe02104CeD34f151E7009b?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:58Z",
+        "reliability": "Arbot reports the lookup against the code of the directly called account at the proposal snapshot. Source coverage alone does not establish the target's risk."
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F19",
+      "fact": "Arbot lists call 9, a batched `CALL` to `0x648b5611315fd34c15d4567bf2aa2acb0a169d13` with 0 wei. Code size is 15177 bytes and code hash is `0xefd936d01945641511ef463db253f18407d9f9743c29855978ad044c17069858`. Arbot did not identify a built-in function.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot calls -abi -json -request-file request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F20",
+      "fact": "Sourcify lookup for `0x648b5611315fd34c15d4567bf2aa2acb0a169d13` returned `unverified`. It supplied no function decode for this call.",
+      "rules": [
+        "R-4.6",
+        "§ 2.6",
+        "§ 3.4"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot calls -abi -json -request-file request.json",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0x648B5611315Fd34C15D4567bF2aa2acB0A169d13?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:37:59Z",
+        "reliability": "Arbot reports the lookup against the code of the directly called account at the proposal snapshot. Source coverage alone does not establish the target's risk."
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F21",
+      "fact": "The Safe's indexed nonce history contains 23 decoded execution entries at or before this request's cutoff. The later b167 snapshot was queried once and execution blocks strictly filtered to this request's cutoff.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "offchain",
+        "command": "arbot executions -all -calls -json -request-file .msgboard/b167373ccbe5/request.json",
+        "url": "https://api.safe.global/tx-service/arb1",
+        "observedAt": "2026-12-18T07:38:49Z",
+        "reliability": "Arbot validates service results using the Safe's onchain events and reconstructed transaction hashes. Module executions are outside this index."
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    },
+    {
+      "id": "F22",
+      "fact": "Prior successful Safe execution `0x7ae654b288bfdec3268bc28f016df3c7c4088ca9deeb99a99caf7f09e6332b13` in Arbitrum block 534002928 lists call target(s) `0xc46b4a09de7471c8242bb72aa2da43b86ba65b74`.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "source": {
+        "kind": "onchain",
+        "command": "arbot executions -all -calls -json -request-file .msgboard/b167373ccbe5/request.json"
+      },
+      "chainId": 42161,
+      "block": 534301226,
+      "blockTime": "2026-12-17T23:39:39Z"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "fact": "Public security flags for known target accounts and address arguments `0x9641d764fc13c8b624c04430c7356c1c7c8102e2`, `0x820fc04d9c5da3041b7a6ffecfc82ee6f4b37b21`, `0xfd8267ab87b4af3551ff626b1db097289f59c522`, `0xc46b4a09de7471c8242bb72aa2da43b86ba65b74`, `0x78d809e713062ea2710efb42b0caa8ecec1468c9`, `0xd4c52ff5923063bba0bd9de1d93bd19b429b637b`, `0xa50aeff969794064ded7dad27906dc84dacefd44`, `0x67c3f47d9c4e55415afe02104ced34f151e7009b`, `0x648b5611315fd34c15d4567bf2aa2acb0a169d13`, and for any nested targets not yet identifiable.",
+      "rules": [
+        "R-4.6",
+        "§ 2.7"
+      ],
+      "reason": "No trusted provider is integrated. The presence or absence of a reliable warning has not been established.",
+      "decisive": true,
+      "command": ""
+    },
+    {
+      "id": "G2",
+      "fact": "Verified behavior, access-control context and complete nested target or created-contract inventory at the request snapshot.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "reason": "The top-level target and ABI lookup do not establish effects or resolve all delegated or nested calls. Any created runtime bytecode requires separate evidence.",
+      "decisive": true,
+      "command": ""
+    },
+    {
+      "id": "G3",
+      "fact": "Complete prior Safe interactions with the targets and independently confirmed deployment provenance and age.",
+      "rules": [
+        "R-4.6",
+        "§ 2.8"
+      ],
+      "reason": "The nonce history was reported complete, but module transactions remain outside it. No separate verified creator or deployment provenance was obtained.",
+      "decisive": false,
+      "command": "arbot executions -all -calls -json -request-file request.json"
+    }
+  ],
+  "conflicts": [],
+  "uncertainty": "high",
+  "uncertaintyReason": "Public security flags are unresolved. Available onchain target data and ABI observations do not establish a supported target-risk finding.",
+  "suggestedRuling": {
+    "suggestion": true,
+    "verdict": null,
+    "rules": [
+      "R-4.6"
+    ],
+    "charter": [
+      "§ 2.7",
+      "§ 2.8",
+      "§ 3.7"
+    ],
+    "reasoning": "The recorded calls, code and source lookup identify the available targets but supply no supported R-4.6 verdict."
+  },
+  "humanReview": true,
+  "humanReviewReasons": [
+    "Check public security flags and their provenance for each target. Verify decoded behavior and any nested or created target before deciding R-4.6."
+  ]
+}

@@ -1,0 +1,7 @@
+# Evidence requests for b167373ccbe5
+
+The batch envelope and direct destinations are accounted for. F22 establishes a prior successful execution involving one target. It does not establish that an earlier call had the same function, code or material effect, or characterize the other destinations. The Council's ruling in `0xb6a14accebc042fba872c7af043db0b7514fe3088762d0f7501feb58f4ece2b2` weighs concrete factors in both directions. The present evidence falls short of establishing a verdict or genuine even balance under § 3.8.
+
+- For the earlier execution in F22, identify the operation on `0xc46b4a09de7471c8242bb72aa2da43b86ba65b74` and compare its function, runtime code and documented effect to the operation at Arbitrum block 534301226. Record whether comparable prior Safe activity or deployment provenance is available for the other batch destinations (R-4.6, § 2.8).
+- Snapshot-bound source or reliable documentation for the batch calls, including the two distinct call entries for `0xfd8267ab87b4af3551ff626b1db097289f59c522`. Identify their material effects on assets or permissions, nested targets, and runtime code identity for any created contract that is material to the finding (R-4.6, §§ 2.6, 2.8, 3.4).
+- Attributable public warnings about the identified direct and material nested targets, with the observation time and corroboration where available. If the lookup is unavailable, preserve G1 as unknown (R-4.6, § 2.7).

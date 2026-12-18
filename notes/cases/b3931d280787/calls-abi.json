@@ -1,0 +1,42 @@
+{
+  "chainId": 42161,
+  "safeBlock": 533996923,
+  "safe": {
+    "address": "0xd08edab229756aa26fc6ba458cc4feb64e8ff549",
+    "codeHash": "0xd7d408ebcd99b2b70be43e20253d6d92a8ea8fab29bd3be7f55b10032331fb4c",
+    "codeSize": 171,
+    "proxyVersion": "1.4.1",
+    "singleton": "0x29fcb43b46531bca003ddc8fcb67ffe91900c762",
+    "singletonVersion": "1.4.1+L2"
+  },
+  "target": {
+    "address": "0xed127ec2569fa7a1d7e4708898061c9c41f5ed27",
+    "codeHash": "0x21f31e1d25acf6ba4d154adea09922d9f8d3562971cfa315c782402d714f0e98",
+    "codeSize": 9373,
+    "self": false,
+    "contract": null
+  },
+  "calls": [
+    {
+      "kind": "root",
+      "to": {
+        "address": "0xed127ec2569fa7a1d7e4708898061c9c41f5ed27",
+        "codeHash": "0x21f31e1d25acf6ba4d154adea09922d9f8d3562971cfa315c782402d714f0e98",
+        "codeSize": 9373,
+        "self": false,
+        "contract": null
+      },
+      "value": 0,
+      "operation": "CALL",
+      "data": "0x2f2ff15d241ecf16d79d0f8dbfb92cbc07fe17840425976cf0667f022fe9877caa831b08000000000000000000000000e6b2b990ed096a6903f3f489749b4a835b9862b3",
+      "function": null,
+      "abi": {
+        "status": "unverified",
+        "source": "sourcify",
+        "url": "https://sourcify.dev/server/v2/contract/42161/0xed127EC2569FA7A1D7e4708898061C9C41F5eD27?fields=compilation.fullyQualifiedName,compilation.compilerVersion,runtimeBytecode.onchainBytecode,abi",
+        "observedAt": "2026-12-18T07:36:51Z",
+        "function": null
+      }
+    }
+  ]
+}

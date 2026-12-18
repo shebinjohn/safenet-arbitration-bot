@@ -1,5 +1,5 @@
 {
-  "date": "15 December 2026",
+  "date": "18 December 2026",
   "sentinelsObserved": "24 November 2026",
   "sentinels": {
     "0x101d59dbb8c5e70f45d52634f23800fca4fbe031": "OpenCover",
@@ -19,6 +19,27 @@
       "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
       "draft": "not accepted",
       "decidedBy": "Stopped before judgment; LI.FI recipient fields unresolved",
+      "executed": "after freeze"
+    },
+    {
+      "id": "0xb3931d2807874200388a0bb9055a4c3ca9899229d3deb53edf27e8943367c2c0",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "not accepted",
+      "decidedBy": "No verdict accepted; human review required",
+      "executed": "after freeze"
+    },
+    {
+      "id": "0xa0e12a280c6752745dbcb684d35386332bc73ca9dce38f1c2b7039dee94ed5db",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "not accepted",
+      "decidedBy": "No verdict accepted; human review required",
+      "executed": "after freeze"
+    },
+    {
+      "id": "0xb167373ccbe5cb6b5ccc4aa0bbdb23a3048a1fac66526f5c4f62ea1698997b78",
+      "charter": "bafkreigg6ajqdb52kb644wcxegurt7r6jlclru4mjy3lwxkbh6avm3vgre",
+      "draft": "not accepted",
+      "decidedBy": "No verdict accepted; human review required",
       "executed": "after freeze"
     }
   ]
